@@ -1,0 +1,133 @@
+---
+titolo: Area stampa — B.A. Film Festival
+descrizione: Area stampa del B.A. Film Festival di Busto Arsizio: accrediti, materiali, comunicati, rassegna stampa e contatti dell'ufficio stampa.
+immagine: images/og-baff-2026.jpg
+immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
+js: config.js, forms.js
+---
+<section class="testa-pagina">
+  <div class="contenitore">
+    <nav class="briciole" aria-label="Percorso"><a href="index.html">Home</a> / <span aria-current="page">Area stampa</span></nav>
+    <h1 class="testa-pagina__titolo">Area stampa</h1>
+    <p class="testa-pagina__sotto">Accrediti, materiali, comunicati, rassegna e contatti per giornalisti, fotografi e operatori dei media.</p>
+    <ul class="salti" aria-label="Vai a">
+      <li><a href="#accrediti">Accrediti</a></li>
+      <li><a href="#materiali">Materiali</a></li>
+      <li><a href="#comunicati">Comunicati</a></li>
+      <li><a href="#rassegna">Rassegna</a></li>
+      <li><a href="#contatti-stampa">Contatti</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blocco" id="accrediti">
+  <div class="contenitore prosa">
+    <h2>Accrediti</h2>
+    <p>Stampa, professionisti del settore e studenti di cinema possono chiedere l&rsquo;accredito al festival. Condizioni e modulo sono nella pagina dedicata.</p>
+    <p class="da-definire">Apertura e scadenza degli accrediti per la XXV edizione: in arrivo.</p>
+    <p><a class="pulsante" href="accreditamenti.html">Richiedi l&rsquo;accredito</a></p>
+  </div>
+</section>
+
+<section class="blocco blocco--carta" id="materiali">
+  <div class="contenitore">
+    <h2 class="titolo-sezione">Materiali</h2>
+    <ul class="scheda-info">
+      <li><h3 class="titolo-piccolo">Foto</h3><p>Le gallerie delle edizioni dal 2015 al 2024, giornata per giornata, con i crediti dei fotografi.</p><p><a class="link-freccia" href="immagini.html">Vai alle immagini</a></p></li>
+      <li><h3 class="titolo-piccolo">Locandine</h3><p>Le locandine e le foto di copertina di ogni edizione sono nell&rsquo;archivio.</p><p><a class="link-freccia" href="archivio.html">Vai all&rsquo;archivio</a></p></li>
+      <li><h3 class="titolo-piccolo">Logo e cartella stampa</h3><p class="da-definire">Logo in alta definizione e cartella stampa della XXV edizione: in arrivo. Nel frattempo si possono chiedere all&rsquo;ufficio stampa.</p></li>
+      <li><h3 class="titolo-piccolo">Video</h3><p>I video girati durante il festival sono disponibili su richiesta all&rsquo;ufficio stampa e, in parte, sul canale <a href="https://www.youtube.com/@bafilmfestival" target="_blank" rel="noopener noreferrer">YouTube del festival</a>.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="blocco" id="comunicati">
+  <div class="contenitore prosa">
+    <h2>Comunicati</h2>
+    <p>I comunicati stampa del festival, per anno, in PDF.</p>
+    <p><a class="pulsante pulsante--chiaro" href="comunicati.html">Tutti i comunicati</a></p>
+  </div>
+</section>
+
+<section class="blocco blocco--chiaro" id="rassegna">
+  <div class="contenitore">
+    <h2 class="titolo-sezione">Rassegna stampa</h2>
+    <p class="sottotitolo"><!-- @inserisci conteggio-articoli --> articoli di <!-- @inserisci conteggio-testate --> testate, dal 2015, con filtri per anno e testata e ricerca nel titolo.</p>
+    <p><a class="pulsante" href="rassegna-stampa.html">Apri la rassegna stampa</a></p>
+  </div>
+</section>
+
+<section class="blocco" id="contatti-stampa">
+  <div class="contenitore prosa">
+    <h2>Contatti dell&rsquo;ufficio stampa</h2>
+    <p>Email: <a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a><br>Telefono: 0331 070847 (lunedì-venerdì, 10:00-18:00)</p>
+    <p class="da-definire">Nome e recapito diretto del referente dell&rsquo;ufficio stampa per la XXV edizione: in arrivo.</p>
+  </div>
+</section>
+    <section class="page-section page-section--alt" id="richiesta-stampa">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Richiesta media</h2>
+            <p class="page-section__intro">Compila il modulo per richieste di interviste, materiali stampa o altre necessit&agrave; editoriali.</p>
+
+            <div id="press-success" style="display:none; text-align:center; padding:3rem 1rem;">
+                <div style="font-size:3rem; margin-bottom:1rem;">&#10003;</div>
+                <h3 style="margin-bottom:0.5rem;">Richiesta inviata</h3>
+                <p>Ti risponderemo entro 48 ore.</p>
+            </div>
+
+            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST" data-success="press-success" data-subject-fields="testata">
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="Richiesta Stampa BAFF 2026">
+                <input type="hidden" name="from_name" value="BAFF Area Stampa">
+                <input type="hidden" name="to" value="info@bafilmfestival.it">
+                <input type="checkbox" name="botcheck" style="display:none">
+
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="press-nome" class="contact-form__label">Nome *</label>
+                        <input type="text" id="press-nome" name="nome" class="contact-form__input" placeholder="Il tuo nome e cognome" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="press-testata" class="contact-form__label">Testata / Media *</label>
+                        <input type="text" id="press-testata" name="testata" class="contact-form__input" placeholder="Nome della testata o media" required>
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-tipo" class="contact-form__label">Tipo richiesta *</label>
+                    <select id="press-tipo" name="tipo_richiesta" class="contact-form__select" required>
+                        <option value="" disabled selected>Seleziona il tipo di richiesta</option>
+                        <option value="Accredito stampa">Accredito stampa</option>
+                        <option value="Intervista con ospite">Intervista con ospite</option>
+                        <option value="Materiali stampa/press kit">Materiali stampa / press kit</option>
+                        <option value="Accredito fotografo">Accredito fotografo</option>
+                        <option value="Altro">Altro</option>
+                    </select>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="press-email" class="contact-form__label">Email *</label>
+                        <input type="email" id="press-email" name="email" class="contact-form__input" placeholder="La tua email" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="press-telefono" class="contact-form__label">Telefono</label>
+                        <input type="tel" id="press-telefono" name="telefono" class="contact-form__input" placeholder="Il tuo numero di telefono">
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-data" class="contact-form__label">Data / periodo di interesse</label>
+                    <input type="text" id="press-data" name="data_interesse" class="contact-form__input" placeholder="Es. 22-24 Marzo 2026">
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-messaggio" class="contact-form__label">Messaggio *</label>
+                    <textarea id="press-messaggio" name="messaggio" class="contact-form__textarea" rows="5" placeholder="Descrivi la tua richiesta..." required></textarea>
+                </div>
+                <div class="contact-form__group">
+                    <label class="contact-form__checkbox-label">
+                        <input type="checkbox" name="privacy" required>
+                        <span>Ho letto e accetto la <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Autorizzo il trattamento dei miei dati personali ai sensi del GDPR. *</span>
+                    </label>
+                </div>
+                <button type="submit" class="contact-form__submit">Invia richiesta</button>
+            </form>
+        </div>
+    </section>
