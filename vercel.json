@@ -1,10 +1,47 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" }
+      ]
+    },
+    {
+      "source": "/(images|fonts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(favicon.ico|favicon.svg|apple-touch-icon.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
+      ]
+    },
+    {
       "source": "/docs/rassegna-stampa/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex" }
+        { "key": "X-Robots-Tag", "value": "noindex" },
+        { "key": "Cache-Control", "value": "public, max-age=2592000" }
       ]
     }
+  ],
+  "redirects": [
+    { "source": "/admin", "destination": "/", "permanent": true },
+    { "source": "/admin/(.*)", "destination": "/", "permanent": true },
+    { "source": "/baff-mini.html", "destination": "/", "permanent": true },
+    { "source": "/baff-completo.html", "destination": "/", "permanent": true },
+    { "source": "/shop-success.html", "destination": "/shop.html", "permanent": true },
+    { "source": "/en/shop-success.html", "destination": "/en/shop.html", "permanent": true }
   ]
 }
