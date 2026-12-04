@@ -4,6 +4,9 @@
     // --- Filter buttons ---
     var filterBtns = document.querySelectorAll('.gallery-filters__btn');
     var items = document.querySelectorAll('.gallery-item');
+    var years = document.querySelectorAll('.gallery-year');
+    var sections = document.querySelectorAll('.gallery-section');
+    var counter = document.getElementById('galleryCount');
     var lightbox = document.getElementById('lightbox');
     var lightboxImg = document.getElementById('lightboxImg');
     var lightboxCaption = document.getElementById('lightboxCaption');
@@ -23,38 +26,70 @@
                 visibleItems.push(item);
             }
         });
+        if (counter) {
+            counter.textContent = visibleItems.length + (visibleItems.length === 1 ? ' foto' : ' foto');
+        }
+    }
+
+    function match(el, year) {
+        return year === 'all' || el.getAttribute('data-year') === year;
     }
 
     function filterByYear(year) {
         items.forEach(function (item) {
-            if (year === 'all' || item.getAttribute('data-year') === year) {
-                item.classList.remove('gallery-item--hidden');
-            } else {
-                item.classList.add('gallery-item--hidden');
-            }
+            item.classList.toggle('gallery-item--hidden', !match(item, year));
+        });
+        years.forEach(function (el) {
+            el.classList.toggle('gallery-year--hidden', !match(el, year));
+        });
+        sections.forEach(function (el) {
+            el.classList.toggle('gallery-section--hidden', !match(el, year));
+        });
+        filterBtns.forEach(function (b) {
+            var on = b.getAttribute('data-year') === year;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
         updateVisible();
     }
 
     filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            filterBtns.forEach(function (b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            filterByYear(btn.getAttribute('data-year'));
+            var y = btn.getAttribute('data-year');
+            filterByYear(y);
+            if (history.replaceState) {
+                history.replaceState(null, '', y === 'all' ? '#tutti' : '#anno-' + y);
+            }
         });
     });
 
-    // Init
-    updateVisible();
+    // Init: anno dall'indirizzo (#anno-2019), altrimenti il pulsante attivo, altrimenti "Tutti"
+    function yearFromHash() {
+        var m = (location.hash || '').match(/^#anno-(\d{4})$/);
+        if (m && document.querySelector('.gallery-filters__btn[data-year="' + m[1] + '"]')) return m[1];
+        if (location.hash === '#tutti') return 'all';
+        return null;
+    }
+    var start = yearFromHash();
+    if (!start) {
+        var act = document.querySelector('.gallery-filters__btn.active');
+        start = act ? act.getAttribute('data-year') : 'all';
+    }
+    filterByYear(start);
+    window.addEventListener('hashchange', function () {
+        var y = yearFromHash();
+        if (y) filterByYear(y);
+    });
 
     // --- Lightbox ---
     function openLightbox(index) {
         if (index < 0 || index >= visibleItems.length) return;
         currentIndex = index;
-        var img = visibleItems[index].querySelector('img');
-        lightboxImg.src = img.src;
+        var item = visibleItems[index];
+        var img = item.querySelector('img');
+        lightboxImg.src = item.getAttribute('data-full') || img.src;
         lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = 'BAFF ' + visibleItems[index].getAttribute('data-year');
+        lightboxCaption.textContent = item.getAttribute('data-caption') || ('BAFF ' + item.getAttribute('data-year'));
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
     }
@@ -77,11 +112,20 @@
         openLightbox(currentIndex);
     }
 
-    // Click on gallery items
+    // Click / tastiera sulle foto
     items.forEach(function (item) {
+        if (!item.hasAttribute('tabindex')) item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
         item.addEventListener('click', function () {
             var idx = visibleItems.indexOf(item);
             if (idx !== -1) openLightbox(idx);
+        });
+        item.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                var idx = visibleItems.indexOf(item);
+                if (idx !== -1) openLightbox(idx);
+            }
         });
     });
 
