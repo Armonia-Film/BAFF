@@ -1,0 +1,64 @@
+# baff.it — come è fatto il sito (registro delle decisioni)
+
+Sito del B.A. Film Festival di Busto Arsizio. Pubblicato su Vercel dal ramo
+`claude/web-dev-discussion-tAFwR`. Questo file non va online (`.vercelignore`).
+
+## Regola principale
+Il sito è **generato**. Si corregge alla sorgente e si rigenera; `_site/` non si tocca mai
+a mano (è fuori da git e Vercel lo ricostruisce a ogni pubblicazione).
+
+    python3 genera.py            # costruisce _site/ e controlla i collegamenti
+    python3 genera.py --servi    # costruisce e serve su http://127.0.0.1:8080
+
+## Dove stanno le cose
+- `sorgente/pagine/` — il contenuto di ogni pagina, **stesso percorso dell'URL**
+  (`programma.html`, `en/programma.html`, `film/accattone.html`). In testa un blocco
+  `---` con `titolo`, `descrizione`, `immagine`, `css`, `js`, eventuale `modello: edizione`.
+  Blocchi opzionali `<!-- @testa -->` (JSON-LD, stili) e `<!-- @script -->`.
+- `sorgente/dati/` — `sito.json` (edizione corrente, prossima, contatti), `menu.json`
+  (menu a 6 voci e piè di pagina, it/en), `edizioni.json` (anno, numero, date, riga,
+  copertina, albo d'oro), `rassegna.json` (458 voci), `citazioni.json` («Dicono di noi»).
+- `genera.py` — intestazione, menu, piè di pagina, `<head>` (canonical, hreflang, Open
+  Graph, JSON-LD in home), banner cookie, ricerca, sitemap.xml, robots.txt, indice della
+  ricerca (`js/indice-ricerca.js`), pagine edizione, archivio, rassegna, home.
+- Blocchi generati dai dati: nelle pagine si scrive `<!-- @inserisci nome -->`
+  (apertura, numeri, citazioni, locandine, archivio-edizioni, albo, rassegna, ospiti-2026,
+  foto-sala, foto-musica, foto-ventennale, conteggio-articoli/testate/foto).
+- `css/sito.css` — sistema grafico (dopo `style.css`, che resta per i contenuti vecchi).
+- `strumenti/immagini.py` — versioni WebP leggere (serve Pillow, si lancia a mano; i file
+  prodotti si salvano in git).
+
+## Decisioni e ragioni
+- **Generatore in Python (solo libreria standard), non Eleventy.** Eleventy era la scelta
+  consigliata, ma nel lavoro del 4/12/2026 non è stato possibile eseguire Node in locale, e
+  senza poter provare la costruzione non si cambia il modo in cui il sito va online. Lo
+  schema è lo stesso di Eleventy (modelli, dati JSON, permalink uguali agli URL): il
+  passaggio a Eleventy, se servirà, è meccanico. Su Vercel: `buildCommand python3 genera.py`,
+  `outputDirectory _site` (vedi `vercel.json`).
+- **URL invariati**: ogni pagina esce con lo stesso nome di prima (`*.html`, `en/...`).
+  Niente `cleanUrls`. I reindirizzamenti della fase 1 restano in `vercel.json`.
+- **La costruzione fallisce** se c'è un collegamento locale rotto o un'ancora mancante:
+  così un errore non va online.
+- **Modalità della home** (prima / durante / dopo il festival): calcolata alla costruzione
+  dalle date in `sito.json`. Cambiando le date si cambia la home; serve una nuova
+  pubblicazione perché la modalità cambi.
+- **Menu a 6 voci uguale su telefono e computer**: Programma, Film, Biglietti (pulsante),
+  Archivio, Vieni al festival, Stampa e sponsor. Il resto nel piè di pagina.
+- **Colori** dalla locandina XXIV di Paolo Bacilieri: blu notte `#132c49`, giallo `#f5df32`,
+  un solo rosso `#c8102e` (5,9:1 su bianco). Su fondo blu il testo è bianco o giallo, mai
+  rosso. Testo secondario `#4a5563` (7,6:1). Caratteri in locale: Montserrat (titoli) e
+  DM Sans (testo); Bebas Neue tolto.
+- **Niente emoji come icone**: le vecchie icone delle schede storia/edizione sono
+  diventate segni grafici in CSS (`storia-entry__icon--premio` ecc.).
+- **Archivio**: locandina quando c'è (2017, 2025, 2026), altrimenti una foto dell'anno
+  (`edizioni.json` → `copertina.tipo`). Albo d'oro solo con dati delle pagine edizione.
+- **Rassegna stampa**: dati in `rassegna.json`; i PDF restano in `docs/rassegna-stampa/`
+  con `X-Robots-Tag: noindex` (vercel.json). `REGISTRO.csv` non viene pubblicato.
+- **news.html** non è stata toccata nei contenuti (decisione in sospeso, vedi
+  `DA-VERIFICARE-ORGANIZZAZIONE.md`); è esclusa dall'indice della ricerca.
+- Dove manca un dato si scrive «in arrivo» e si annota in `DA-VERIFICARE-ORGANIZZAZIONE.md`.
+
+## Prove prima di pubblicare
+`python3 genera.py` (0 collegamenti rotti) e la sweep con Playwright a 390/768/1440 px
+(errori JS, sforamenti, bersagli ≥ 44 px, contrasti AA). Gli script di prova usati nella
+fase 2 sono nella cartella di lavoro del coordinatore (`baff-lavoro/fase2/prove.py`).

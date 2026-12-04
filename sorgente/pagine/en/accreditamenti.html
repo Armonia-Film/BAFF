@@ -1,0 +1,121 @@
+---
+titolo: Accreditations — B.A. Film Festival
+descrizione: Request press, industry or student accreditation for the B.A. Film Festival 2026 in Busto Arsizio.
+immagine: images/og-baff-2026.jpg
+immagine_alt: Poster of the 24th B.A. Film Festival, 2026
+js: config.js, forms.js
+---
+    <!-- Page Hero -->
+    <section class="page-hero" style="background-image: url('../images/Gemini_banner_0.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content">
+            <h1 class="page-hero__title">Accreditations</h1>
+            <p class="page-hero__subtitle">Request your accreditation for BAFF 2026</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+                <span class="breadcrumb__current">Accreditations</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Accreditation Info -->
+    <section class="page-section">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Who can request accreditation</h2>
+            <div class="page-section__content">
+                <p>The B.A. Film Festival offers accreditations for film industry professionals, journalists and cinema students. Accreditation provides priority access to screenings, special events and areas reserved for press and industry throughout the entire duration of the festival.</p>
+            </div>
+            <div class="accreditation-grid">
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Press</h3>
+                    <p class="accreditation-card__text">Reserved for journalists, film critics, bloggers and media operators with proven activity in cultural and film journalism.</p>
+                </div>
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Industry</h3>
+                    <p class="accreditation-card__text">Dedicated to distributors, producers, sales agents, festival programmers and film industry professionals.</p>
+                </div>
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Film students</h3>
+                    <p class="accreditation-card__text">Open to students enrolled in film schools, universities with degree courses in film and audiovisual disciplines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accreditation Form -->
+    <section class="page-section page-section--alt" id="accreditation-form">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Request accreditation</h2>
+            <p class="page-section__intro">Fill in the form below. We will get back to you within 48 working hours.</p>
+
+            <div id="accreditation-success" style="display:none; text-align:center; padding:3rem 1rem;">
+                <div style="font-size:3rem; margin-bottom:1rem;">&#10003;</div>
+                <h3 style="margin-bottom:0.5rem;">Request submitted</h3>
+                <p>We will get back to you within 48 hours.</p>
+            </div>
+
+            <form class="contact-form" id="accreditationForm" action="https://api.web3forms.com/submit" method="POST" data-success="accreditation-success" data-subject-fields="nome,cognome">
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="Accreditation Request BAFF 2026">
+                <input type="hidden" name="from_name" value="BAFF Accreditations">
+                <input type="hidden" name="to" value="info@bafilmfestival.it">
+                <input type="checkbox" name="botcheck" style="display:none">
+
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-nome" class="contact-form__label">First name *</label>
+                        <input type="text" id="acc-nome" name="nome" class="contact-form__input" placeholder="Your first name" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-cognome" class="contact-form__label">Last name *</label>
+                        <input type="text" id="acc-cognome" name="cognome" class="contact-form__input" placeholder="Your last name" required>
+                    </div>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-testata" class="contact-form__label">Publication / Organisation *</label>
+                        <input type="text" id="acc-testata" name="testata" class="contact-form__input" placeholder="Name of publication or organisation" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-ruolo" class="contact-form__label">Role *</label>
+                        <select id="acc-ruolo" name="ruolo" class="contact-form__select" required>
+                            <option value="" disabled selected>Select your role</option>
+                            <option value="Journalist">Journalist</option>
+                            <option value="Film critic">Film critic</option>
+                            <option value="Photographer">Photographer</option>
+                            <option value="TV/Video operator">TV/Video operator</option>
+                            <option value="Blogger/Creator">Blogger/Creator</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-email" class="contact-form__label">Email *</label>
+                        <input type="email" id="acc-email" name="email" class="contact-form__input" placeholder="Your email" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-telefono" class="contact-form__label">Phone</label>
+                        <input type="tel" id="acc-telefono" name="telefono" class="contact-form__input" placeholder="Your phone number">
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="acc-messaggio" class="contact-form__label">Message / Notes</label>
+                    <textarea id="acc-messaggio" name="messaggio" class="contact-form__textarea" rows="5" placeholder="Any notes or special requests..."></textarea>
+                </div>
+                <div class="contact-form__group">
+                    <label class="contact-form__checkbox-label">
+                        <input type="checkbox" name="privacy" required>
+                        <span>I have read and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I authorise the processing of my personal data in accordance with GDPR. *</span>
+                    </label>
+                </div>
+                <button type="submit" class="contact-form__submit">Submit request</button>
+            </form>
+        </div>
+    </section>
+
+    

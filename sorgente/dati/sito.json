@@ -1,0 +1,29 @@
+{
+ "nome": "B.A. Film Festival",
+ "sigla": "BAFF",
+ "dominio": "https://baff.it",
+ "citta": "Busto Arsizio",
+ "email": "info@bafilmfestival.it",
+ "social": {
+  "Facebook": "https://www.facebook.com/BAFilmFestival",
+  "Instagram": "https://www.instagram.com/bafilmfestival/",
+  "YouTube": "https://www.youtube.com/@bafilmfestival"
+ },
+ "istituto_antonioni": "https://www.istitutoantonioni.it",
+ "edizione_corrente": {
+  "numero": "XXIV",
+  "anno": 2026,
+  "inizio": "2026-03-21",
+  "fine": "2026-03-28",
+  "date_it": "21-28 marzo 2026",
+  "date_en": "21-28 March 2026",
+  "locandina_credito": "Paolo Bacilieri"
+ },
+ "prossima_edizione": {
+  "numero": "XXV",
+  "date_it": "",
+  "date_en": "",
+  "nota": "Date della XXV edizione: in arrivo (da comunicare dall'organizzazione)."
+ },
+ "_nota": "La modalità della home (prima / durante / dopo il festival) si calcola al momento della costruzione confrontando la data di oggi con inizio e fine dell'edizione corrente."
+}

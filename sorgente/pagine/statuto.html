@@ -1,0 +1,136 @@
+---
+titolo: Statuto — B.A. Film Festival
+descrizione: Statuto dell'Associazione B.A. Film Factory – B.A. Film Festival, Busto Arsizio.
+immagine: images/og-baff-2026.jpg
+immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
+---
+<!-- @testa -->
+<style>
+        .statuto-viewer {
+            background: #f5f5f5;
+            padding: 2rem 0 3rem;
+        }
+        .statuto-viewer__container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .statuto-viewer__toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+        .statuto-viewer__meta {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary, #666);
+            font-family: 'DM Sans', sans-serif;
+        }
+        .statuto-viewer__download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--color-accent, #CC0000);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.55rem 1.1rem;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: opacity 0.2s;
+        }
+        .statuto-viewer__download:hover { opacity: 0.85; }
+        .statuto-viewer__frame-wrap {
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+            background: #fff;
+        }
+        .statuto-viewer__iframe {
+            width: 100%;
+            height: 82vh;
+            min-height: 600px;
+            border: none;
+            display: block;
+        }
+        /* Fallback for mobile (iframe PDF not supported on iOS) */
+        .statuto-viewer__fallback {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+        }
+        .statuto-viewer__fallback p {
+            font-size: 0.95rem;
+            color: var(--color-text-secondary, #666);
+            margin-bottom: 1.5rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+        @media (max-width: 768px) {
+            .statuto-viewer__iframe { display: none; }
+            .statuto-viewer__fallback { display: block; }
+            .statuto-viewer { padding: 1.5rem 0 2rem; }
+        }
+    </style>
+<!-- @fine-testa -->
+    <!-- Page Hero -->
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_5.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content">
+            <h1 class="page-hero__title">Statuto</h1>
+            <p class="page-hero__subtitle">B.A. Film Factory — Associazione culturale</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+                <a href="istituzionale.html" class="breadcrumb__link">Istituzionale</a>
+                <span class="breadcrumb__separator">/</span>
+                <span class="breadcrumb__current">Statuto</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- PDF Viewer -->
+    <section class="statuto-viewer">
+        <div class="statuto-viewer__container">
+            <div class="statuto-viewer__toolbar">
+                <span class="statuto-viewer__meta">
+                    Statuto dell'Associazione B.A. Film Factory · Registrato il 31 gennaio 2003
+                </span>
+                <a href="BAFF_Statuto.pdf" download class="statuto-viewer__download">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Scarica PDF
+                </a>
+            </div>
+
+            <!-- Desktop: iframe embed -->
+            <div class="statuto-viewer__frame-wrap">
+                <iframe
+                    class="statuto-viewer__iframe"
+                    src="BAFF_Statuto.pdf"
+                    title="Statuto B.A. Film Factory"
+                    aria-label="Visualizzatore statuto PDF">
+                </iframe>
+            </div>
+
+            <!-- Mobile fallback (iOS non supporta iframe PDF) -->
+            <div class="statuto-viewer__fallback">
+                <p>La visualizzazione incorporata non è disponibile su questo dispositivo.</p>
+                <a href="BAFF_Statuto.pdf" target="_blank" rel="noopener noreferrer" class="statuto-viewer__download">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Apri il PDF
+                </a>
+            </div>
+        </div>
+    </section>
+
+    

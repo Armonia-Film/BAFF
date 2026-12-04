@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo nessuna dipendenza da installare",
+  "buildCommand": "python3 genera.py",
+  "outputDirectory": "_site",
   "headers": [
     {
       "source": "/(.*)",

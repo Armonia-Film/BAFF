@@ -1,0 +1,130 @@
+---
+titolo: Press Area — B.A. Film Festival
+descrizione: B.A. Film Festival press area: request press accreditation, interviews, press kit materials and media information.
+immagine: images/og-baff-2026.jpg
+immagine_alt: Poster of the 24th B.A. Film Festival, 2026
+js: config.js, forms.js
+---
+    <!-- Page Hero -->
+    <section class="page-hero" style="background-image: url('../images/Gemini_banner_4.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content">
+            <h1 class="page-hero__title">Press Area</h1>
+            <p class="page-hero__subtitle">Information and requests for media</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+                <span class="breadcrumb__current">Press</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Press Info -->
+    <section class="page-section">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Press Office</h2>
+            <div class="page-section__content">
+                <p>The B.A. Film Festival press office is available to journalists, photographers, television operators and bloggers to provide information, arrange interviews with festival guests and supply press materials and press kits.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </div>
+                    <h3 class="contact-card__title">Press Office Email</h3>
+                    <p class="contact-card__text"><a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a></p>
+                    <p class="contact-card__note">We reply within 48 working hours</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    </div>
+                    <h3 class="contact-card__title">Phone</h3>
+                    <p class="contact-card__text"><a href="tel:+390331070847">+39 0331 070847</a></p>
+                    <p class="contact-card__note">Mon&ndash;Fri 10:00 AM&ndash;6:00 PM</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card__icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </div>
+                    <h3 class="contact-card__title">Accreditations</h3>
+                    <p class="contact-card__text">For press and industry accreditations</p>
+                    <p class="contact-card__note"><a href="accreditamenti.html">Go to accreditations page &rarr;</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Press Request Form -->
+    <section class="page-section page-section--alt" id="media-request">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Media request</h2>
+            <p class="page-section__intro">Fill in the form for interview requests, press materials or other editorial needs.</p>
+
+            <div id="press-success" style="display:none; text-align:center; padding:3rem 1rem;">
+                <div style="font-size:3rem; margin-bottom:1rem;">&#10003;</div>
+                <h3 style="margin-bottom:0.5rem;">Request submitted</h3>
+                <p>We will get back to you within 48 hours.</p>
+            </div>
+
+            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST" data-success="press-success" data-subject-fields="testata">
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="Press Request BAFF 2026">
+                <input type="hidden" name="from_name" value="BAFF Press Area">
+                <input type="hidden" name="to" value="info@bafilmfestival.it">
+                <input type="checkbox" name="botcheck" style="display:none">
+
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="press-nome" class="contact-form__label">Name *</label>
+                        <input type="text" id="press-nome" name="nome" class="contact-form__input" placeholder="Your full name" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="press-testata" class="contact-form__label">Publication / Media *</label>
+                        <input type="text" id="press-testata" name="testata" class="contact-form__input" placeholder="Name of publication or media" required>
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-tipo" class="contact-form__label">Request type *</label>
+                    <select id="press-tipo" name="tipo_richiesta" class="contact-form__select" required>
+                        <option value="" disabled selected>Select request type</option>
+                        <option value="Press accreditation">Press accreditation</option>
+                        <option value="Guest interview">Guest interview</option>
+                        <option value="Press materials/press kit">Press materials / press kit</option>
+                        <option value="Photographer accreditation">Photographer accreditation</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="press-email" class="contact-form__label">Email *</label>
+                        <input type="email" id="press-email" name="email" class="contact-form__input" placeholder="Your email" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="press-telefono" class="contact-form__label">Phone</label>
+                        <input type="tel" id="press-telefono" name="telefono" class="contact-form__input" placeholder="Your phone number">
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-data" class="contact-form__label">Date / period of interest</label>
+                    <input type="text" id="press-data" name="data_interesse" class="contact-form__input" placeholder="E.g. 22-24 March 2026">
+                </div>
+                <div class="contact-form__group">
+                    <label for="press-messaggio" class="contact-form__label">Message *</label>
+                    <textarea id="press-messaggio" name="messaggio" class="contact-form__textarea" rows="5" placeholder="Describe your request..." required></textarea>
+                </div>
+                <div class="contact-form__group">
+                    <label class="contact-form__checkbox-label">
+                        <input type="checkbox" name="privacy" required>
+                        <span>I have read and accept the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I authorise the processing of my personal data in accordance with GDPR. *</span>
+                    </label>
+                </div>
+                <button type="submit" class="contact-form__submit">Submit request</button>
+            </form>
+        </div>
+    </section>
+
+    

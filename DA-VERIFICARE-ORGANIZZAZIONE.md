@@ -55,3 +55,37 @@ OSP = ospiti; SEL = selezione; IMM = immagini.
 | 25 | Moduli | Contatti, stampa e accreditamenti mostrano l'indirizzo info@bafilmfestival.it: la chiave Web3Forms non è ancora impostata | Chiave Web3Forms collegata alla casella giusta (va in `js/config.js`) |
 | 26 | Negozio | Prezzi 2026 in vetrina, «Disponibile al festival / scrivici per acquistare» | Decidere se il negozio online serve; Stripe non è attivo |
 | 27 | Banner cookie | Testo semplificato («solo cookie tecnici»; YouTube al clic) | Conferma del consulente privacy; aggiornare di conseguenza privacy.html e cookie.html |
+
+## Notizie della pagina news.html (verifica del 4/12/2026)
+
+Regola indicata dal titolare: una notizia resta solo se confermata dal vecchio sito, dalla
+rassegna stampa o da articoli di giornale. La verifica è stata fatta (vecchio sito, REGISTRO.csv
+e ricerca web): **1 notizia su 8 è confermata**. Nella fase 2 la pagina **non è stata modificata**:
+la rimozione delle notizie è stata bloccata dal controllo automatico dei permessi, perché le
+istruzioni iniziali dicevano di non toccare news.html. Decide Riccardo. Testo originale ed esito:
+
+| Data | Titolo | Testo originale | Esito della verifica |
+|---|---|---|---|
+| 1 Marzo 2026 | Annunciata la Selezione Ufficiale della XXIV edizione del B.A. Film Festival | Sono stati rivelati i titoli che comporranno la Selezione Ufficiale del BAFF 2026: dodici lungometraggi italiani e dieci opere internazionali si contenderanno i premi della XXIV edizione. Una selezione che conferma la vocazione del festival verso un cinema d'autore attento alla realtà e capace di emozionare. La commissione ha visionato oltre quattrocento opere candidate, selezionando i film che meglio rappresentano le nuove tendenze del cinema contemporaneo. | NON CONFERMATA: la stampa dà 5 opere prime italiane e 5 (o 4) internazionali, non 12 e 10; nessuna fonte per «oltre quattrocento opere» (CinemaItaliano.info, 20/2 e 28/3/2026; Il Giorno e Malpensa24, 20/2/2026) |
+| 14 Marzo 2026 | Hundreds of Beavers chiude la XXIV edizione del BAFF | A chiudere il festival, il film cult Hundreds of Beavers di Mike Cheslik — una delle opere prime più entusiasmanti degli ultimi anni, finalmente in Italia per merito di Parthenos. La proiezione si terrà all’Istituto Cinematografico Michelangelo Antonioni. «Sono felice di chiudere il festival con una proiezione a scuola e con un film che sa inventarsi una forma nuova guardando al passato: un film in cui si incontrano le comiche del cinema muto, i cartoni animati dei Looney Tunes, l’estetica e le dinamiche da videogame» — Giulio Sangiorgio, Direttore Artistico. | CONFERMATA (CinemaItaliano.info e LegnanoNews, 13/3/2026). Nota: la stampa data la notizia 13 marzo; la citazione di Sangiorgio nelle fonti è «…con una proiezione a scuola, all’ICMA, e con un film…» |
+| 28 Febbraio 2026 | Masterclass con Lucia Mancini: il cinema come specchio della realtà | Il Presidente di Giuria terrà una masterclass aperta al pubblico il 17 marzo presso il Teatro Sociale. Un incontro imperdibile per scoprire il metodo creativo di una delle grandi registe italiane. | NON CONFERMATA: nessuna fonte; le giurie 2026 erano Gli Spietati, Salotto Monogatari e Casaba, giuria di studenti (CinemaItaliano.info, 28/3/2026) |
+| 25 Febbraio 2026 | Apertura della biglietteria online: abbonamenti e singoli ingressi disponibili | È possibile acquistare i biglietti per tutte le proiezioni e gli eventi della XXIV edizione. Disponibili abbonamenti settimanali e giornalieri a prezzi ridotti per studenti e over 65. | NON CONFERMATA: LegnanoNews (13/3/2026) dice biglietti disponibili dal 16 marzo; nessuna fonte per abbonamenti e riduzioni |
+| 20 Febbraio 2026 | La XXIV edizione del BAFF dedicata al tema "Frontiere" | Il tema portante dell'edizione 2026 sarà "Frontiere": confini geografici, culturali e interiori raccontati attraverso il linguaggio del cinema. Un filo conduttore che attraverserà tutte le sezioni del festival. | NON CONFERMATA: nessuna fonte parla di un tema «Frontiere» |
+| 15 Febbraio 2026 | Record di iscrizioni per il concorso internazionale: oltre 400 film candidati | Mai così tante opere candidate al concorso internazionale del BAFF. La commissione di selezione ha iniziato il lavoro di visione e valutazione per comporre il programma definitivo. | NON CONFERMATA: nessuna fonte (l’unico dato trovato: 50 candidature per Visioni Future, Malpensa24) |
+| 10 Febbraio 2026 | Rassegna "I primi passi dei maestri": il programma completo | Svelato il programma della rassegna dedicata alle opere prime dei grandi registi. Da Fellini a Ferreri, da Scorsese a Wong Kar-wai: un viaggio nelle origini del grande cinema. | NON CONFERMATA: la sezione 2026 si chiamava «Prima di diventare grandi» (Carrisi, Corsicato, Vanzina; Il Giorno e Malpensa24, 20/2/2026) |
+| 5 Febbraio 2026 | Nuova partnership con il Centro Sperimentale di Cinematografia | Il BAFF e il Centro Sperimentale di Cinematografia annunciano una collaborazione per la formazione e il sostegno ai giovani filmmaker. Workshop e incontri durante tutta la settimana del festival. | NON CONFERMATA: nessuna fonte; i partner di Visioni Future citati dalla stampa sono Milano Film Network e Istituto Antonioni |
+
+## Fase 2 (nuovo sito): dati che mancano e scelte da confermare
+
+| # | Tema | Situazione nel sito | Cosa serve |
+|---|---|---|---|
+| 28 | Locandine | Locandine ufficiali in archivio solo per 2017 (banner), 2025 e 2026; per gli altri anni l'archivio mostra una foto dell'edizione | File delle locandine 2003-2016 e 2018-2024 |
+| 29 | XXIV edizione | Home e albo d'oro: «premiati, numeri e foto della XXIV edizione: in arrivo» | Premiati 2026, spettatori, 8-10 foto con crediti |
+| 30 | XXV edizione | Home: «le date saranno pubblicate qui»; pagina «Iscrivi il tuo film»: «Il bando della XXV edizione sarà pubblicato qui» | Date, bando, regolamento, scadenze, piattaforma e quota di iscrizione |
+| 31 | Area stampa | Logo in alta definizione, cartella stampa, referente dell'ufficio stampa e date degli accrediti: «in arrivo». I vecchi pulsanti «Scarica» portavano a «#» e sono stati tolti; tolto anche l'elenco di articoli scritto a mano (doppione della rassegna, con voci senza titolo come «Stampa nazionale») | File del logo, cartella stampa, nome e recapito del referente |
+| 32 | Sostieni il BAFF | Pacchetti e rapporto di fine edizione: «in arrivo» | Livelli di sponsorizzazione e benefici |
+| 33 | Scuole | Calendario, prenotazione e schede didattiche: «in arrivo» | Modalità di prenotazione delle classi, referente |
+| 34 | Foto con minori | La scheda 2021 dell'archivio mostra una sala di studenti (volti piccoli, da lontano); la foto «La sala» in home è presa di spalle | Conferma del consenso o scelta di un'altra foto |
+| 35 | Serata finale 2026 | Il sito indica il Gran Concerto Finale del 28 marzo; Il Giorno e ilBustese (20/2/2026) annunciavano la chiusura con Sergio Rubini | Conferma di com'è andata la serata finale (vedi anche punto 11) |
+| 36 | Date 2003-2014 | Le pagine edizione di quegli anni mostrano solo «Busto Arsizio» senza date | Vedi punto 9 |
+| 37 | Albo d'oro | Costruito solo con i dati delle pagine edizione (confermati dalla stampa per 2016, 2018, 2020, 2022-2025); Platinum 2004 non indicato | Conferma dell'elenco e del Platinum 2004 |

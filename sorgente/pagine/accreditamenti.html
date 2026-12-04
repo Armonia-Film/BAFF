@@ -1,0 +1,118 @@
+---
+titolo: Accreditamenti — B.A. Film Festival
+descrizione: Richiedi l'accreditamento stampa, industria o studenti per il B.A. Film Festival 2026 a Busto Arsizio.
+immagine: images/og-baff-2026.jpg
+immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
+js: config.js, forms.js
+---
+    <!-- Page Hero -->
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_0.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content">
+            <h1 class="page-hero__title">Accreditamenti</h1>
+            <p class="page-hero__subtitle">Richiedi il tuo accreditamento per il BAFF 2026</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html" class="breadcrumb__link">Home</a>
+                <span class="breadcrumb__separator">/</span>
+                <span class="breadcrumb__current">Accreditamenti</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Accreditation Info -->
+    <section class="page-section">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Chi pu&ograve; richiedere l'accreditamento</h2>
+            <div class="page-section__content">
+                <p>Il B.A. Film Festival offre accreditamenti per professionisti del settore cinematografico, giornalisti e studenti di cinema. L'accreditamento consente l'accesso prioritario alle proiezioni, agli eventi speciali e alle aree riservate alla stampa e all'industria durante l'intera durata del festival.</p>
+            </div>
+            <div class="accreditation-grid">
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Stampa</h3>
+                    <p class="accreditation-card__text">Riservato a giornalisti, critici cinematografici, blogger e operatori dei media con comprovata attivit&agrave; nel settore dell'informazione culturale e cinematografica.</p>
+                </div>
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Industria</h3>
+                    <p class="accreditation-card__text">Dedicato a distributori, produttori, agenti di vendita, programmatori di festival e professionisti dell'industria cinematografica.</p>
+                </div>
+                <div class="accreditation-card">
+                    <h3 class="accreditation-card__title">Studenti cinema</h3>
+                    <p class="accreditation-card__text">Aperto agli studenti iscritti a scuole di cinema, universit&agrave; con corsi di laurea in discipline cinematografiche e audiovisive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accreditation Form -->
+    <section class="page-section page-section--alt" id="form-accreditamento">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Richiedi accreditamento</h2>
+            <p class="page-section__intro">Compila il modulo sottostante. Ti risponderemo entro 48 ore lavorative.</p>
+
+            <div id="accreditation-success" style="display:none; text-align:center; padding:3rem 1rem;">
+                <div style="font-size:3rem; margin-bottom:1rem;">&#10003;</div>
+                <h3 style="margin-bottom:0.5rem;">Richiesta inviata</h3>
+                <p>Ti risponderemo entro 48 ore.</p>
+            </div>
+
+            <form class="contact-form" id="accreditationForm" action="https://api.web3forms.com/submit" method="POST" data-success="accreditation-success" data-subject-fields="nome,cognome">
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="Richiesta Accreditamento BAFF 2026">
+                <input type="hidden" name="from_name" value="BAFF Accreditamenti">
+                <input type="hidden" name="to" value="info@bafilmfestival.it">
+                <input type="checkbox" name="botcheck" style="display:none">
+
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-nome" class="contact-form__label">Nome *</label>
+                        <input type="text" id="acc-nome" name="nome" class="contact-form__input" placeholder="Il tuo nome" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-cognome" class="contact-form__label">Cognome *</label>
+                        <input type="text" id="acc-cognome" name="cognome" class="contact-form__input" placeholder="Il tuo cognome" required>
+                    </div>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-testata" class="contact-form__label">Testata / Organizzazione *</label>
+                        <input type="text" id="acc-testata" name="testata" class="contact-form__input" placeholder="Nome della testata o organizzazione" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-tipo" class="contact-form__label">Tipo accredito *</label>
+                        <select id="acc-tipo" name="tipo_accredito" class="contact-form__select" required>
+                            <option value="" disabled selected>Seleziona il tipo di accredito</option>
+                            <option value="Stampa">Stampa</option>
+                            <option value="Professionale">Professionale</option>
+                            <option value="Studenti">Studenti</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="contact-form__row">
+                    <div class="contact-form__group">
+                        <label for="acc-email" class="contact-form__label">Email *</label>
+                        <input type="email" id="acc-email" name="email" class="contact-form__input" placeholder="La tua email" required>
+                    </div>
+                    <div class="contact-form__group">
+                        <label for="acc-telefono" class="contact-form__label">Telefono</label>
+                        <input type="tel" id="acc-telefono" name="telefono" class="contact-form__input" placeholder="Il tuo numero di telefono">
+                    </div>
+                </div>
+                <div class="contact-form__group">
+                    <label for="acc-messaggio" class="contact-form__label">Messaggio *</label>
+                    <textarea id="acc-messaggio" name="messaggio" class="contact-form__textarea" rows="5" placeholder="Eventuali note o richieste particolari..." required></textarea>
+                </div>
+                <div class="contact-form__group">
+                    <label class="contact-form__checkbox-label">
+                        <input type="checkbox" name="privacy" required>
+                        <span>Ho letto e accetto la <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. Autorizzo il trattamento dei miei dati personali ai sensi del GDPR. *</span>
+                    </label>
+                </div>
+                <button type="submit" class="contact-form__submit">Invia richiesta</button>
+            </form>
+        </div>
+    </section>
+
+    

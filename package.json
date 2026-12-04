@@ -1,0 +1,9 @@
+{
+  "name": "baff-sito",
+  "private": true,
+  "description": "Sito del B.A. Film Festival (baff.it). Il generatore è genera.py (solo libreria standard di Python): nessuna dipendenza npm.",
+  "scripts": {
+    "build": "python3 genera.py",
+    "start": "python3 genera.py --servi"
+  }
+}
