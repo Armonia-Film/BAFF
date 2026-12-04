@@ -8,46 +8,6 @@
     <link rel="stylesheet" href="css/fonts.css?v=20261204">
     <link rel="stylesheet" href="css/style.css?v=20261204">
     <style>
-    /* === PRIMA SCHERMATA: LOCANDINA XXIV === */
-    .hero-xxiv { background: #16233f; color: #fff; margin-top: calc(var(--top-bar-height, 0px) + var(--header-height)); }
-    .hero-xxiv__inner {
-        max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem;
-        display: grid; grid-template-columns: minmax(260px, 460px) 1fr; gap: 3rem; align-items: center;
-    }
-    .hero-xxiv__poster { margin: 0; }
-    .hero-xxiv__poster img { display: block; width: 100%; height: auto; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
-    .hero-xxiv__poster figcaption { font-size: 0.8rem; color: #d6dcea; margin-top: 0.6rem; }
-    .hero-xxiv__eyebrow { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #f2e14c; margin: 0 0 0.75rem; }
-    .hero-xxiv__title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; margin: 0 0 1rem; color: #fff; }
-    .hero-xxiv__lead { font-family: 'DM Sans', sans-serif; font-size: 1.125rem; line-height: 1.6; color: #eef1f7; max-width: 34em; margin: 0 0 1.75rem; }
-    .hero-xxiv__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .hero-xxiv__btn {
-        display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem;
-        background: #cc0000; color: #fff; border: 2px solid #cc0000; border-radius: 3px; text-decoration: none;
-        font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    }
-    .hero-xxiv__btn:hover { background: #a80000; border-color: #a80000; color: #fff; }
-    .hero-xxiv__btn--ghost { background: transparent; border-color: #fff; }
-    .hero-xxiv__btn--ghost:hover { background: #fff; color: #16233f; border-color: #fff; }
-    @media (max-width: 767px) {
-        .hero-xxiv { margin-top: var(--header-height); }
-        .hero-xxiv__inner { grid-template-columns: 1fr; gap: 1rem; padding: 1rem 1rem 1.75rem; }
-        .hero-xxiv__poster { width: min(62vw, 280px); margin: 0 auto; }
-        .hero-xxiv__poster figcaption { text-align: center; }
-        .hero-xxiv__title { font-size: 2rem; margin-bottom: 0.75rem; }
-        .hero-xxiv__lead { font-size: 1rem; margin-bottom: 1.25rem; }
-        .hero-xxiv__btn { flex: 1 1 100%; }
-    }
-
-    /* === RIVEDI LA XXIV EDIZIONE === */
-    .xxiv-recap__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cc0000; margin: 0 0 0.25rem; }
-    .xxiv-recap__text { font-size: 1.05rem; line-height: 1.65; max-width: 68ch; }
-    .xxiv-recap__links { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .xxiv-recap__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid #cc0000; color: #cc0000; border-radius: 3px; font-weight: 700; text-decoration: none; }
-    .xxiv-recap__links a:hover { background: #cc0000; color: #fff; }
-    .xxiv-recap__next { margin-top: 1rem; padding: 1rem 1.25rem; background: #f5f5f5; border-left: 4px solid #cc0000; line-height: 1.6; }
-    .xxiv-recap__next a { color: #a80000; text-decoration: underline; }
-
     /* === QUICK NAV BAR === */
     .quicknav {
         background: #fff;
@@ -217,7 +177,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <figure class="hero-xxiv__poster">
                 <img src="images/baff-2026-locandina-xxiv-800.webp"
                      srcset="images/baff-2026-locandina-xxiv-800.webp 800w, images/baff-2026-locandina-xxiv-1600.webp 1600w"
-                     sizes="(max-width: 767px) 92vw, 460px"
+                     sizes="(max-width: 767px) 62vw, 460px"
                      width="800" height="1120" fetchpriority="high" decoding="async"
                      alt="Locandina della XXIV edizione del B.A. Film Festival, 21-28 marzo 2026: due uomini alla guida di un taxi in una città illustrata">
                 <figcaption>Locandina 2026, illustrazione di Paolo Bacilieri</figcaption>
