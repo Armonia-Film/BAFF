@@ -3420,12 +3420,17 @@ button.hero__scroll-arrow {
    ANIMATIONS (Intersection Observer)
    ============================================ */
 .fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    opacity: 1;
 }
 
-.fade-in.visible {
+/* Si nasconde solo se il JavaScript è attivo (classe .js su <html>) */
+.js .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.js .fade-in.visible {
     opacity: 1;
     transform: translateY(0);
 }
@@ -6945,6 +6950,7 @@ html body .top-bar__link { display: inline-flex; align-items: center; min-height
 
 /* Barra principale del computer: 9 voci, più compatta */
 @media (min-width: 1025px) {
+    html body .header__burger { display: none; }
     html body .header__nav { gap: 1.25rem; }
     html body .header__nav-link { font-size: 0.75rem; letter-spacing: 0.04em; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
 }
@@ -6955,3 +6961,11 @@ html body .top-bar__link { display: inline-flex; align-items: center; min-height
     html body .header__container { padding: 0 1.25rem; }
 }
 html body .header__nav-link--tickets { color: var(--color-accent); font-weight: 700; }
+
+/* Immagini: anni su una riga scorrevole sul telefono */
+.gallery-note { font-size: 0.9rem; color: #555; margin: 0.5rem 0 0; }
+.gallery-note a { color: var(--color-accent); text-decoration: underline; }
+@media (max-width: 767px) {
+    html body .gallery-filters { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start; padding-bottom: 4px; }
+    html body .gallery-filters__btn { flex: 0 0 auto; }
+}

@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 /* ============================================
    B.A. Film Festival — Main JavaScript
    ============================================ */
@@ -326,6 +327,9 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     });
+
+    // Sicurezza: dopo 2,5 s tutto visibile (stampa, anteprime, osservatore assente)
+    setTimeout(() => fadeElements.forEach(el => el.classList.add('visible')), 2500);
 
     fadeElements.forEach((el, i) => {
         const delayClass = `fade-in-delay-${(i % 4) + 1}`;
