@@ -1,3 +1,4 @@
+document.documentElement.classList.add('js');
 /* ============================================
    B.A. Film Festival — Main JavaScript
    ============================================ */
@@ -27,12 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenu.classList.add('is-open');
         burgerBtn.classList.add('active');
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('menu-open');
     }
 
     function closeMobileMenu() {
         mobileMenu.classList.remove('is-open');
         burgerBtn.classList.remove('active');
         document.body.style.overflow = '';
+        document.body.classList.remove('menu-open');
     }
 
     if (burgerBtn && mobileMenu) {
@@ -251,66 +254,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- i18n helper ---
     const isEnglish = document.documentElement.lang === 'en';
 
-    // --- Newsletter Form (Web3Forms) ---
-    const newsletterForms = document.querySelectorAll('.newsletter__form');
+    // Moduli (newsletter, contatti, stampa, accreditamenti): js/forms.js
 
-    newsletterForms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = form.querySelector('.newsletter__input');
-            const btn = form.querySelector('.newsletter__btn');
-            const successMsg = form.parentElement.querySelector('.newsletter__success');
-
-            if (!input || !input.value || !input.validity.valid) return;
-
-            btn.disabled = true;
-            var data = new FormData(form);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: data
-            }).then(function(res) {
-                return res.json();
-            }).then(function(json) {
-                if (json.success) {
-                    form.style.display = 'none';
-                    if (successMsg) successMsg.style.display = 'block';
-                } else {
-                    btn.disabled = false;
-                    alert(isEnglish ? 'Error. Please try again later.' : 'Errore. Riprova più tardi.');
-                }
-            }).catch(function() {
-                btn.disabled = false;
-                alert(isEnglish ? 'Network error. Please try again later.' : 'Errore di rete. Riprova più tardi.');
-            });
+    // --- Video YouTube: si caricano solo al clic, dal dominio senza cookie ---
+    document.querySelectorAll('.yt-facade').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.className = 'yt-frame';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.yt) + '?autoplay=1&rel=0';
+            f.title = btn.dataset.title || 'YouTube';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            btn.replaceWith(f);
+            f.focus();
         });
     });
-
-    // --- Contact Form (legacy fallback for forms without Web3Forms) ---
-    const contactForm = document.querySelector('.contact-form:not([action])');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = contactForm.querySelector('.contact-form__submit');
-
-            if (contactForm.checkValidity()) {
-                const originalText = btn.textContent;
-                btn.textContent = isEnglish ? 'Message sent!' : 'Messaggio inviato!';
-                btn.style.background = '#2d6a4f';
-                btn.disabled = true;
-                contactForm.reset();
-
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                }, 3000);
-            } else {
-                contactForm.reportValidity();
-            }
-        });
-    }
 
     // --- Cookie Banner ---
     const cookieBanner = document.getElementById('cookieBanner');
@@ -368,6 +327,9 @@ document.addEventListener('DOMContentLoaded', () => {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     });
+
+    // Sicurezza: dopo 2,5 s tutto visibile (stampa, anteprime, osservatore assente)
+    setTimeout(() => fadeElements.forEach(el => el.classList.add('visible')), 2500);
 
     fadeElements.forEach((el, i) => {
         const delayClass = `fade-in-delay-${(i % 4) + 1}`;

@@ -2,15 +2,29 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edizione 2025 — XXIII BAFF — B.A. Film Festival</title>
     <meta name="description" content="BAFF 2025, XXIII edizione del B.A. Film Festival di Busto Arsizio (29 marzo – 5 aprile 2025): ospiti, premiati, film e immagini dall’archivio del festival.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/archivio.css">
+    <link rel="canonical" href="https://baff.it/edizione-2025.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B.A. Film Festival">
+    <meta property="og:title" content="Edizione 2025 — XXIII BAFF — B.A. Film Festival">
+    <meta property="og:description" content="BAFF 2025, XXIII edizione del B.A. Film Festival di Busto Arsizio (29 marzo – 5 aprile 2025): ospiti, premiati, film e immagini dall’archivio del festival.">
+    <meta property="og:url" content="https://baff.it/edizione-2025.html">
+    <meta property="og:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Locandina della XXIV edizione del B.A. Film Festival, 2026">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Edizione 2025 — XXIII BAFF — B.A. Film Festival">
+    <meta name="twitter:description" content="BAFF 2025, XXIII edizione del B.A. Film Festival di Busto Arsizio (29 marzo – 5 aprile 2025): ospiti, premiati, film e immagini dall’archivio del festival.">
+    <meta name="twitter:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <link rel="stylesheet" href="css/fonts.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/archivio.css?v=20261204">
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('img').forEach(function(img) {
@@ -30,11 +44,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="top-bar">
         <div class="top-bar__container">
             <div class="top-bar__left">
-                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="top-bar__link">Istituto Antonioni</a> |
                 <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
                 <a href="stampa.html" class="top-bar__link">Stampa</a>
                 <a href="rassegna-stampa.html" class="top-bar__link">Rassegna stampa</a>
                 <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="luoghi.html" class="top-bar__link">Luoghi</a>
+                <a href="giuria.html" class="top-bar__link">Giuria</a>
                 <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
             </div>
             <div class="top-bar__right">
@@ -48,24 +64,22 @@ document.addEventListener('DOMContentLoaded', function() {
     <header class="header" id="header">
         <div class="header__container">
             <a href="index.html" class="header__logo">
-                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+                <img src="images/logo-baff-header.png" alt="B.A. Film Festival" class="header__logo-img" width="410" height="280" decoding="async">
             </a>
-            <nav class="header__nav" id="mainNav">
-                <a href="festival.html" class="header__nav-link header__nav-link--active">Il Festival</a>
+            <nav class="header__nav" id="mainNav" aria-label="Principale">
+                <a href="festival.html" class="header__nav-link">Il Festival</a>
                 <a href="programma.html" class="header__nav-link">Programma</a>
-                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="selezione.html" class="header__nav-link">Selezione</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link header__nav-link--tickets">Biglietti</a>
                 <a href="ospiti.html" class="header__nav-link">Ospiti</a>
-                <a href="giuria.html" class="header__nav-link">Giuria</a>
-                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="archivio.html" class="header__nav-link">Archivio edizioni</a>
+                <a href="immagini.html" class="header__nav-link">Immagini</a>
+                <a href="rassegna-stampa.html" class="header__nav-link">Rassegna stampa</a>
                 <a href="sponsor.html" class="header__nav-link">Sponsor</a>
             </nav>
             <button class="search-trigger header__search-btn" aria-label="Cerca">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            </a>
             <button class="header__burger" id="burgerBtn" aria-label="Menu">
                 <span></span>
                 <span></span>
@@ -78,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="mobile-menu__content">
             <div class="mobile-menu__header">
-                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo" width="410" height="280">
                 <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -91,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
                     <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
                     <a href="rassegna-stampa.html" class="mobile-menu__link mobile-menu__link--sub">Rassegna stampa</a>
-                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="luoghi.html" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
                     <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
                 </div>
                 <div class="mobile-menu__group">
@@ -100,7 +114,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
                     <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
                     <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
-                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
                     <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
                     <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
                     <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
@@ -113,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
                     <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
                 </div>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Biglietti</a>
                 <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
                 <a href="giuria.html" class="mobile-menu__link">Giuria</a>
                 <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
@@ -143,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <nav class="festival-subnav" id="edSubnav">
       <div class="festival-subnav__container">
-        <a href="#programma-2025" class="festival-subnav__link">Programa</a><a href="#post-baff-2025-il-programma-sta-arrivando" class="festival-subnav__link">BAFF – Il programma sta arrivando</a><a href="#post-contest-visioni-future-2025-primi-passi-dautore" class="festival-subnav__link">CONTEST VISIONI FUTURE – primi p…</a><a href="rassegna-stampa.html" class="festival-subnav__link">Rassegna stampa</a>
+        <a href="#ospiti-premi-2025" class="festival-subnav__link">Ospiti e premi</a><a href="#programma-2025" class="festival-subnav__link">Programma</a><a href="#post-contest-visioni-future-2025-primi-passi-dautore" class="festival-subnav__link">Contest Visioni Future</a><a href="rassegna-stampa.html" class="festival-subnav__link">Rassegna stampa</a>
       </div>
     </nav>
     <section class="page-section">
@@ -162,12 +175,12 @@ document.addEventListener('DOMContentLoaded', function() {
     </section>
     <section class="page-section page-section--alt" id="programma-2025">
         <div class="page-section__container">
-            <h2 class="page-section__title">Programa</h2>
-            <details class="archivio-details"><summary>Mostra programa</summary>
+            <h2 class="page-section__title">Programma</h2>
+            <details class="archivio-details"><summary>Mostra il programma</summary>
 <div class="archivio-testo"><h3>PROGRAMMA 2025</h3>
 <p><strong>Ingresso agli eventi almeno 30 minuti prima</strong> dall’orario di inizio</p>
 <h3>Sabato 29 marzo</h3>
-<p><strong>16.00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass<br> </strong><strong>I primi passi dei maestri – Giulio Sangiorgio racconta David Cronenberg</strong><strong><br> </strong></em></p>
+<p><strong>16:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass<br> </strong><strong>I primi passi dei maestri – Giulio Sangiorgio racconta David Cronenberg</strong><strong><br> </strong></em></p>
 <p><strong>20:30<br> Cinema Teatro Manzoni</strong><br> Busto Arsizio – Via Calatafimi, 5<br> Ingresso €12<strong><br> <em>Evento speciale</em><br> <em>Incontro con David Cronenberg e Gianni Canova</em><br> </strong>A seguire<br> <em><strong>Anteprima italiana di </strong></em><em><strong>The Shrouds – Segreti sepolti di David Cronenberg</strong></em> (Canada/Francia, 2024, 119’, lingua originale sottotitolato in italiano)</p>
 <h3>Domenica 30 marzo</h3>
 <p><strong>15:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass</strong></em><br> <strong><em>I primi passi dei maestri – Incontro con Michelangelo Frammartino</em><br> </strong></p>
@@ -177,55 +190,62 @@ document.addEventListener('DOMContentLoaded', function() {
 <p><strong>09:00</strong><br> <strong>Cinema Teatro Manzoni</strong><br> Busto Arsizio – Via Calatafimi, 5<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Made in Italy – Scuole</strong></em><br> <em><strong>Il ragazzo dai pantaloni rosa</strong> </em>di Margherita Ferri (Italia, 2024,114’)<br> Proiezione del cortometraggio<br> <em><strong>Outismo</strong></em> di Luciano Peritore (Italia, 2024, 15’), <strong><em>con intervento della Dott.ssa Chiara Pigni</em></strong></p>
 <p><strong>09:30</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Evento speciale</strong></em><br> <em><strong>Bestiari, erbari, lapidari</strong></em> di Massimo D’Anolfi e Martina Parenti (Italia, 2024, 206’)</p>
 <p><strong>15:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass</strong></em><br> <strong><em>I primi passi dei maestri – Incontro con Massimo D’Anolfi e Martina Parenti</em><br> </strong></p>
-<p><strong>20.45</strong><br> <strong>Cinema Teatro Dante</strong><br> Castellanza – Via Dante Alighieri, 5<br> Ingresso €5<br> <em><strong>Evento speciale<br> </strong></em><em><strong>Incontro con Elisabetta Sgarbi</strong></em><br> A seguire<br> <em><strong>La notte che si sposta – Gianfranco Ferron</strong>i</em> (Italia, 2002, 31’)<br> <em><strong>La lingua dei furfanti – Romanino</strong></em> (Italia, 2016, 32’)<br> <em><strong>Gatto e la casa dei fantasmi</strong></em> (Italia, 2023, 30’)</p>
+<p><strong>20:45</strong><br> <strong>Cinema Teatro Dante</strong><br> Castellanza – Via Dante Alighieri, 5<br> Ingresso €5<br> <em><strong>Evento speciale<br> </strong></em><em><strong>Incontro con Elisabetta Sgarbi</strong></em><br> A seguire<br> <em><strong>La notte che si sposta – Gianfranco Ferroni</strong></em> (Italia, 2002, 31’)<br> <em><strong>La lingua dei furfanti – Romanino</strong></em> (Italia, 2016, 32’)<br> <em><strong>Gatto e la casa dei fantasmi</strong></em> (Italia, 2023, 30’)</p>
 <h3>Martedì 1 aprile</h3>
-<p><strong>09</strong><strong>:00</strong><br> <strong>Cinema Teatro Lux</strong><br> Busto Arsizio – Piazza San Donato, 6<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso Italiano/Made in Italy </strong></em>– Scuole/Sale della comunità per il Giubileo<br> <em><strong>Anywhere Anytime </strong></em>di Milad Tangshir (Italia, 2024, 80’)<strong><em>alla presenza del regista</em><br> </strong></p>
+<p><strong>09:00</strong><br> <strong>Cinema Teatro Lux</strong><br> Busto Arsizio – Piazza San Donato, 6<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso Italiano/Made in Italy </strong></em>– Scuole/Sale della comunità per il Giubileo<br> <em><strong>Anywhere Anytime </strong></em>di Milad Tangshir (Italia, 2024, 80’)<strong><em>alla presenza del regista</em><br> </strong></p>
 <p><strong>15:00<br> Cinema Fratello Sole</strong><br> Busto Arsizio VA – Via M. D’Azeglio, 1<br> Ingresso €5 per l’intero pomeriggio<br> <em><strong>Concorso internazionale</strong></em><br> <em><strong>King Baby</strong> </em>di Kit Redstone &amp; Arran Shearing (Gran Bretagna/Francia/Canada, 2024, 91’)</p>
 <p>A seguire</p>
-<p><strong>17.00<br> </strong><em><strong>Concorso internazionale</strong></em><br> <strong><em>Fogo do vento </em></strong>di Marta Mateus (Portogallo/Svizzera/Francia, 2024, 72’)</p>
-<p><strong>20:30</strong><br> <strong>Cinema Teatro San Giovanni Bosco</strong><br> Busto Arsizio – Via Bergamo, 12<br> Ingresso €8<br> <em><strong>Evento speciale</strong></em><br> <em><strong>Jesus Loves the Fo</strong><strong>ols</strong><strong> di Filippo D’ Angelo, Dimitris Statiris, Mauro Ermanno Giovanardi</strong></em> (Italia, 2024, 70’) <em><strong>alla presenza degli autori<br> </strong></em>A seguire<br> <em><strong>Live set con Mauro Ermanno Giovanardi, Marco Carusino e la special guest Cristina Donà</strong></em></p>
+<p><strong>17:00<br> </strong><em><strong>Concorso internazionale</strong></em><br> <strong><em>Fogo do vento </em></strong>di Marta Mateus (Portogallo/Svizzera/Francia, 2024, 72’)</p>
+<p><strong>20:30</strong><br> <strong>Cinema Teatro San Giovanni Bosco</strong><br> Busto Arsizio – Via Bergamo, 12<br> Ingresso €8<br> <em><strong>Evento speciale</strong></em><br> <em><strong>Jesus Loves the Fools</strong><strong> di Filippo D’Angelo, Dimitris Statiris, Mauro Ermanno Giovanardi</strong></em> (Italia, 2024, 70’) <em><strong>alla presenza degli autori<br> </strong></em>A seguire<br> <em><strong>Live set con Mauro Ermanno Giovanardi, Marco Carusino e la special guest Cristina Donà</strong></em></p>
 <h3>Mercoledì 2 aprile</h3>
-<p><strong>9</strong><strong>:00</strong><br> <strong>Cinema Teatro Manzoni</strong><br> Busto Arsizio – Via Calatafimi, 5<br> Ingresso libero<br> <em><strong>Concorso italiano/Made in Italy – Scuole</strong></em><br> <em><strong>Quasi a casa </strong></em>di Carolina Pavone (Italia, 2024, 94’) <strong><em>alla presenza della regista</em><br> </strong></p>
-<p><strong>15.00</strong><br> <strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso €5 per l’intero pomeriggio<br> <em><strong>Concorso italiano</strong></em><br> <em><strong>Diciannove</strong></em> di Giovanni Tortorici (Italia/Gran Bretagna, 2024, 108’)</p>
+<p><strong>09:00</strong><br> <strong>Cinema Teatro Manzoni</strong><br> Busto Arsizio – Via Calatafimi, 5<br> Ingresso libero<br> <em><strong>Concorso italiano/Made in Italy – Scuole</strong></em><br> <em><strong>Quasi a casa </strong></em>di Carolina Pavone (Italia, 2024, 94’) <strong><em>alla presenza della regista</em><br> </strong></p>
+<p><strong>15:00</strong><br> <strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso €5 per l’intero pomeriggio<br> <em><strong>Concorso italiano</strong></em><br> <em><strong>Diciannove</strong></em> di Giovanni Tortorici (Italia/Gran Bretagna, 2024, 108’)</p>
 <p>A seguire</p>
-<p><strong>17.00<br> </strong><em><strong>Concorso internazionale</strong></em><br> <em><strong>Eephus</strong></em> di Carson Lund (Usa/Francia, 2024, 98’)<br> in collaborazione con NOAM Faenza Film Festival</p>
-<p><strong>20.30</strong><br> <strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso € 8<br> <em><strong>Evento speciale</strong></em><br> <em><strong>Amichemai di Maurizio Nichetti</strong></em> (Italia, 2024, 90’) <strong><em>alla presenza del regista</em><br> </strong></p>
-<p><strong>21.00</strong><br> <strong>Sala Ratti</strong><br> Legnano – Corso Magenta, 9<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso italiano<br> </strong></em><strong><em>Ciao bambino </em></strong>di Edgardo Pistone (Italia, 2024, 100’) <em><strong>alla presenza del regista</strong></em></p>
+<p><strong>17:00<br> </strong><em><strong>Concorso internazionale</strong></em><br> <em><strong>Eephus</strong></em> di Carson Lund (Usa/Francia, 2024, 98’)<br> in collaborazione con NOAM Faenza Film Festival</p>
+<p><strong>20:30</strong><br> <strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso € 8<br> <em><strong>Evento speciale</strong></em><br> <em><strong>Amichemai di Maurizio Nichetti</strong></em> (Italia, 2024, 90’) <strong><em>alla presenza del regista</em><br> </strong></p>
+<p><strong>21:00</strong><br> <strong>Sala Ratti</strong><br> Legnano – Corso Magenta, 9<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso italiano<br> </strong></em><strong><em>Ciao bambino </em></strong>di Edgardo Pistone (Italia, 2024, 100’) <em><strong>alla presenza del regista</strong></em></p>
 <h3>Giovedì 3 aprile</h3>
-<p><strong>11.00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass</strong></em><br> <em><strong>I primi passi dei maestri – Incontro con Donato Sansone</strong></em></p>
-<p><strong>20.30</strong><br> <strong>Cinema Teatro Lux</strong><br> Busto Arsizio – Piazza San Donato, 6<br> Ingresso €8<strong><br> <em>I primi passi dei maestri – Incontro con Giuseppe Tornatore</em></strong><br> A seguire<br> <em><strong>Il camorrista di Giuseppe Tornatore</strong></em> (Italia, 1986, 168’)</p>
-<p><strong>21.00</strong><br> <strong>Sala Ratti</strong><br> Legnano – Corso Magenta, 9<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso internazionale</strong></em><br> <em><strong>Cyclemahesh</strong></em> di Suhel Banerjee (India, 2024, 61’)</p>
+<p><strong>11:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Masterclass</strong></em><br> <em><strong>I primi passi dei maestri – Incontro con Donato Sansone</strong></em></p>
+<p><strong>20:30</strong><br> <strong>Cinema Teatro Lux</strong><br> Busto Arsizio – Piazza San Donato, 6<br> Ingresso €8<strong><br> <em>I primi passi dei maestri – Incontro con Giuseppe Tornatore</em></strong><br> A seguire<br> <em><strong>Il camorrista di Giuseppe Tornatore</strong></em> (Italia, 1986, 168’)</p>
+<p><strong>21:00</strong><br> <strong>Sala Ratti</strong><br> Legnano – Corso Magenta, 9<br> Ingresso libero fino a esaurimento posti<br> <em><strong>Concorso internazionale</strong></em><br> <em><strong>Cyclemahesh</strong></em> di Suhel Banerjee (India, 2024, 61’)</p>
 <h3>Venerdì 4 aprile</h3>
-<p><strong>15:00<br> </strong><strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso €5 per l’intero pomeriggio<br> <em><strong>Concorso italiano</strong></em><br> <em><strong>L’incidente </strong></em>di Giuseppe Garu (Italia, 2023, 72’) <em><strong>alla presenza del regista</strong></em></p>
+<p><strong>15:00<br> </strong><strong>Cinema Fratello Sole</strong><br> Busto Arsizio – Via M. D’Azeglio, 1<br> Ingresso €5 per l’intero pomeriggio<br> <em><strong>Concorso italiano</strong></em><br> <em><strong>L’incidente </strong></em>di Giuseppe Garau (Italia, 2023, 72’) <em><strong>alla presenza del regista</strong></em></p>
 <p>A seguire</p>
-<p><strong>17.00</strong></p>
+<p><strong>17:00</strong></p>
 <p><em><strong>Concorso internazionale</strong></em><br> <em><strong>Harmonie</strong></em> di Bertrand Dezoteux (Francia, 2024, 74’)</p>
 <p><strong>20:30</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero su prenotazione<br> <em><strong>Proiezione Fuori Concorso</strong></em><br> <em><strong>L’incombenza delle cose</strong></em> di Federica Crippa e Matteo Ballarati (Italia, 2024, 143′)</p>
 <p><strong>22:00</strong><br> <strong>Circolo Gagarin</strong><br> Busto Arsizio – Via Luigi Galvani, 2bis<br> Ingresso €5 con tessera associativa<br> <strong>BAFF OFF</strong><br> <strong>Maisie in concerto</strong><strong><br> </strong></p>
 <h3>Sabato 5 aprile</h3>
-<p><strong>15</strong><strong>:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero con prenotazione<br> <em><strong>Masterclass </strong></em><br> <em><strong>Il fine di uno sguardo – Incontro con Andrea Caccia</strong></em></p>
+<p><strong>15:00</strong><br> <strong>Istituto Cinematografico Michelangelo Antonioni</strong><br> Busto Arsizio – Via Magenta, 70<br> Ingresso libero con prenotazione<br> <em><strong>Masterclass </strong></em><br> <em><strong>Il fine di uno sguardo – Incontro con Andrea Caccia</strong></em></p>
 <p><strong>18:30<br> Sala Piero Monaco</strong><br> Busto Arsizio – Via Andrea Zappellini, 8<br> Ingresso libero fino a esaurimento posti<strong><br> <em>Evento speciale</em><br> <em>I 50 anni di Lupo Alberto – Incontro con Silver</em></strong></p>
-<p><strong>20.00<br> Teatro Sociale Delia Cajelli</strong><br> Busto Arsizio – Piazza Plebiscito<br> Ingresso €10<strong><br> <em>Evento speciale</em><br> <em>Incontro con Nino Frassica</em><br> </strong>A seguire<strong><br> <em>Il bi e il ba di Maurizio Nichetti </em><em>con Nino Frassi</em><em>c</em>a</strong> (Italia, 1986, 85’)</p></div></details>
+<p><strong>20:00<br> Teatro Sociale Delia Cajelli</strong><br> Busto Arsizio – Piazza Plebiscito<br> Ingresso €10<strong><br> <em>Evento speciale</em><br> <em>Incontro con Nino Frassica</em><br> </strong>A seguire<strong><br> <em>Il bi e il ba di Maurizio Nichetti </em><em>con Nino Frassica</em></strong> (Italia, 1986, 85’)</p></div></details>
         </div>
     </section>
-    <section class="page-section" id="post-baff-2025-il-programma-sta-arrivando">
+    <section class="page-section" id="ospiti-premi-2025">
         <div class="page-section__container">
-            <h2 class="page-section__title">BAFF – Il programma sta arrivando</h2>
-            <div class="archivio-foto"><figure><a href="images/archivio/2025/03/manifestobaff.webp" class="archivio-zoom" data-caption="Manifesto BAFF"><img src="images/archivio/2025/03/manifestobaff-480.webp" alt="Manifesto BAFF" loading="lazy" decoding="async"></a><figcaption>Manifesto BAFF</figcaption></figure></div>
-<p>Dal 29 marzo al 5 aprile, il B.A. Film Festival trasforma Busto Arsizio in un set d’eccezione, con proiezioni, incontri e ospiti straordinari!<br>Il programma completo sarà disponibile a breve.<br>Stay tuned! 🚀</p>
+            <h2 class="page-section__title">Ospiti e premi</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2025/03/manifestobaff.webp" class="archivio-zoom" data-caption="Manifesto BAFF 2025"><img src="images/archivio/2025/03/manifestobaff-480.webp" alt="Manifesto BAFF 2025" width="343" height="480" loading="lazy" decoding="async"></a><figcaption>Manifesto BAFF 2025</figcaption></figure></div>
+            <ul class="archivio-elenco">
+                <li>Premio Dino Ceccuzzi a <strong>David Cronenberg</strong>, con l&rsquo;anteprima italiana di <em>The Shrouds &ndash; Segreti sepolti</em></li>
+                <li>Ospiti: <strong>Nanni Moretti</strong>, <strong>Giuseppe Tornatore</strong>, <strong>Nino Frassica</strong></li>
+                <li>Miglior opera prima internazionale: <em>Fogo do vento</em> di Marta Mateus</li>
+                <li>Miglior opera prima italiana: <em>Ciao bambino</em> di Edgardo Pistone</li>
+                <li>Premio della giuria giovani: <em>Diciannove</em> di Giovanni Tortorici</li>
+                <li>Menzione: <em>L&rsquo;incidente</em> di Giuseppe Garau</li>
+            </ul>
         </div>
     </section>
     <section class="page-section page-section--alt" id="post-contest-visioni-future-2025-primi-passi-dautore">
         <div class="page-section__container">
-            <h2 class="page-section__title">CONTEST VISIONI FUTURE – primi passi dautore</h2>
-            <div class="archivio-foto"><figure><a href="images/archivio/2025/03/nuovoformato-post.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2025/03/nuovoformato-post-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
-<p><strong>CLICCA QUI</strong> per leggere il REGOLAMENTO</p>
+            <h2 class="page-section__title">Contest Visioni Future &ndash; primi passi d&rsquo;autore</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2025/03/nuovoformato-post.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2025/03/nuovoformato-post-480.webp" alt="Contest Visioni Future 2025" loading="lazy" decoding="async" width="384" height="480"></a></figure></div>
+<p>Contest della XXIII edizione (2025).</p>
         </div>
     </section>
     <section class="page-section" id="altre-edizioni">
         <div class="page-section__container">
             <h2 class="page-section__title">Altre edizioni</h2>
-            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2024.html">&larr; Edizione 2024</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><span></span></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2024.html">&larr; Edizione 2024</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><span></span></div></div>
         </div>
     </section>
 
@@ -236,7 +256,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer__container">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy" width="600" height="409">
                     <p class="footer__tagline">Il cinema a Busto Arsizio</p>
                 </div>
                 <div class="footer__columns">
@@ -259,9 +279,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="footer__col">
                         <h4 class="footer__col-title">Informazioni</h4>
-                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietti</a>
                         <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
-                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="luoghi.html" class="footer__link">Luoghi</a>
                         <a href="contatti.html" class="footer__link">Contatti</a>
                         <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
                     </div>
@@ -279,7 +299,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
                     <a href="note-legali.html">Note legali</a>
-                    <a href="/admin/index.html">Admin Panel</a>
                 </div>
             </div>
         </div>
@@ -295,15 +314,15 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Cookie Banner -->
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner__container">
-            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <p class="cookie-banner__text">Questo sito usa solo cookie tecnici. I video di YouTube si caricano solo se li avvii tu. <a href="privacy.html">Privacy</a> e <a href="cookie.html">Cookie Policy</a>.</p>
             <div class="cookie-banner__actions">
                 <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
                 <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
             </div>
         </div>
     </div>
-    <script src="js/main.js"></script>
-    <script src="js/archivio.js"></script>
+    <script src="js/main.js?v=20261204"></script>
+    <script src="js/archivio.js?v=20261204"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
@@ -322,6 +341,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
     </div>
-    <script src="js/search.js"></script>
+    <script src="js/search.js?v=20261204"></script>
 </body>
 </html>

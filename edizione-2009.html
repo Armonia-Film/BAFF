@@ -2,15 +2,29 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edizione 2009 — VII BAFF — B.A. Film Festival</title>
     <meta name="description" content="BAFF 2009, VII edizione del B.A. Film Festival di Busto Arsizio: ospiti, premiati, film e immagini dall’archivio del festival.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/archivio.css">
+    <link rel="canonical" href="https://baff.it/edizione-2009.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B.A. Film Festival">
+    <meta property="og:title" content="Edizione 2009 — VII BAFF — B.A. Film Festival">
+    <meta property="og:description" content="BAFF 2009, VII edizione del B.A. Film Festival di Busto Arsizio: ospiti, premiati, film e immagini dall’archivio del festival.">
+    <meta property="og:url" content="https://baff.it/edizione-2009.html">
+    <meta property="og:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Locandina della XXIV edizione del B.A. Film Festival, 2026">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Edizione 2009 — VII BAFF — B.A. Film Festival">
+    <meta name="twitter:description" content="BAFF 2009, VII edizione del B.A. Film Festival di Busto Arsizio: ospiti, premiati, film e immagini dall’archivio del festival.">
+    <meta name="twitter:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <link rel="stylesheet" href="css/fonts.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/archivio.css?v=20261204">
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('img').forEach(function(img) {
@@ -30,11 +44,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="top-bar">
         <div class="top-bar__container">
             <div class="top-bar__left">
-                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="top-bar__link">Istituto Antonioni</a> |
                 <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
                 <a href="stampa.html" class="top-bar__link">Stampa</a>
                 <a href="rassegna-stampa.html" class="top-bar__link">Rassegna stampa</a>
                 <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="luoghi.html" class="top-bar__link">Luoghi</a>
+                <a href="giuria.html" class="top-bar__link">Giuria</a>
                 <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
             </div>
             <div class="top-bar__right">
@@ -48,24 +64,22 @@ document.addEventListener('DOMContentLoaded', function() {
     <header class="header" id="header">
         <div class="header__container">
             <a href="index.html" class="header__logo">
-                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+                <img src="images/logo-baff-header.png" alt="B.A. Film Festival" class="header__logo-img" width="410" height="280" decoding="async">
             </a>
-            <nav class="header__nav" id="mainNav">
-                <a href="festival.html" class="header__nav-link header__nav-link--active">Il Festival</a>
+            <nav class="header__nav" id="mainNav" aria-label="Principale">
+                <a href="festival.html" class="header__nav-link">Il Festival</a>
                 <a href="programma.html" class="header__nav-link">Programma</a>
-                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="selezione.html" class="header__nav-link">Selezione</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link header__nav-link--tickets">Biglietti</a>
                 <a href="ospiti.html" class="header__nav-link">Ospiti</a>
-                <a href="giuria.html" class="header__nav-link">Giuria</a>
-                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="archivio.html" class="header__nav-link">Archivio edizioni</a>
+                <a href="immagini.html" class="header__nav-link">Immagini</a>
+                <a href="rassegna-stampa.html" class="header__nav-link">Rassegna stampa</a>
                 <a href="sponsor.html" class="header__nav-link">Sponsor</a>
             </nav>
             <button class="search-trigger header__search-btn" aria-label="Cerca">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            </a>
             <button class="header__burger" id="burgerBtn" aria-label="Menu">
                 <span></span>
                 <span></span>
@@ -78,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="mobile-menu__content">
             <div class="mobile-menu__header">
-                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo" width="410" height="280">
                 <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -91,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
                     <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
                     <a href="rassegna-stampa.html" class="mobile-menu__link mobile-menu__link--sub">Rassegna stampa</a>
-                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="luoghi.html" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
                     <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
                 </div>
                 <div class="mobile-menu__group">
@@ -100,7 +114,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
                     <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
                     <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
-                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
                     <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
                     <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
                     <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
@@ -113,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
                     <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
                 </div>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Biglietti</a>
                 <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
                 <a href="giuria.html" class="mobile-menu__link">Giuria</a>
                 <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
@@ -155,7 +168,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <h2 class="page-section__title" style="margin-bottom:0.5rem">BAFF 2009</h2>
                     <p style="font-size:0.9rem;color:var(--color-text-muted)">Busto Arsizio</p>
                     
-                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospiti: <strong>Florestano Vancini</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 9 pellicole in concorso</div></div>
+                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Omaggio a <strong>Florestano Vancini</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 9 pellicole in concorso</div></div>
                 </div>
             </div>
         </div>
@@ -163,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <section class="page-section page-section--alt" id="edizione-2009">
         <div class="page-section__container">
             <h2 class="page-section__title">L’edizione</h2>
-            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2015/03/2009-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2009-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/2009-2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2009-2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2015/03/2009-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2009-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async" width="480" height="147"></a></figure><figure><a href="images/archivio/2015/03/2009-2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2009-2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async" width="480" height="147"></a></figure></div>
 <h3>I NUMERI DEL FESTIVAL</h3>
 <p><strong>9</strong> pellicole in anteprima presentate in concorso<br> <strong>2</strong> pellicole in anteprima presentate fuori concorso<br> <strong>8</strong> pellicole presentate per le scuole<br> <strong>3</strong> omaggi: Florestano Vancini; Nino Rota; Pupi Avati<br> <strong>6</strong> video presentati per Effetto Cinema<br> <strong>6</strong> video presentati per la sezione di Videoarte<br> <strong>6</strong> video presentati per la sezione Avvistamenti<br> <strong>4</strong> video presentati per le Giornate del Cinema d’Animazione<br> <strong>20</strong> premi assegnati<br> <strong>14</strong> sale cinematografiche<br> <strong>1</strong> spazio festival in centro città a Busto Arsizio<br> <strong>10.000</strong> spettatori</p>
 <h3>OSPITI</h3>
@@ -177,7 +190,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <h3>Premio platinum alla carriera</h3>
 <p>Peter Fonda</p>
 <p><strong>Premio Città di Busto al miglior film</strong><br> “Puccini e la fanciulla” di Paolo Benvenuti e Paola Baroni<br> <strong>Premio Chimitex all miglior regia</strong><br> Maurizio Scaparro per “L’Ultimo Pulcinella”<br> <strong>Premio Barclays alla miglior opera prima</strong><br> “La casa sulle nuvole” di Claudio Giovannesi e “L’uomo giusto” di Toni Trupia<br> <strong>Premio Città di Gallarate al miglior attore protagonista</strong><br> Adriano Giannini per “La casa sulle nuvole”.<br> <strong>Premio Banca di Credito Cooperativo di Busto Garolfo e Buguggiate alla miglior attrice protagonista</strong><br> Giovanna Di Rauso per “Se chiudi gli occhi”<br> <strong>Premio Luigi Bandera alla miglior Attrice non protagonista</strong><br> Helene Nardini per “Penso che un sogno così”<br> <strong>Premio Pasqualino De Santis alla miglior fotografia</strong><br> Giovan Battista Marras per “Puccini e la fanciulla”<br> <strong>Premio Valle Olona alla miglior sceneggiatura</strong><br> Alessandro Ninchi per “La canarina assassinata”<br> <strong>Premio Castiglioni al miglior montaggio</strong><br> Francesca Bracci e Ilaria Fraioli per “Le cose in te nascoste”</p>
-<p><strong>Premio La Prealpina alla miglior scenografia</strong><br> Paolo Benvenuti e Aldo Buti per “Puccini e la fanciulla”<br> <strong>Premio Onda / DiMeglio alla miglior colonna sonora</strong><br> Lisma Project per “Le cose in te nascoste”<br> Premio Casbot alla miglior produzione<br> <strong>Centro Sperimentale di Cinematografia per aver collaborato alla produzione delle opere prime</strong><br> “La casa sulle nuvole” di Claudio Giovannesi e “L’uomo giusto” di Toni Trupia<br> <strong>Premio Faciba assegnato dal pubblico</strong><br> “Un incontro con Chiara” di Cinzia Th. Torrini<br> <strong>Premio Luigi Bandera in collaborazione con Lions Distretto 108 IB 1 Italy per il concorso Made in Italy, Scuole</strong><br> “PA-RA-DA” di Marco Pontecorvo<br> <strong>Premio Provincia e Camera di Commercio di Varese per la miglior fiction TV</strong><br> “Il bene e il male” di Giorgio Serafini e Dario Acocella<br> <strong>Premio Cecuzzi Platinum assegnato a una personalità internazionale del mondo del cinema</strong><br> Peter Fonda</p>
+<p><strong>Premio La Prealpina alla miglior scenografia</strong><br> Paolo Benvenuti e Aldo Buti per “Puccini e la fanciulla”<br> <strong>Premio Onda / DiMeglio alla miglior colonna sonora</strong><br> Lisma Project per “Le cose in te nascoste”<br> Premio Casbot alla miglior produzione<br> <strong>Centro Sperimentale di Cinematografia per aver collaborato alla produzione delle opere prime</strong><br> “La casa sulle nuvole” di Claudio Giovannesi e “L’uomo giusto” di Toni Trupia<br> <strong>Premio Faciba assegnato dal pubblico</strong><br> “Un incontro con Chiara” di Cinzia Th. Torrini<br> <strong>Premio Luigi Bandera in collaborazione con Lions Distretto 108 IB 1 Italy per il concorso Made in Italy, Scuole</strong><br> “PA-RA-DA” di Marco Pontecorvo<br> <strong>Premio Provincia e Camera di Commercio di Varese per la miglior fiction TV</strong><br> “Il bene e il male” di Giorgio Serafini e Dario Acocella<br> <strong>Premio Ceccuzzi Platinum assegnato a una personalità internazionale del mondo del cinema</strong><br> Peter Fonda</p>
 <h3>Film presentati nell’edizione 2009<br> Concorso Made in Italy Scuole</h3>
 <p><strong>Solo un Padre</strong> (di Luca Lucini)<br> <strong>PA-RA-DA</strong> (di Marco Pontecorvo)<br> <strong>Si Può Fare</strong> (di Giulio Manfredonia)<br> <strong>Galantuomini</strong> (di Edoardo Winspeare)<br> <strong>La Siciliana Ribelle</strong> (di Marco Amenta)<br> <strong>La lunga notte del ’43</strong> (di Florestano Vancini)<br> <strong>Il Resto della Notte</strong> (di Francesco Munzi)</p>
 <h3>Film presentati nell’edizione 2009<br> Concorso Made in Italy Anteprime</h3>
@@ -189,7 +202,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <section class="page-section" id="altre-edizioni">
         <div class="page-section__container">
             <h2 class="page-section__title">Altre edizioni</h2>
-            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2008.html">&larr; Edizione 2008</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2010.html">Edizione 2010 &rarr;</a></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2008.html">&larr; Edizione 2008</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2010.html">Edizione 2010 &rarr;</a></div></div>
         </div>
     </section>
 
@@ -200,7 +213,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer__container">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy" width="600" height="409">
                     <p class="footer__tagline">Il cinema a Busto Arsizio</p>
                 </div>
                 <div class="footer__columns">
@@ -223,9 +236,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="footer__col">
                         <h4 class="footer__col-title">Informazioni</h4>
-                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietti</a>
                         <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
-                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="luoghi.html" class="footer__link">Luoghi</a>
                         <a href="contatti.html" class="footer__link">Contatti</a>
                         <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
                     </div>
@@ -243,7 +256,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
                     <a href="note-legali.html">Note legali</a>
-                    <a href="/admin/index.html">Admin Panel</a>
                 </div>
             </div>
         </div>
@@ -259,15 +271,15 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Cookie Banner -->
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner__container">
-            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <p class="cookie-banner__text">Questo sito usa solo cookie tecnici. I video di YouTube si caricano solo se li avvii tu. <a href="privacy.html">Privacy</a> e <a href="cookie.html">Cookie Policy</a>.</p>
             <div class="cookie-banner__actions">
                 <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
                 <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
             </div>
         </div>
     </div>
-    <script src="js/main.js"></script>
-    <script src="js/archivio.js"></script>
+    <script src="js/main.js?v=20261204"></script>
+    <script src="js/archivio.js?v=20261204"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
@@ -286,6 +298,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
     </div>
-    <script src="js/search.js"></script>
+    <script src="js/search.js?v=20261204"></script>
 </body>
 </html>

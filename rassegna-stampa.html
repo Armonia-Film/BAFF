@@ -2,15 +2,29 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rassegna stampa — B.A. Film Festival</title>
     <meta name="description" content="La rassegna stampa del B.A. Film Festival: gli articoli di giornali, siti, TV e radio dal 2015 al 2024, per edizione e per testata.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/rassegna.css">
+    <link rel="canonical" href="https://baff.it/rassegna-stampa.html">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B.A. Film Festival">
+    <meta property="og:title" content="Rassegna stampa — B.A. Film Festival">
+    <meta property="og:description" content="La rassegna stampa del B.A. Film Festival: gli articoli di giornali, siti, TV e radio dal 2015 al 2024, per edizione e per testata.">
+    <meta property="og:url" content="https://baff.it/rassegna-stampa.html">
+    <meta property="og:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Locandina della XXIV edizione del B.A. Film Festival, 2026">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rassegna stampa — B.A. Film Festival">
+    <meta name="twitter:description" content="La rassegna stampa del B.A. Film Festival: gli articoli di giornali, siti, TV e radio dal 2015 al 2024, per edizione e per testata.">
+    <meta name="twitter:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <link rel="stylesheet" href="css/fonts.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/rassegna.css?v=20261204">
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('img').forEach(function(img) {
@@ -30,11 +44,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="top-bar">
         <div class="top-bar__container">
             <div class="top-bar__left">
-                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="top-bar__link">Istituto Antonioni</a> |
                 <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
                 <a href="stampa.html" class="top-bar__link">Stampa</a>
                 <a href="rassegna-stampa.html" class="top-bar__link">Rassegna stampa</a>
                 <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="luoghi.html" class="top-bar__link">Luoghi</a>
+                <a href="giuria.html" class="top-bar__link">Giuria</a>
                 <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
             </div>
             <div class="top-bar__right">
@@ -48,24 +64,22 @@ document.addEventListener('DOMContentLoaded', function() {
     <header class="header" id="header">
         <div class="header__container">
             <a href="index.html" class="header__logo">
-                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+                <img src="images/logo-baff-header.png" alt="B.A. Film Festival" class="header__logo-img" width="410" height="280" decoding="async">
             </a>
-            <nav class="header__nav" id="mainNav">
+            <nav class="header__nav" id="mainNav" aria-label="Principale">
                 <a href="festival.html" class="header__nav-link">Il Festival</a>
                 <a href="programma.html" class="header__nav-link">Programma</a>
-                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="selezione.html" class="header__nav-link">Selezione</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link header__nav-link--tickets">Biglietti</a>
                 <a href="ospiti.html" class="header__nav-link">Ospiti</a>
-                <a href="giuria.html" class="header__nav-link">Giuria</a>
-                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="archivio.html" class="header__nav-link">Archivio edizioni</a>
+                <a href="immagini.html" class="header__nav-link">Immagini</a>
+                <a href="rassegna-stampa.html" class="header__nav-link header__nav-link--active" aria-current="page">Rassegna stampa</a>
                 <a href="sponsor.html" class="header__nav-link">Sponsor</a>
             </nav>
             <button class="search-trigger header__search-btn" aria-label="Cerca">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            </a>
             <button class="header__burger" id="burgerBtn" aria-label="Menu">
                 <span></span>
                 <span></span>
@@ -78,7 +92,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="mobile-menu__content">
             <div class="mobile-menu__header">
-                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo" width="410" height="280">
                 <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -91,7 +105,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
                     <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
                     <a href="rassegna-stampa.html" class="mobile-menu__link mobile-menu__link--sub">Rassegna stampa</a>
-                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="luoghi.html" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
                     <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
                 </div>
                 <div class="mobile-menu__group">
@@ -100,7 +114,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
                     <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
                     <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
-                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
                     <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
                     <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
                     <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
@@ -113,7 +126,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
                     <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
                 </div>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Biglietti</a>
                 <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
                 <a href="giuria.html" class="mobile-menu__link">Giuria</a>
                 <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
@@ -155,10 +168,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p class="rassegna-note"><strong>Nota.</strong> Gli articoli sono riprodotti a scopo di documentazione storica del festival; i diritti restano di autori ed editori. Per chiedere la rimozione di un articolo scrivere a <a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a> (indirizzo indicato in <a href="contatti.html">Contatti</a>): la rimozione avviene entro 48 ore.</p>
             </div>
             <div class="rassegna-numbers" aria-label="Numeri della rassegna">
-                <div class="rassegna-numbers__main"><strong>449</strong><span>articoli</span></div>
+                <div class="rassegna-numbers__main"><strong>443</strong><span>articoli</span></div>
                 <div class="rassegna-numbers__main"><strong>95</strong><span>testate</span></div>
                 <div class="rassegna-numbers__main"><strong>10</strong><span>edizioni</span></div>
-                <div class="rassegna-numbers__years"><a class="rassegna-stat" href="#anno-2024"><strong>18</strong><span>2024</span></a><a class="rassegna-stat" href="#anno-2023"><strong>0</strong><span>2023</span><em>+6 raccolte</em></a><a class="rassegna-stat" href="#anno-2022"><strong>1</strong><span>2022</span><em>+7 raccolte</em></a><a class="rassegna-stat" href="#anno-2021"><strong>20</strong><span>2021</span></a><a class="rassegna-stat" href="#anno-2020"><strong>19</strong><span>2020</span></a><a class="rassegna-stat" href="#anno-2019"><strong>48</strong><span>2019</span><em>+1 raccolta</em></a><a class="rassegna-stat" href="#anno-2018"><strong>74</strong><span>2018</span></a><a class="rassegna-stat" href="#anno-2017"><strong>26</strong><span>2017</span></a><a class="rassegna-stat" href="#anno-2016"><strong>81</strong><span>2016</span></a><a class="rassegna-stat" href="#anno-2015"><strong>162</strong><span>2015</span><em>+1 raccolta</em></a></div>
+                <div class="rassegna-numbers__years"><a class="rassegna-stat" href="#anno-2024"><strong>18</strong><span>2024</span></a><a class="rassegna-stat" href="#anno-2023"><strong>0</strong><span>2023</span><em>+6 raccolte</em></a><a class="rassegna-stat" href="#anno-2022"><strong>1</strong><span>2022</span><em>+7 raccolte</em></a><a class="rassegna-stat" href="#anno-2021"><strong>20</strong><span>2021</span></a><a class="rassegna-stat" href="#anno-2020"><strong>19</strong><span>2020</span></a><a class="rassegna-stat" href="#anno-2019"><strong>48</strong><span>2019</span><em>+1 raccolta</em></a><a class="rassegna-stat" href="#anno-2018"><strong>74</strong><span>2018</span></a><a class="rassegna-stat" href="#anno-2017"><strong>26</strong><span>2017</span></a><a class="rassegna-stat" href="#anno-2016"><strong>79</strong><span>2016</span></a><a class="rassegna-stat" href="#anno-2015"><strong>158</strong><span>2015</span><em>+1 raccolta</em></a></div>
             </div>
             <p class="rassegna-top">Le testate più presenti: La Prealpina (129), La Provincia di Varese (52), Il Giorno (34), VareseNews (24), Informazione Online (18), Legnanonews (17), Cinemaitaliano.info (10), Ciak (8).</p>
         </div>
@@ -169,10 +182,10 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="page-section__container">
             <div class="rassegna-filters__row">
                 <div class="rassegna-filters__years" role="group" aria-label="Filtra per anno">
-                    <button type="button" class="rassegna-chip is-active" data-year="" aria-pressed="true">Tutti gli anni</button><button type="button" class="rassegna-chip" data-year="2024" aria-pressed="false">2024 <span>18</span></button><button type="button" class="rassegna-chip" data-year="2023" aria-pressed="false">2023 <span>6</span></button><button type="button" class="rassegna-chip" data-year="2022" aria-pressed="false">2022 <span>8</span></button><button type="button" class="rassegna-chip" data-year="2021" aria-pressed="false">2021 <span>20</span></button><button type="button" class="rassegna-chip" data-year="2020" aria-pressed="false">2020 <span>19</span></button><button type="button" class="rassegna-chip" data-year="2019" aria-pressed="false">2019 <span>49</span></button><button type="button" class="rassegna-chip" data-year="2018" aria-pressed="false">2018 <span>74</span></button><button type="button" class="rassegna-chip" data-year="2017" aria-pressed="false">2017 <span>26</span></button><button type="button" class="rassegna-chip" data-year="2016" aria-pressed="false">2016 <span>81</span></button><button type="button" class="rassegna-chip" data-year="2015" aria-pressed="false">2015 <span>163</span></button>
+                    <button type="button" class="rassegna-chip is-active" data-year="" aria-pressed="true">Tutti gli anni</button><button type="button" class="rassegna-chip" data-year="2024" aria-pressed="false">2024 <span>18</span></button><button type="button" class="rassegna-chip" data-year="2023" aria-pressed="false">2023 <span>6</span></button><button type="button" class="rassegna-chip" data-year="2022" aria-pressed="false">2022 <span>8</span></button><button type="button" class="rassegna-chip" data-year="2021" aria-pressed="false">2021 <span>20</span></button><button type="button" class="rassegna-chip" data-year="2020" aria-pressed="false">2020 <span>19</span></button><button type="button" class="rassegna-chip" data-year="2019" aria-pressed="false">2019 <span>49</span></button><button type="button" class="rassegna-chip" data-year="2018" aria-pressed="false">2018 <span>74</span></button><button type="button" class="rassegna-chip" data-year="2017" aria-pressed="false">2017 <span>26</span></button><button type="button" class="rassegna-chip" data-year="2016" aria-pressed="false">2016 <span>79</span></button><button type="button" class="rassegna-chip" data-year="2015" aria-pressed="false">2015 <span>159</span></button>
                 </div>
                 <label class="rassegna-filters__select"><span>Testata</span>
-                    <select id="rassegnaTestata"><option value="">Tutte le testate</option><option value="AgenziaCult">AgenziaCult (1)</option><option value="Aise.it">Aise.it (1)</option><option value="Ambienteeuropa">Ambienteeuropa (1)</option><option value="Anica.it">Anica.it (1)</option><option value="ART A PART of Culture">ART A PART of Culture (1)</option><option value="AsseSempione.info">AsseSempione.info (3)</option><option value="Bestmovie.it">Bestmovie.it (1)</option><option value="Box office">Box office (1)</option><option value="Ciak">Ciak (8)</option><option value="Cine Republic">Cine Republic (1)</option><option value="Cineblog.it">Cineblog.it (1)</option><option value="Cinecircolo romano">Cinecircolo romano (1)</option><option value="Cinecittà News">Cinecittà News (5)</option><option value="Cinemaitaliano.info">Cinemaitaliano.info (10)</option><option value="Cinematografo">Cinematografo (5)</option><option value="Cinematographe">Cinematographe (1)</option><option value="Cinemotore">Cinemotore (2)</option><option value="Cinetvlandia">Cinetvlandia (2)</option><option value="Corriere del Mezzogiorno">Corriere del Mezzogiorno (1)</option><option value="Cronaca Milano">Cronaca Milano (2)</option><option value="Diggita.it">Diggita.it (1)</option><option value="Easyteachpoint">Easyteachpoint (1)</option><option value="Eco Risveglio">Eco Risveglio (1)</option><option value="Fai.informazione.it">Fai.informazione.it (3)</option><option value="Film Tv">Film Tv (4)</option><option value="Filmsonline.com">Filmsonline.com (1)</option><option value="Foxlife">Foxlife (1)</option><option value="Giornaledellospettacolo.it">Giornaledellospettacolo.it (1)</option><option value="Globalist.it">Globalist.it (1)</option><option value="ICrew Play">ICrew Play (1)</option><option value="Il Corriere della Sera">Il Corriere della Sera (5)</option><option value="Il Giornale">Il Giornale (8)</option><option value="Il Giorno">Il Giorno (34)</option><option value="Il Manifesto">Il Manifesto (3)</option><option value="Il Mattino">Il Mattino (1)</option><option value="Il Ragazzo Selvaggio">Il Ragazzo Selvaggio (2)</option><option value="Il Resto del Carlino">Il Resto del Carlino (1)</option><option value="Il Sole 24 Ore">Il Sole 24 Ore (5)</option><option value="Informazione Online">Informazione Online (18)</option><option value="Informazione.it">Informazione.it (3)</option><option value="It.anygator.com">It.anygator.com (1)</option><option value="It.Paperblog.Com">It.Paperblog.Com (2)</option><option value="La gazzetta dello spettacolo">La gazzetta dello spettacolo (1)</option><option value="La Prealpina">La Prealpina (129)</option><option value="La Prealpina BAFF OFF">La Prealpina BAFF OFF (1)</option><option value="La Presse">La Presse (3)</option><option value="La Provincia di Varese">La Provincia di Varese (52)</option><option value="La Repubblica">La Repubblica (4)</option><option value="Le ultime notizie">Le ultime notizie (2)</option><option value="Legnanonews">Legnanonews (17)</option><option value="Libero">Libero (5)</option><option value="Logosnews">Logosnews (1)</option><option value="Lombardia news">Lombardia news (1)</option><option value="Lombardia Oggi">Lombardia Oggi (6)</option><option value="l’Eco del Varesotto">l’Eco del Varesotto (1)</option><option value="Malpensa News">Malpensa News (1)</option><option value="Malpensa24">Malpensa24 (1)</option><option value="Masedomani">Masedomani (2)</option><option value="Massaiemoderne.it">Massaiemoderne.it (1)</option><option value="Mediatime">Mediatime (3)</option><option value="Milano 24h">Milano 24h (1)</option><option value="Milanoonline.com">Milanoonline.com (1)</option><option value="Movieplayer.it">Movieplayer.it (1)</option><option value="Msn">Msn (1)</option><option value="Notizie Nazionali.it">Notizie Nazionali.it (1)</option><option value="Nuovo Quotidiano di Puglia">Nuovo Quotidiano di Puglia (1)</option><option value="Padania.org">Padania.org (1)</option><option value="Provincia di Lecco">Provincia di Lecco (1)</option><option value="Raccolta rassegna stampa">Raccolta rassegna stampa (15)</option><option value="RB Casting">RB Casting (4)</option><option value="Ricercalo">Ricercalo (1)</option><option value="Roma">Roma (1)</option><option value="Sempione News">Sempione News (1)</option><option value="Sentieri Selvaggi">Sentieri Selvaggi (1)</option><option value="Sette (Corriere della Sera)">Sette (Corriere della Sera) (2)</option><option value="Settegiorni">Settegiorni (1)</option><option value="Settenews.it">Settenews.it (1)</option><option value="Settimana di Saronno">Settimana di Saronno (1)</option><option value="Showtime">Showtime (1)</option><option value="Silhouette Donna">Silhouette Donna (1)</option><option value="Spettacolo.eu">Spettacolo.eu (1)</option><option value="Spettakolo">Spettakolo (2)</option><option value="Storia dei Film">Storia dei Film (2)</option><option value="Teatri Online">Teatri Online (2)</option><option value="The Spot News">The Spot News (1)</option><option value="The Travel News">The Travel News (1)</option><option value="Tiscali">Tiscali (1)</option><option value="Tutto Milano">Tutto Milano (1)</option><option value="Varese7Press">Varese7Press (4)</option><option value="VareseNews">VareseNews (24)</option><option value="Varesepolis">Varesepolis (1)</option><option value="Varesereport">Varesereport (4)</option><option value="Virgilio.it">Virgilio.it (1)</option><option value="Webl0g.net">Webl0g.net (1)</option><option value="Youfeed.it">Youfeed.it (1)</option><option value="Zerkalo Spettacolo">Zerkalo Spettacolo (1)</option></select>
+                    <select id="rassegnaTestata"><option value="">Tutte le testate</option><option value="AgenziaCult">AgenziaCult (1)</option><option value="Aise.it">Aise.it (1)</option><option value="Ambienteeuropa">Ambienteeuropa (1)</option><option value="Anica.it">Anica.it (1)</option><option value="ART A PART of Culture">ART A PART of Culture (1)</option><option value="AsseSempione.info">AsseSempione.info (3)</option><option value="Bestmovie.it">Bestmovie.it (1)</option><option value="Box office">Box office (1)</option><option value="Ciak">Ciak (8)</option><option value="Cine Republic">Cine Republic (1)</option><option value="Cineblog.it">Cineblog.it (1)</option><option value="Cinecircolo romano">Cinecircolo romano (1)</option><option value="Cinecittà News">Cinecittà News (5)</option><option value="Cinemaitaliano.info">Cinemaitaliano.info (10)</option><option value="Cinematografo">Cinematografo (5)</option><option value="Cinematographe">Cinematographe (1)</option><option value="Cinemotore">Cinemotore (2)</option><option value="Cinetvlandia">Cinetvlandia (2)</option><option value="Corriere del Mezzogiorno">Corriere del Mezzogiorno (1)</option><option value="Cronaca Milano">Cronaca Milano (2)</option><option value="Diggita.it">Diggita.it (1)</option><option value="Easyteachpoint">Easyteachpoint (1)</option><option value="Eco Risveglio">Eco Risveglio (1)</option><option value="Fai.informazione.it">Fai.informazione.it (3)</option><option value="Film Tv">Film Tv (4)</option><option value="Filmsonline.com">Filmsonline.com (1)</option><option value="Foxlife">Foxlife (1)</option><option value="Giornaledellospettacolo.it">Giornaledellospettacolo.it (1)</option><option value="Globalist.it">Globalist.it (1)</option><option value="ICrew Play">ICrew Play (1)</option><option value="Il Corriere della Sera">Il Corriere della Sera (5)</option><option value="Il Giornale">Il Giornale (8)</option><option value="Il Giorno">Il Giorno (34)</option><option value="Il Manifesto">Il Manifesto (3)</option><option value="Il Mattino">Il Mattino (1)</option><option value="Il Ragazzo Selvaggio">Il Ragazzo Selvaggio (2)</option><option value="Il Resto del Carlino">Il Resto del Carlino (1)</option><option value="Il Sole 24 Ore">Il Sole 24 Ore (2)</option><option value="Informazione Online">Informazione Online (17)</option><option value="Informazione.it">Informazione.it (3)</option><option value="It.anygator.com">It.anygator.com (1)</option><option value="It.Paperblog.Com">It.Paperblog.Com (2)</option><option value="La gazzetta dello spettacolo">La gazzetta dello spettacolo (1)</option><option value="La Prealpina">La Prealpina (127)</option><option value="La Prealpina BAFF OFF">La Prealpina BAFF OFF (1)</option><option value="La Presse">La Presse (3)</option><option value="La Provincia di Varese">La Provincia di Varese (52)</option><option value="La Repubblica">La Repubblica (4)</option><option value="Le ultime notizie">Le ultime notizie (2)</option><option value="Legnanonews">Legnanonews (17)</option><option value="Libero">Libero (5)</option><option value="Logosnews">Logosnews (1)</option><option value="Lombardia news">Lombardia news (1)</option><option value="Lombardia Oggi">Lombardia Oggi (6)</option><option value="l’Eco del Varesotto">l’Eco del Varesotto (1)</option><option value="Malpensa News">Malpensa News (1)</option><option value="Malpensa24">Malpensa24 (1)</option><option value="Masedomani">Masedomani (2)</option><option value="Massaiemoderne.it">Massaiemoderne.it (1)</option><option value="Mediatime">Mediatime (3)</option><option value="Milano 24h">Milano 24h (1)</option><option value="Milanoonline.com">Milanoonline.com (1)</option><option value="Movieplayer.it">Movieplayer.it (1)</option><option value="Msn">Msn (1)</option><option value="Notizie Nazionali.it">Notizie Nazionali.it (1)</option><option value="Nuovo Quotidiano di Puglia">Nuovo Quotidiano di Puglia (1)</option><option value="Padania.org">Padania.org (1)</option><option value="Provincia di Lecco">Provincia di Lecco (1)</option><option value="Raccolta rassegna stampa">Raccolta rassegna stampa (15)</option><option value="RB Casting">RB Casting (4)</option><option value="Ricercalo">Ricercalo (1)</option><option value="Roma">Roma (1)</option><option value="Sempione News">Sempione News (1)</option><option value="Sentieri Selvaggi">Sentieri Selvaggi (1)</option><option value="Sette (Corriere della Sera)">Sette (Corriere della Sera) (2)</option><option value="Settegiorni">Settegiorni (1)</option><option value="Settenews.it">Settenews.it (1)</option><option value="Settimana di Saronno">Settimana di Saronno (1)</option><option value="Showtime">Showtime (1)</option><option value="Silhouette Donna">Silhouette Donna (1)</option><option value="Spettacolo.eu">Spettacolo.eu (1)</option><option value="Spettakolo">Spettakolo (2)</option><option value="Storia dei Film">Storia dei Film (2)</option><option value="Teatri Online">Teatri Online (2)</option><option value="The Spot News">The Spot News (1)</option><option value="The Travel News">The Travel News (1)</option><option value="Tiscali">Tiscali (1)</option><option value="Tutto Milano">Tutto Milano (1)</option><option value="Varese7Press">Varese7Press (4)</option><option value="VareseNews">VareseNews (24)</option><option value="Varesepolis">Varesepolis (1)</option><option value="Varesereport">Varesereport (4)</option><option value="Virgilio.it">Virgilio.it (1)</option><option value="Webl0g.net">Webl0g.net (1)</option><option value="Youfeed.it">Youfeed.it (1)</option><option value="Zerkalo Spettacolo">Zerkalo Spettacolo (1)</option></select>
                 </label>
             </div>
             <p class="rassegna-filters__result" id="rassegnaResult" role="status" aria-live="polite"></p>
@@ -1823,7 +1836,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="page-section__container">
             <div class="rassegna-year__head">
                 <h2 class="comunicati-year-title">2016 <span>&mdash; XIV edizione</span></h2>
-                <p class="rassegna-year__count">81 articoli</p>
+                <p class="rassegna-year__count">79 articoli</p>
             </div>
             
             <div class="rassegna-list">
@@ -2002,21 +2015,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 <h3 class="rassegna-item__title">Apertura col botto. Chiusura un po’ moscia il BAFF da promuovere e quello da bocciare</h3>
 <p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2016/2016-03-21-la-provincia-di-varese-apertura-col-botto-chiusura-un-po-moscia-il-baff.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 178 KB</span></p>
-</article>
-<article class="rassegna-item" data-year="2016" data-testata="La Prealpina">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">La Prealpina</span>
-<time class="rassegna-item__date" datetime="2016-03-21">21 marzo 2016</time>
-</div>
-<h3 class="rassegna-item__title">A remi sul lago d’Orta, un paesaggio perfetto (altra versione del ritaglio)</h3>
-<p class="rassegna-item__author">di Ambretta Sampietro</p>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2016/2016-03-21-la-prealpina-a-remi-sul-lago-dorta-un-paesaggio-perfetto-altr.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 226 KB</span></p>
-</article>
-<article class="rassegna-item" data-year="2016" data-testata="La Prealpina">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">La Prealpina</span>
-<time class="rassegna-item__date" datetime="2016-03-21">21 marzo 2016</time>
-</div>
-<h3 class="rassegna-item__title">Baff con tensioni finali, il sindaco si arrabbia (altra versione del ritaglio)</h3>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2016/2016-03-21-la-prealpina-baff-con-tensioni-finali-il-sindaco-si-arrabbia-2.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 283 KB</span></p>
 </article>
 <article class="rassegna-item" data-year="2016" data-testata="La Prealpina">
 <div class="rassegna-item__meta"><span class="rassegna-item__testata">La Prealpina</span>
@@ -2404,7 +2402,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="page-section__container">
             <div class="rassegna-year__head">
                 <h2 class="comunicati-year-title">2015 <span>&mdash; XIII edizione</span></h2>
-                <p class="rassegna-year__count">162 articoli · 1 raccolta</p>
+                <p class="rassegna-year__count">158 articoli · 1 raccolta</p>
             </div>
             
             <div class="rassegna-list">
@@ -3171,27 +3169,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <h3 class="rassegna-item__title">A Busto Arsizio al via il B.A. Film Festival</h3>
 <p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-il-sole-24-ore-a-busto-arsizio-al-via-il-b-a-film-festival.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 94 KB</span></p>
 </article>
-<article class="rassegna-item" data-year="2015" data-testata="Il Sole 24 Ore">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">Il Sole 24 Ore</span>
-<time class="rassegna-item__date" datetime="2015-04-19">19 aprile 2015</time>
-</div>
-<h3 class="rassegna-item__title">A Busto Arsizio al via il B.A. Film Festival</h3>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-il-sole-24-ore-a-busto-arsizio-al-via-il-b-a-film-festival-2.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 94 KB</span></p>
-</article>
-<article class="rassegna-item" data-year="2015" data-testata="Il Sole 24 Ore">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">Il Sole 24 Ore</span>
-<time class="rassegna-item__date" datetime="2015-04-19">19 aprile 2015</time>
-</div>
-<h3 class="rassegna-item__title">A Busto Arsizio al via il B.A. Film Festival (seconda copia)</h3>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-il-sole-24-ore-a-busto-arsizio-al-via-il-b-a-film-festival-seco.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 94 KB</span></p>
-</article>
-<article class="rassegna-item" data-year="2015" data-testata="Il Sole 24 Ore">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">Il Sole 24 Ore</span>
-<time class="rassegna-item__date" datetime="2015-04-19">19 aprile 2015</time>
-</div>
-<h3 class="rassegna-item__title">A Busto Arsizio al via il B.A. Film Festival (terza copia)</h3>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-il-sole-24-ore-a-busto-arsizio-al-via-il-b-a-film-festival-terz.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 94 KB</span></p>
-</article>
 <article class="rassegna-item" data-year="2015" data-testata="Informazione Online">
 <div class="rassegna-item__meta"><span class="rassegna-item__testata">Informazione Online</span>
 <time class="rassegna-item__date" datetime="2015-04-19">19 aprile 2015</time>
@@ -3205,13 +3182,6 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 <h3 class="rassegna-item__title">Castellitto premiato al Baff: «Grande responsabilità, i premi sono come delle ripartenze»</h3>
 <p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-informazione-online-castellitto-premiato-al-baff-grande-responsabili.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 551 KB</span></p>
-</article>
-<article class="rassegna-item" data-year="2015" data-testata="Informazione Online">
-<div class="rassegna-item__meta"><span class="rassegna-item__testata">Informazione Online</span>
-<time class="rassegna-item__date" datetime="2015-04-19">19 aprile 2015</time>
-</div>
-<h3 class="rassegna-item__title">Castellitto premiato al Baff: «Grande responsabilità, i premi sono come delle ripartenze» (seconda copia)</h3>
-<p class="rassegna-item__actions"><a class="comunicato-card__btn" href="docs/rassegna-stampa/2015/2015-04-19-informazione-online-castellitto-premiato-al-baff-grande-responsabili-2.pdf" target="_blank" rel="noopener">Leggi l’articolo (PDF)</a> <span class="rassegna-item__size">PDF · 551 KB</span></p>
 </article>
 <article class="rassegna-item" data-year="2015" data-testata="Cineblog.it">
 <div class="rassegna-item__meta"><span class="rassegna-item__testata">Cineblog.it</span>
@@ -3568,7 +3538,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer__container">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy" width="600" height="409">
                     <p class="footer__tagline">Il cinema a Busto Arsizio</p>
                 </div>
                 <div class="footer__columns">
@@ -3591,9 +3561,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="footer__col">
                         <h4 class="footer__col-title">Informazioni</h4>
-                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietti</a>
                         <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
-                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="luoghi.html" class="footer__link">Luoghi</a>
                         <a href="contatti.html" class="footer__link">Contatti</a>
                         <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
                     </div>
@@ -3611,7 +3581,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
                     <a href="note-legali.html">Note legali</a>
-                    <a href="/admin/index.html">Admin Panel</a>
                 </div>
             </div>
         </div>
@@ -3626,15 +3595,15 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Cookie Banner -->
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner__container">
-            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <p class="cookie-banner__text">Questo sito usa solo cookie tecnici. I video di YouTube si caricano solo se li avvii tu. <a href="privacy.html">Privacy</a> e <a href="cookie.html">Cookie Policy</a>.</p>
             <div class="cookie-banner__actions">
                 <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
                 <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
             </div>
         </div>
     </div>
-    <script src="js/main.js"></script>
-    <script src="js/rassegna.js"></script>
+    <script src="js/main.js?v=20261204"></script>
+    <script src="js/rassegna.js?v=20261204"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
@@ -3653,6 +3622,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
     </div>
-    <script src="js/search.js"></script>
+    <script src="js/search.js?v=20261204"></script>
 </body>
 </html>

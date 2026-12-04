@@ -2,84 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>B.A. Film Festival — Busto Arsizio Film Festival</title>
     <meta name="description" content="B.A. Film Festival — Cinema in Busto Arsizio. International film festival dedicated to cinema and its culture.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="canonical" href="https://baff.it/en/">
+    <link rel="alternate" hreflang="it" href="https://baff.it/">
+    <link rel="alternate" hreflang="en" href="https://baff.it/en/">
+    <link rel="alternate" hreflang="x-default" href="https://baff.it/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="B.A. Film Festival">
+    <meta property="og:title" content="B.A. Film Festival — Busto Arsizio Film Festival">
+    <meta property="og:description" content="B.A. Film Festival — Cinema in Busto Arsizio. International film festival dedicated to cinema and its culture.">
+    <meta property="og:url" content="https://baff.it/en/">
+    <meta property="og:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Poster of the 24th B.A. Film Festival, 2026">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="B.A. Film Festival — Busto Arsizio Film Festival">
+    <meta name="twitter:description" content="B.A. Film Festival — Cinema in Busto Arsizio. International film festival dedicated to cinema and its culture.">
+    <meta name="twitter:image" content="https://baff.it/images/og-baff-2026.jpg">
+    <link rel="stylesheet" href="../css/fonts.css?v=20261204">
+    <link rel="stylesheet" href="../css/style.css?v=20261204">
     <style>
     /* === HERO BIENNALE === */
-    .hero-biennale {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
-        background-color: #0d0d0d;
-    }
-    .hero-biennale__content {
-        position: absolute;
-        bottom: 3rem;
-        left: 3rem;
-        z-index: 2;
-        max-width: 600px;
-    }
-    .hero-biennale__eyebrow {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 0.85rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: #fff;
-        margin: 0 0 0.5rem;
-    }
-    .hero-biennale__title {
-        font-family: 'Montserrat', sans-serif;
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: 900;
-        color: #fff;
-        line-height: 1.05;
-        margin: 0 0 0.5rem;
-        letter-spacing: -0.01em;
-    }
-    .hero-biennale__subtitle {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 400;
-        color: #fff;
-        margin: 0;
-        opacity: 0.9;
-    }
-    .hero-biennale__scroll {
-        position: absolute;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2;
-        background: none;
-        border: 2px solid rgba(255,255,255,0.5);
-        border-radius: 50%;
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: border-color 0.3s;
-        padding: 0;
-    }
-    .hero-biennale__scroll:hover { border-color: #fff; }
-    .hero-biennale__scroll svg { stroke: rgba(255,255,255,0.8); }
-    @media (max-width: 768px) {
-        .hero-biennale__content {
-            left: 1.5rem;
-            bottom: 5rem;
-            right: 1.5rem;
-        }
-    }
-
     /* === QUICK NAV BAR === */
     .quicknav {
         background: #fff;
@@ -145,10 +94,12 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="top-bar">
         <div class="top-bar__container">
             <div class="top-bar__left">
-                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="top-bar__link">Istituto Antonioni</a> |
                 <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
                 <a href="../stampa.html" class="top-bar__link">Press</a>
                 <a href="contatti.html" class="top-bar__link">Contacts</a>
+                <a href="luoghi.html" class="top-bar__link">Venues</a>
+                <a href="giuria.html" class="top-bar__link">Jury</a>
                 <a href="../istituzionale.html" class="top-bar__link">Institutional</a>
             </div>
             <div class="top-bar__right">
@@ -162,24 +113,22 @@ document.addEventListener('DOMContentLoaded', function() {
     <header class="header" id="header">
         <div class="header__container">
             <a href="index.html" class="header__logo">
-                <img src="../images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+                <img src="../images/logo-baff-header.png" alt="B.A. Film Festival" class="header__logo-img" width="410" height="280" decoding="async">
             </a>
-            <nav class="header__nav" id="mainNav">
+            <nav class="header__nav" id="mainNav" aria-label="Principale">
                 <a href="festival.html" class="header__nav-link">The Festival</a>
                 <a href="programma.html" class="header__nav-link">Programme</a>
-                <a href="selezione.html" class="header__nav-link">Official Selection</a>
-                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="selezione.html" class="header__nav-link">Selection</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link header__nav-link--tickets">Tickets</a>
                 <a href="ospiti.html" class="header__nav-link">Guests</a>
-                <a href="giuria.html" class="header__nav-link">Jury</a>
-                <a href="luoghi.html" class="header__nav-link">Venues</a>
+                <a href="../archivio.html" class="header__nav-link">Archive (IT)</a>
+                <a href="../immagini.html" class="header__nav-link">Photos</a>
+                <a href="../rassegna-stampa.html" class="header__nav-link">Press review</a>
                 <a href="sponsor.html" class="header__nav-link">Sponsors</a>
             </nav>
             <button class="search-trigger header__search-btn" aria-label="Search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
             </button>
-            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Cart">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-            </a>
             <button class="header__burger" id="burgerBtn" aria-label="Menu">
                 <span></span>
                 <span></span>
@@ -192,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="mobile-menu__content">
             <div class="mobile-menu__header">
-                <img src="../images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <img src="../images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo" width="410" height="280">
                 <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Close menu">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
                 </button>
@@ -201,11 +150,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="mobile-menu__group">
                     <span class="mobile-menu__group-label">The Festival</span>
                     <a href="festival.html" class="mobile-menu__link mobile-menu__link--sub">The Festival</a>
-                    <a href="festival.html#storia" class="mobile-menu__link mobile-menu__link--sub">History</a>
+                    <a href="../storia.html" class="mobile-menu__link mobile-menu__link--sub">History</a>
                     <a href="../immagini.html" class="mobile-menu__link mobile-menu__link--sub">Images</a>
                     <a href="../archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archive (IT)</a>
-                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Venues</a>
-                    <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Transparency</a>
+                    <a href="../rassegna-stampa.html" class="mobile-menu__link mobile-menu__link--sub">Press review</a>
+                    <a href="luoghi.html" class="mobile-menu__link mobile-menu__link--sub">Venues</a>
+                    <a href="../trasparenza.html" class="mobile-menu__link mobile-menu__link--sub">Transparency</a>
                 </div>
                 <div class="mobile-menu__group">
                     <span class="mobile-menu__group-label">Programme</span>
@@ -213,7 +163,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">The sections</a>
                     <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Special Events</a>
                     <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
-                    <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">After Hours</a>
                     <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Before Growing Up</a>
                     <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Future Visions Lab</a>
                     <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Exhibitions</a>
@@ -243,16 +192,26 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <!-- Hero Section (Biennale-inspired) -->
-    <section class="hero-biennale" role="img" aria-label="Poster BAFF XXIV Edition 2026" style="background-color:#0d0d0d;">
-        <img src="../images/BAFF_2026_locandina.jpeg" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:0;">
-        <div class="hero-biennale__content">
-            <p class="hero-biennale__eyebrow">BUSTO ARSIZIO &middot; 21-28 MARCH 2026</p>
-            <h1 class="hero-biennale__title">XXIV EDITION</h1>
-            <p class="hero-biennale__subtitle">B.A. Film Festival</p>
+    <section class="hero-xxiv" aria-labelledby="hero-xxiv-title">
+        <div class="hero-xxiv__inner">
+            <figure class="hero-xxiv__poster">
+                <img src="../images/baff-2026-locandina-xxiv-800.webp"
+                     srcset="../images/baff-2026-locandina-xxiv-800.webp 800w, ../images/baff-2026-locandina-xxiv-1600.webp 1600w"
+                     sizes="(max-width: 767px) 62vw, 460px"
+                     width="800" height="1120" fetchpriority="high" decoding="async"
+                     alt="Poster of the 24th B.A. Film Festival, 21-28 March 2026: two men driving a taxi in an illustrated city">
+                <figcaption>2026 poster, illustration by Paolo Bacilieri</figcaption>
+            </figure>
+            <div class="hero-xxiv__text">
+                <p class="hero-xxiv__eyebrow">Busto Arsizio &middot; 21-28 March 2026</p>
+                <h1 class="hero-xxiv__title" id="hero-xxiv-title">Look back at the 24th edition</h1>
+                <p class="hero-xxiv__lead">The B.A. Film Festival returned to Busto Arsizio with its official selection, six masterclasses, guests and concerts. The 25th edition will be announced soon.</p>
+                <div class="hero-xxiv__actions">
+                    <a href="programma.html" class="hero-xxiv__btn">2026 programme</a>
+                    <a href="../archivio.html" class="hero-xxiv__btn hero-xxiv__btn--ghost">Archive (IT)</a>
+                </div>
+            </div>
         </div>
-        <button class="hero-biennale__scroll" aria-label="Scroll down" onclick="this.parentElement.nextElementSibling.scrollIntoView({behavior:'smooth'})">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
     </section>
 
     <!-- Quick Navigation Bar (Biennale-style) -->
@@ -266,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <li class="quicknav__sep">|</li>
             <li><a href="luoghi.html" class="quicknav__link">Venues</a></li>
             <li class="quicknav__sep">|</li>
-            <li><a href="contatti.html#come-raggiungerci" class="quicknav__link">How to reach us</a></li>
+            <li><a href="luoghi.html" class="quicknav__link">How to reach us</a></li>
             <li class="quicknav__sep">|</li>
             <li><a href="contatti.html" class="quicknav__link">Contacts</a></li>
             <li class="quicknav__sep">|</li>
@@ -392,7 +351,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="schedule__event">
                     <span class="schedule__time">15:00</span>
                     <div class="schedule__event-info">
-                        <span class="schedule__event-title"><em>Macdo</em> by Racomelia Ezell (Mexico/Greece, 2025, 117&rsquo;)</span>
+                        <span class="schedule__event-title"><em>Macdo</em> by Racornelia Ezell (Mexico/Greece, 2025, 117&rsquo;)</span>
                         <span class="schedule__event-detail">Cinema Teatro Fratello Sole &mdash; &euro;5.00 (valid for the double afternoon screening)</span>
                     </div>
                     <span class="schedule__event-tag">International competition</span>
@@ -616,30 +575,30 @@ document.addEventListener('DOMContentLoaded', function() {
             </button>
             <div class="carousel-track" id="carouselTrack">
                 <div class="carousel-slide">
-                    <img src="../images/abel-ferrara.jpg" alt="Abel Ferrara" class="carousel-slide__img">
+                    <img src="../images/abel-ferrara.jpg" alt="Abel Ferrara" class="carousel-slide__img" width="1200" height="800">
                     <div class="carousel-slide__caption">Abel Ferrara &middot; 21 March &middot; Teatro Sociale</div>
                 </div>
                 <div class="carousel-slide">
-                    <img src="../images/elisabetta-sgarbi.jpg" alt="Elisabetta Sgarbi" class="carousel-slide__img">
+                    <img src="../images/elisabetta-sgarbi.jpg" alt="Elisabetta Sgarbi" class="carousel-slide__img" width="1200" height="800">
                     <div class="carousel-slide__caption">Elisabetta Sgarbi &middot; 23 March &middot; Varese</div>
                 </div>
                 <div class="carousel-slide">
-                    <img src="../images/kevin-lee.jpg" alt="Kevin B. Lee" class="carousel-slide__img">
+                    <img src="../images/kevin-lee.jpg" alt="Kevin B. Lee" class="carousel-slide__img" width="800" height="1200">
                     <div class="carousel-slide__caption">Kevin B. Lee &middot; 26 March &middot; Cinema Fratello Sole</div>
                 </div>
                 <div class="carousel-slide">
-                    <img src="../images/mauro-giovanardi.jpg" alt="Mauro Ermanno Giovanardi" class="carousel-slide__img">
+                    <img src="../images/mauro-giovanardi.jpg" alt="Mauro Ermanno Giovanardi" class="carousel-slide__img" width="1200" height="912">
                     <div class="carousel-slide__caption">Mauro Ermanno Giovanardi &middot; 20 March &middot; San Giovanni Bosco</div>
                 </div>
                 <div class="carousel-slide carousel-slide--logo">
                     <div class="carousel-slide__img" style="aspect-ratio:3/4;background:#f5f5f5;display:flex;align-items:center;justify-content:center;">
-                        <img src="../images/logo-baff.png" alt="B.A. Film Festival" style="width:60%;height:auto;object-fit:contain;">
+                        <img src="../images/logo-baff.png" alt="B.A. Film Festival" style="width:60%;height:auto;object-fit:contain;" width="600" height="409">
                     </div>
                     <div class="carousel-slide__caption">B.A. Film Festival &middot; XXIV Edition</div>
                 </div>
                 <div class="carousel-slide">
                     <a href="../edizione-2019.html#enrico-vanzina" class="carousel-slide__link">
-                        <img src="../images/EnricoVanzina.jpeg" alt="Enrico Vanzina" class="carousel-slide__img">
+                        <img src="../images/EnricoVanzina.jpeg" alt="Enrico Vanzina" class="carousel-slide__img" width="308" height="475">
                         <div class="carousel-slide__caption">Enrico Vanzina</div>
                     </a>
                 </div>
@@ -916,70 +875,70 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="editions__track" id="editionsTrack">
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2024/10/baff-2024-1.webp" alt="XXII Edition 2024" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2024/10/baff-2024-1.webp" alt="XXII Edition 2024" style="width:100%;height:100%;object-fit:cover" width="1300" height="867">
                         </div>
                         <h3 class="editions__slide-title">XXII Edition — 2024</h3>
                         <p class="editions__slide-text">Guests: Nichetti, Tornatore, Frassica</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2024/06/slide2023-1.webp" alt="XXI Edition 2023" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2024/06/slide2023-1.webp" alt="XXI Edition 2023" style="width:100%;height:100%;object-fit:cover" width="1600" height="490">
                         </div>
                         <h3 class="editions__slide-title">XXI Edition — 2023</h3>
                         <p class="editions__slide-text">Guest of honour: Paolo Virzì</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2024/01/storia2022august.webp" alt="XX Edition 2022" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2024/01/storia2022august.webp" alt="XX Edition 2022" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XX Edition — 2022</h3>
                         <p class="editions__slide-text">Guest of honour: Bille August</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2023/01/retro2021.webp" alt="XIX Edition 2021" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+                            <img src="../images/archivio/2023/01/retro2021.webp" alt="XIX Edition 2021" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XIX Edition — 2021</h3>
                         <p class="editions__slide-text">Special post-pandemic edition</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2021/09/storia2020.webp" alt="XVIII Edition 2020" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+                            <img src="../images/archivio/2021/09/storia2020.webp" alt="XVIII Edition 2020" style="width:100%;height:100%;object-fit:cover" loading="lazy" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XVIII Edition — 2020</h3>
                         <p class="editions__slide-text">Digital edition</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2021/09/fronte2019.webp" alt="XVII Edition 2019" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2021/09/fronte2019.webp" alt="XVII Edition 2019" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XVII Edition — 2019</h3>
                         <p class="editions__slide-text">Guest of honour: Ferruccio Soleri</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2015/02/ligabuestoria.webp" alt="XVI Edition 2018" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2015/02/ligabuestoria.webp" alt="XVI Edition 2018" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XVI Edition — 2018</h3>
                         <p class="editions__slide-text">Guest of honour: Luciano Ligabue</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2015/02/2017.webp" alt="XV Edition 2017" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2015/02/2017.webp" alt="XV Edition 2017" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XV Edition — 2017</h3>
                         <p class="editions__slide-text">Guest of honour: Carlo Verdone</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2017/02/2016.webp" alt="XIV Edition 2016" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2017/02/2016.webp" alt="XIV Edition 2016" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XIV Edition — 2016</h3>
                         <p class="editions__slide-text">Dino Ceccuzzi Award to Laura Morante</p>
                     </a>
                     <a href="festival.html" class="editions__slide">
                         <div class="editions__slide-image">
-                            <img src="../images/archivio/2015/02/2015.webp" alt="XIII Edition 2015" style="width:100%;height:100%;object-fit:cover">
+                            <img src="../images/archivio/2015/02/2015.webp" alt="XIII Edition 2015" style="width:100%;height:100%;object-fit:cover" width="214" height="214">
                         </div>
                         <h3 class="editions__slide-title">XIII Edition — 2015</h3>
                         <p class="editions__slide-text">Guest of honour: Pupi Avati</p>
@@ -998,7 +957,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 </div>
                 <h3 class="info__title">Location</h3>
                 <p class="info__text">Via Magenta, 70<br>21052 Busto Arsizio (VA)</p>
-                <a href="contatti.html#come-raggiungerci" class="info__link">How to reach us &rarr;</a>
+                <a href="luoghi.html" class="info__link">How to reach us &rarr;</a>
             </div>
             <div class="info__card">
                 <div class="info__icon">
@@ -1026,7 +985,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <h2 class="newsletter__title">Stay updated</h2>
             <p class="newsletter__text">Subscribe to our newsletter to receive all the latest news about the B.A. Film Festival.</p>
             <form class="newsletter__form" id="newsletterForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+                <input type="hidden" name="access_key" value="">
                 <input type="hidden" name="subject" value="Iscrizione Newsletter BAFF 2026">
                 <input type="hidden" name="from_name" value="BAFF Newsletter">
                 <input type="hidden" name="to" value="info@bafilmfestival.it">
@@ -1046,18 +1005,18 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="footer__container">
             <div class="footer__top">
                 <div class="footer__brand">
-                    <img src="../images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <img src="../images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy" width="600" height="409">
                     <p class="footer__tagline">Cinema in Busto Arsizio</p>
                 </div>
                 <div class="footer__columns">
                     <div class="footer__col">
                         <h4 class="footer__col-title">The Festival</h4>
                         <a href="festival.html" class="footer__link">About us</a>
-                        <a href="festival.html#storia" class="footer__link">History</a>
+                        <a href="../storia.html" class="footer__link">History</a>
                         <a href="../immagini.html" class="footer__link">Images</a>
                         <a href="../archivio.html" class="footer__link">Archive (in Italian)</a>
                         <a href="giuria.html" class="footer__link">Jury</a>
-                        <a href="festival.html#trasparenza" class="footer__link">Transparency</a>
+                        <a href="../trasparenza.html" class="footer__link">Transparency</a>
                     </div>
                     <div class="footer__col">
                         <h4 class="footer__col-title">Programme</h4>
@@ -1070,7 +1029,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h4 class="footer__col-title">Information</h4>
                         <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Box office</a>
                         <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditations</a>
-                        <a href="festival.html#sedi" class="footer__link">Venues</a>
+                        <a href="luoghi.html" class="footer__link">Venues</a>
                         <a href="contatti.html" class="footer__link">Contacts</a>
                         <a href="../comunicati.html" class="footer__link">Press releases</a>
                     </div>
@@ -1088,7 +1047,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
                     <a href="../note-legali.html">Legal Notice</a>
-                    <a href="/admin/index.html">Admin Panel</a>
                 </div>
             </div>
         </div>
@@ -1102,7 +1060,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Cookie Banner -->
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner__container">
-            <p class="cookie-banner__text">This site uses technical cookies and, with your consent, profiling cookies to improve your browsing experience. For more information see our <a href="privacy.html">Privacy Policy</a> and <a href="cookie.html">Cookie Policy</a>.</p>
+            <p class="cookie-banner__text">This site only uses technical cookies. YouTube videos load only when you start them. <a href="privacy.html">Privacy</a> and <a href="cookie.html">Cookie Policy</a>.</p>
             <div class="cookie-banner__actions">
                 <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accept</button>
                 <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Reject</button>
@@ -1112,7 +1070,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <script>
     // Sticky header visibility on scroll past hero
     if (window.matchMedia('(min-width: 768px)').matches) {
-        var heroBiennale = document.querySelector('.hero-biennale');
+        var heroBiennale = document.querySelector('.hero-xxiv');
         if (heroBiennale) {
             var obs = new IntersectionObserver(function(entries) {
                 entries.forEach(function(entry) {
@@ -1123,7 +1081,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     </script>
-    <script src="../js/main.js"></script>
+    <script src="../js/main.js?v=20261204"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
@@ -1142,6 +1100,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
       </div>
     </div>
-    <script src="../js/search.js"></script>
+    <script src="../js/search.js?v=20261204"></script>
 </body>
 </html>
