@@ -6878,3 +6878,14 @@ textarea:focus-visible {
     padding-top: 2rem;
   }
 }
+
+/* ============================================
+   SHOP IN VETRINA (vendita online non attiva)
+   ============================================ */
+.shop-vetrina__text { font-size: 1rem; line-height: 1.6; margin: 0 0 1rem; color: var(--color-text); }
+.shop-vetrina__btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 1.25rem; background: var(--color-accent); color: #fff;
+    font-weight: 700; text-decoration: none; border-radius: 4px; word-break: break-word; text-align: center;
+}
+.shop-vetrina__btn:hover { background: #a80000; color: #fff; }

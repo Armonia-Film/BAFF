@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Buy Tickets — B.A. Film Festival</title>
-    <meta name="description" content="Buy tickets online for the XXIV edition of the B.A. Film Festival. Single admission, daily pass and festival pass.">
+    <title>Tickets — B.A. Film Festival</title>
+    <meta name="description" content="B.A. Film Festival ticket and pass prices. Available at the festival; to buy, write to info@bafilmfestival.it.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -135,8 +135,8 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="page-hero__leftbar"></div>
         <div class="page-hero__overlay"></div>
         <div class="page-hero__content">
-            <h1 class="page-hero__title">Buy Tickets</h1>
-            <p class="page-hero__subtitle">Online Shop &mdash; XXIV Edition</p>
+            <h1 class="page-hero__title">Tickets</h1>
+            <p class="page-hero__subtitle">Prices of the 24th edition (2026)</p>
             <nav class="breadcrumb" aria-label="Breadcrumb">
                 <a href="index.html" class="breadcrumb__link">Home</a>
                 <span class="breadcrumb__separator">/</span>
@@ -154,18 +154,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 <!-- Product list -->
                 <div class="shop-products">
-                    <h2 class="shop-products__title">Choose your tickets</h2>
+                    <h2 class="shop-products__title">Tickets and passes</h2>
 
                     <div class="shop-item" data-product="single" data-price="8">
                         <div class="shop-item__info">
                             <h3 class="shop-item__name">Single Admission</h3>
                             <p class="shop-item__desc">One screening of your choice &middot; Unnumbered seating</p>
                             <div class="shop-item__price">&euro;8.00</div>
-                        </div>
-                        <div class="shop-item__qty">
-                            <button class="shop-item__qty-btn" data-action="decrease" aria-label="Decrease quantity">&#8722;</button>
-                            <span class="shop-item__qty-value" data-qty>0</span>
-                            <button class="shop-item__qty-btn" data-action="increase" aria-label="Increase quantity">&#43;</button>
                         </div>
                     </div>
 
@@ -174,11 +169,6 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h3 class="shop-item__name">Single Admission <span class="shop-item__tag">Reduced</span></h3>
                             <p class="shop-item__desc">Under 18 / Over 65 / Students &middot; Unnumbered seating</p>
                             <div class="shop-item__price">&euro;5.00</div>
-                        </div>
-                        <div class="shop-item__qty">
-                            <button class="shop-item__qty-btn" data-action="decrease" aria-label="Decrease quantity">&#8722;</button>
-                            <span class="shop-item__qty-value" data-qty>0</span>
-                            <button class="shop-item__qty-btn" data-action="increase" aria-label="Increase quantity">&#43;</button>
                         </div>
                     </div>
 
@@ -189,11 +179,6 @@ document.addEventListener('DOMContentLoaded', function() {
                             <p class="shop-item__desc">All screenings for one day &middot; Priority access &middot; Special events</p>
                             <div class="shop-item__price">&euro;20.00</div>
                         </div>
-                        <div class="shop-item__qty">
-                            <button class="shop-item__qty-btn" data-action="decrease" aria-label="Decrease quantity">&#8722;</button>
-                            <span class="shop-item__qty-value" data-qty>0</span>
-                            <button class="shop-item__qty-btn" data-action="increase" aria-label="Increase quantity">&#43;</button>
-                        </div>
                     </div>
 
                     <div class="shop-item" data-product="festival" data-price="80">
@@ -201,11 +186,6 @@ document.addEventListener('DOMContentLoaded', function() {
                             <h3 class="shop-item__name">Festival Pass</h3>
                             <p class="shop-item__desc">All screenings and events &middot; Masterclasses &middot; Complimentary official bag</p>
                             <div class="shop-item__price">&euro;80.00</div>
-                        </div>
-                        <div class="shop-item__qty">
-                            <button class="shop-item__qty-btn" data-action="decrease" aria-label="Decrease quantity">&#8722;</button>
-                            <span class="shop-item__qty-value" data-qty>0</span>
-                            <button class="shop-item__qty-btn" data-action="increase" aria-label="Increase quantity">&#43;</button>
                         </div>
                     </div>
 
@@ -215,63 +195,17 @@ document.addEventListener('DOMContentLoaded', function() {
                             <p class="shop-item__desc">Under 18 / Over 65 / Students &middot; All events &middot; Complimentary bag</p>
                             <div class="shop-item__price">&euro;60.00</div>
                         </div>
-                        <div class="shop-item__qty">
-                            <button class="shop-item__qty-btn" data-action="decrease" aria-label="Decrease quantity">&#8722;</button>
-                            <span class="shop-item__qty-value" data-qty>0</span>
-                            <button class="shop-item__qty-btn" data-action="increase" aria-label="Increase quantity">&#43;</button>
-                        </div>
                     </div>
                 </div>
 
                 <!-- Cart / Summary -->
-                <aside class="shop-cart" id="shopCart">
-                    <h2 class="shop-cart__title">Order summary</h2>
-                    <div class="shop-cart__items" id="cartItems">
-                        <p class="shop-cart__empty">No tickets selected</p>
-                    </div>
-                    <div class="shop-cart__divider"></div>
-                    <div class="shop-cart__total">
-                        <span>Total</span>
-                        <span class="shop-cart__total-value" id="cartTotal">&euro;0.00</span>
-                    </div>
-
-                    <!-- Checkout form -->
-                    <form class="shop-checkout" id="checkoutForm">
-                        <div class="shop-checkout__field">
-                            <label for="checkoutEmail">Email <span>(optional)</span></label>
-                            <input type="email" id="checkoutEmail" placeholder="john@example.com">
-                        </div>
-                        <div class="shop-checkout__note">
-                            <p>You will be redirected to Stripe to complete your payment securely. Tickets will be sent via email in digital format (PDF).</p>
-                        </div>
-                        <button type="submit" class="shop-checkout__submit" id="checkoutSubmit" disabled>Proceed to payment</button>
-                        <p class="shop-checkout__secure">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                            Secure payment powered by Stripe
-                        </p>
-                    </form>
+                <aside class="shop-cart shop-cart--vetrina" id="shopCart">
+                    <h2 class="shop-cart__title">How to buy</h2>
+                    <p class="shop-vetrina__text"><strong>Available at the festival</strong> at the cinema box offices, or write to us to buy.</p>
+                    <p class="shop-vetrina__text">Online sales are not active. The 25th edition will be announced soon.</p>
+                    <a class="shop-vetrina__btn" href="mailto:info@bafilmfestival.it?subject=BAFF%20tickets">Write to info@bafilmfestival.it</a>
                 </aside>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- Info -->
-    <section class="page-section page-section--alt">
-        <div class="page-section__container">
-            <div class="info-grid">
-                <div class="info-block">
-                    <h3 class="info-block__title">Digital delivery</h3>
-                    <p class="info-block__text">After payment you will receive your tickets by email in PDF format. You can print them or show them on your phone at the venue entrance.</p>
-                </div>
-                <div class="info-block">
-                    <h3 class="info-block__title">Refunds</h3>
-                    <p class="info-block__text">Full refund up to 48 hours before the screening (single admission) or 7 days before the festival (passes). Write to <a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a>.</p>
-                </div>
-                <div class="info-block">
-                    <h3 class="info-block__title">Support</h3>
-                    <p class="info-block__text">For any issues with your online purchase, contact us at <a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a> or call our dedicated number during the festival period.</p>
-                </div>
             </div>
         </div>
     </section>
@@ -347,7 +281,6 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
     <script src="../js/main.js"></script>
-    <script src="../js/shop.js"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
