@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Edizione 2013 — XI BAFF — B.A. Film Festival</title>
+    <meta name="description" content="BAFF 2013, XI edizione del B.A. Film Festival di Busto Arsizio: ospiti, premiati, film e immagini dall’archivio del festival.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/archivio.css">
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('img').forEach(function(img) {
+    img.addEventListener('error', function() {
+      this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure') 
+        ? this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure').style.display = 'none'
+        : this.style.display = 'none';
+    });
+  });
+});
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar__container">
+            <div class="top-bar__left">
+                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
+                <a href="stampa.html" class="top-bar__link">Stampa</a>
+                <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
+            </div>
+            <div class="top-bar__right">
+                <a href="#" class="top-bar__lang active">IT</a>
+                <a href="en/index.html" class="top-bar__lang">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+            </a>
+            <nav class="header__nav" id="mainNav">
+                <a href="festival.html" class="header__nav-link header__nav-link--active">Il Festival</a>
+                <a href="programma.html" class="header__nav-link">Programma</a>
+                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="ospiti.html" class="header__nav-link">Ospiti</a>
+                <a href="giuria.html" class="header__nav-link">Giuria</a>
+                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="sponsor.html" class="header__nav-link">Sponsor</a>
+            </nav>
+            <button class="search-trigger header__search-btn" aria-label="Cerca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+            <button class="header__burger" id="burgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="mobile-menu__content">
+            <div class="mobile-menu__header">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="mobile-menu__nav">
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Il Festival</span>
+                    <a href="festival.html" class="mobile-menu__link mobile-menu__link--sub">Il Festival</a>
+                    <a href="festival.html#storia" class="mobile-menu__link mobile-menu__link--sub">Storia</a>
+                    <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
+                    <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
+                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Programma</span>
+                    <a href="programma.html" class="mobile-menu__link mobile-menu__link--sub">Programma</a>
+                    <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
+                    <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
+                    <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
+                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
+                    <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
+                    <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
+                    <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
+                    <a href="programma.html#baff-in-libreria" class="mobile-menu__link mobile-menu__link--sub">BAFF in Libreria</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Selezione Ufficiale</span>
+                    <a href="selezione.html" class="mobile-menu__link mobile-menu__link--sub">Selezione Ufficiale</a>
+                    <a href="selezione.html#concorso-italiano" class="mobile-menu__link mobile-menu__link--sub">Concorso Italiano</a>
+                    <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
+                    <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
+                </div>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
+                <a href="giuria.html" class="mobile-menu__link">Giuria</a>
+                <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
+                <a href="sponsor.html" class="mobile-menu__link">Sponsor</a>
+            </nav>
+            <div class="mobile-menu__footer">
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="mobile-menu__footer-link">Istituto Antonioni</a>
+                <a href="accreditamenti.html" class="mobile-menu__footer-link">PASS</a>
+                <a href="stampa.html" class="mobile-menu__footer-link">Stampa</a>
+                <a href="contatti.html" class="mobile-menu__footer-link">Contatti</a>
+                <a href="istituzionale.html" class="mobile-menu__footer-link">Istituzionale</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_4.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" class="breadcrumb__link">Home</a><span class="breadcrumb__separator">/</span><a href="archivio.html" class="breadcrumb__link">Archivio</a><span class="breadcrumb__separator">/</span><span class="breadcrumb__current">Edizione 2013</span></nav>
+            <h1 class="page-hero__title">Edizione 2013</h1>
+            <p class="page-hero__subtitle">XI edizione</p>
+        </div>
+    </section>
+
+    <nav class="festival-subnav" id="edSubnav">
+      <div class="festival-subnav__container">
+        <a href="#edizione-2013" class="festival-subnav__link">L’edizione</a>
+      </div>
+    </nav>
+    <section class="page-section">
+        <div class="page-section__container">
+            <div class="archivio-intro">
+                
+                <div class="archivio-intro__testo">
+                    <p class="archivio-kicker">XI Edizione</p>
+                    <h2 class="page-section__title" style="margin-bottom:0.5rem">BAFF 2013</h2>
+                    <p style="font-size:0.9rem;color:var(--color-text-muted)">Busto Arsizio</p>
+                    
+                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> Omaggio a <strong>Federico Fellini</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 7 pellicole in concorso</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="edizione-2013">
+        <div class="page-section__container">
+            <h2 class="page-section__title">L’edizione</h2>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2015/03/2013-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2013-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/2013-2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2013-2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/2013-3.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2013-3-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/2013-4.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2013-4-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/2013-5.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/2013-5-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>I NUMERI DEL FESTIVAL</h3>
+<p><strong>7</strong> pellicole in anteprima presentate in concorso<br> <strong>2</strong> pellicole in anteprima presentate fuori concorso<br> <strong>7</strong> pellicole presentate per le scuole<br> <strong>2</strong> omaggi: Federico Fellini e Francesco Rosi<br> <strong>1</strong> Convegno: Dall’Editto di Costantino all’art.3 della Costituzione. Libertà di culto e Diritto di Critica<br> <strong>1</strong> evento speciale: Anniversario Dannunziano – proiezione di Cabiria<br> <strong>4</strong> video presentati per Effetto Cinema<br> <strong>5</strong> eventi presentati per la sezione Avvistamenti<br> <strong>16</strong> premi assegnati<br> <strong>11</strong> sale cinematografiche<br> <strong>1</strong> spazio festival in centro città a Busto Arsizio<br> <strong>11.000</strong> spettatori</p>
+<h3>OSPITI</h3>
+<p>Michele Placido<br> Francesco Scianna<br> Paolo Genovese<br> Federico D’Annunzio<br> Edoardo Sylos Labini<br> Erica Blanc<br> Vittorio Feltri</p>
+<h3>OSPITI</h3>
+<p>Matteo Garrone<br> Federico Brugia<br> Mario Tufano<br> Cecilia Dazzi<br> Peter Marcias<br> Chiara Conti<br> Barbara Bouchet</p>
+<h3>I PREMIATI NELL’EDIZIONE 2013</h3>
+<h3>Miglior film BA Film Festival 2013</h3>
+<p><strong>Itaker – Vietato agli italiani</strong> di Toni Trupia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=4Gehcg_CnKo" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<h3>Premio platinum alla carriera</h3>
+<p>Francesco Rosi</p>
+<p><strong>Premio Città di Busto Arsizio come Miglior Film</strong>:<br> Itaker – Vietato agli italiani di Toni Trupia<br> <strong>Premio Chimitex come Miglior Regia</strong>:<br> Radek Wegrzyn per il film L’estate in campagna<br> <strong>Premio Banca di Credito Cooperativo di Busto Garolfo e Buguggiate come Migliore Attrice</strong>:<br> Luli Bitri per il film Dimmi che destino avrò di Peter Marcias<br> <strong>Premio Mondoplastico come Migliore Attore</strong>:<br> Francesco Scianna per il film Itaker – Vietato agli italiani di Toni Trupia<br> <strong>Premio Medio Olona come Miglior Sceneggiatura</strong>:<br> Roberto Gagnor, Cadek Iber e Radek Wegrzyn per il film L’estate in campagna di Radek Wegrzyn</p>
+<p><strong>Premio Paglini come Miglior Montaggio</strong>:<br> Consuelo Catucci per il film Itaker – Vietato agli italiani di Toni Trupia<br> <strong>Premio La Prealpina come Miglior Scenografia</strong>:<br> Carmine Guarino per il film L’innocenza di Clara di Toni D’Angelo<br> <strong>Premio come Miglior Colonna Sonora</strong>:<br> Eric Neveux, Paolo Alberto Lodde “Dusty Kid” per il film Dimmi che destino avrò di Peter Marcias<br> <strong>Premio come Miglior Produzione</strong>:<br> Itaker – Vietato agli italiani di Toni Trupia, Goldenart Production, Mandragora Movies<br> <strong>Premio Miglior fotografia, Pasqualino De Santis a Rocco Marra</strong>:<br> il film L’innocenza di Clara di Toni D’Angelo</p>
+<h3>La direzione del B. A. Film Festival ha inoltre assegnato i seguenti premi:</h3>
+<p><strong>Premio Speciale Istituto Cinematografico Michelangelo Antonioni a Federico Brugia</strong> per Tutti i rumori del mare<br> <strong>Premio Provincia di Varese come Miglior Attore Fiction TV a Michele Placido</strong> per Trilussa di Riccardo Milani<br> <strong>Premio Toro Assicurazioni assegnato dal Pubblico</strong> al film L’estate in campagna di Radek Wegrzyn<br> <strong>Premio Made in Italy – Scuole in collaborazione con Lions Distretto 108 IB 1 Italy</strong> al film Reality di Matteo Garrone.<br> <strong>Premio Speciale della Giuria</strong> a Chiara Conti per il film L’innocenza di Clara di Toni D’Angelo</p>
+        </div>
+    </section>
+    <section class="page-section" id="altre-edizioni">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Altre edizioni</h2>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2012.html">&larr; Edizione 2012</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2014.html">Edizione 2014 &rarr;</a></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <p class="footer__tagline">Il cinema a Busto Arsizio</p>
+                </div>
+                <div class="footer__columns">
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Il Festival</h4>
+                        <a href="festival.html" class="footer__link">Chi siamo</a>
+                        <a href="festival.html#storia" class="footer__link">Storia</a>
+                        <a href="immagini.html" class="footer__link">Immagini</a>
+                        <a href="archivio.html" class="footer__link">Archivio edizioni</a>
+                        <a href="giuria.html" class="footer__link">Giuria</a>
+                        <a href="festival.html#trasparenza" class="footer__link">Trasparenza</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Programma</h4>
+                        <a href="programma.html" class="footer__link">Concorso Italiano</a>
+                        <a href="programma.html" class="footer__link">Concorso Internazionale</a>
+                        <a href="programma.html" class="footer__link">Eventi Speciali</a>
+                        <a href="programma.html" class="footer__link">Masterclass</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Informazioni</h4>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
+                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="contatti.html" class="footer__link">Contatti</a>
+                        <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Seguici</h4>
+                        <a href="https://www.facebook.com/BAFilmFestival" target="_blank" rel="noopener" class="footer__link">Facebook</a>
+                        <a href="https://www.instagram.com/bafilmfestival/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+                        <a href="https://www.youtube.com/@bafilmfestival" target="_blank" rel="noopener" class="footer__link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 B.A. Film Festival — Busto Arsizio. Tutti i diritti riservati.</p>
+                <div class="footer__legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="cookie.html">Cookie Policy</a>
+                    <a href="note-legali.html">Note legali</a>
+                    <a href="/admin/index.html">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Torna su">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-banner__container">
+            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <div class="cookie-banner__actions">
+                <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
+                <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/archivio.js"></script>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
+      <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
+      <div class="search-overlay__panel">
+        <div class="search-overlay__header">
+          <div class="search-overlay__input-wrap">
+            <svg class="search-overlay__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" class="search-overlay__input" placeholder="Cerca nel sito..." autocomplete="off" spellcheck="false">
+          </div>
+          <button class="search-close" aria-label="Chiudi ricerca">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="search-overlay__body" id="searchResults">
+          <p class="search-overlay__hint">Digita per cercare nel sito...</p>
+        </div>
+      </div>
+    </div>
+    <script src="js/search.js"></script>
+</body>
+</html>

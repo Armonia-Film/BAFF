@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Edizione 2017 — XV BAFF — B.A. Film Festival</title>
+    <meta name="description" content="BAFF 2017, XV edizione del B.A. Film Festival di Busto Arsizio (17 – 25 marzo 2017): ospiti, premiati, film e immagini dall’archivio del festival.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/archivio.css">
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('img').forEach(function(img) {
+    img.addEventListener('error', function() {
+      this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure') 
+        ? this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure').style.display = 'none'
+        : this.style.display = 'none';
+    });
+  });
+});
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar__container">
+            <div class="top-bar__left">
+                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
+                <a href="stampa.html" class="top-bar__link">Stampa</a>
+                <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
+            </div>
+            <div class="top-bar__right">
+                <a href="#" class="top-bar__lang active">IT</a>
+                <a href="en/index.html" class="top-bar__lang">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+            </a>
+            <nav class="header__nav" id="mainNav">
+                <a href="festival.html" class="header__nav-link header__nav-link--active">Il Festival</a>
+                <a href="programma.html" class="header__nav-link">Programma</a>
+                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="ospiti.html" class="header__nav-link">Ospiti</a>
+                <a href="giuria.html" class="header__nav-link">Giuria</a>
+                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="sponsor.html" class="header__nav-link">Sponsor</a>
+            </nav>
+            <button class="search-trigger header__search-btn" aria-label="Cerca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+            <button class="header__burger" id="burgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="mobile-menu__content">
+            <div class="mobile-menu__header">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="mobile-menu__nav">
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Il Festival</span>
+                    <a href="festival.html" class="mobile-menu__link mobile-menu__link--sub">Il Festival</a>
+                    <a href="festival.html#storia" class="mobile-menu__link mobile-menu__link--sub">Storia</a>
+                    <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
+                    <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
+                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Programma</span>
+                    <a href="programma.html" class="mobile-menu__link mobile-menu__link--sub">Programma</a>
+                    <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
+                    <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
+                    <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
+                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
+                    <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
+                    <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
+                    <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
+                    <a href="programma.html#baff-in-libreria" class="mobile-menu__link mobile-menu__link--sub">BAFF in Libreria</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Selezione Ufficiale</span>
+                    <a href="selezione.html" class="mobile-menu__link mobile-menu__link--sub">Selezione Ufficiale</a>
+                    <a href="selezione.html#concorso-italiano" class="mobile-menu__link mobile-menu__link--sub">Concorso Italiano</a>
+                    <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
+                    <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
+                </div>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
+                <a href="giuria.html" class="mobile-menu__link">Giuria</a>
+                <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
+                <a href="sponsor.html" class="mobile-menu__link">Sponsor</a>
+            </nav>
+            <div class="mobile-menu__footer">
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="mobile-menu__footer-link">Istituto Antonioni</a>
+                <a href="accreditamenti.html" class="mobile-menu__footer-link">PASS</a>
+                <a href="stampa.html" class="mobile-menu__footer-link">Stampa</a>
+                <a href="contatti.html" class="mobile-menu__footer-link">Contatti</a>
+                <a href="istituzionale.html" class="mobile-menu__footer-link">Istituzionale</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_2.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" class="breadcrumb__link">Home</a><span class="breadcrumb__separator">/</span><a href="archivio.html" class="breadcrumb__link">Archivio</a><span class="breadcrumb__separator">/</span><span class="breadcrumb__current">Edizione 2017</span></nav>
+            <h1 class="page-hero__title">Edizione 2017</h1>
+            <p class="page-hero__subtitle">XV edizione · 17 – 25 marzo 2017</p>
+        </div>
+    </section>
+
+    <nav class="festival-subnav" id="edSubnav">
+      <div class="festival-subnav__container">
+        <a href="#edizione-2017" class="festival-subnav__link">L’edizione</a><a href="#programma-2017" class="festival-subnav__link">Programma</a><a href="#i-premiati-2017" class="festival-subnav__link">I premiati</a><a href="#fotografa-il-baff2017" class="festival-subnav__link">Fotografa il #Baff</a><a href="#i-film-del-2017" class="festival-subnav__link">I film</a><a href="#baff-short-cuts" class="festival-subnav__link">Baff Short Cuts</a><a href="#omaggio-a-toto" class="festival-subnav__link">Omaggio a Totò</a><a href="#mibart-multimedia-festival" class="festival-subnav__link">MIBArt Multimedia Festival</a><a href="#gli-eroi-della-carta-stampata" class="festival-subnav__link">Gli eroi della carta stampata</a><a href="#concorso-baffinvetrina" class="festival-subnav__link">Concorso #baffinvetrina</a><a href="#intervista-a-steve-della-casa-baff-2017" class="festival-subnav__link">Intervista a Steve Della Casa</a><a href="#immagini" class="festival-subnav__link">Immagini</a>
+      </div>
+    </nav>
+    <section class="page-section">
+        <div class="page-section__container">
+            <div class="archivio-intro">
+                
+                <div class="archivio-intro__testo">
+                    <p class="archivio-kicker">XV Edizione</p>
+                    <h2 class="page-section__title" style="margin-bottom:0.5rem">BAFF 2017</h2>
+                    <p style="font-size:0.9rem;color:var(--color-text-muted)"><strong>17 – 25 marzo 2017</strong> · Busto Arsizio</p>
+                    
+                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Miglior Film: <strong>"Indivisibili"</strong> di Edoardo De Angelis</div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Lello Bersani a <strong>Valerio Caprara</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 9 pellicole Made in Italy</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="edizione-2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">L’edizione</h2>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/premiati1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/premiati1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>I PREMIATI BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/potenza.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/potenza-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>CLAUDIA POTENZA</h3>
+<h3>Migliore attrice</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/boldi1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/boldi1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>MASSIMO BOLDI</h3>
+<h3>Premio Stracult</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/sartoretti.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sartoretti-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>ANDREA SARTORETTI</h3>
+<h3>Miglior attore BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/verdoneok2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/verdoneok2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>CARLO VERDONE</h3>
+<h3>Premio all'Eccellenza Cinematografica Dino Ceccuzzi</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/pivetti.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/pivetti-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>VERONICA PIVETTI</h3>
+<h3>AL BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/verdoneok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/verdoneok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>CARLO VERDONE</h3>
+<h3>APRE IL BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/madrina2017ok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/madrina2017ok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>CATRINEL MARLON</h3>
+<h3>MADRINA DEL BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/giorgiok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/giorgiok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>ELEONORA GIORGI</h3>
+<h3>AL BAFF 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/boldi.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/boldi-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>MASSIMO BOLDI</h3>
+<h3>PREMIO STRACULT 2017</h3>
+<h3>scopri il programma 2017</h3>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2016/10/banner2017ok1a.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2016/10/banner2017ok1a-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/cinemaperbanner.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/cinemaperbanner-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>B. A. FILM FESTIVAL 2017</h3>
+<h3>dal 18 al 25 marzo</h3>
+<h3>XV EDIZIONE</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/slipario-sx-ok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/slipario-sx-ok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2015/03/sipario-dx-ok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/sipario-dx-ok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p><a href="immagini.html#anno-2017">Immagini 2017</a></p>
+<p><a href="#programma-2017">Programma 2017</a></p>
+<p><a href="#i-premiati-2017">Premiati 2017</a></p>
+<p><a href="#fotografa-il-baff2017">Instagram 2017</a></p>
+<p><a href="#i-film-del-2017">I film del 2017</a></p>
+<h3>I NUMERI DEL FESTIVAL</h3>
+<p><strong>9</strong> pellicole per la sezione Made in Italy<br> <strong>6</strong> pellicole per la sezione Made in Italy – Scuole<br> <strong>4</strong> Master class organizzate per gli studenti<br> <strong>1</strong> omaggio: Dino Risi. 5 proiezioni<br> <strong>1</strong> serata Stracult<br> <strong>3</strong> video per Effetto Cinema<br> <strong>2</strong> produzione per la sezione Cinema d’animazione<br> <strong>10</strong> premi assegnati<br> <strong>8</strong> sale cinematografiche<br> <strong>1</strong> spazio festival in centro città a Busto Arsizio<br> <strong>12.000</strong> spettatori</p>
+<h3>OSPITI</h3>
+<p>Laura Morante<br> Ugo Nespolo<br> Alessndro Boschi<br> Max Croci<br> Paolo Costella<br> Paola Mammini<br> Peter Marcias<br> Andrea Purgatori<br> Marco Maccaferri<br> Marco Giusti<br> Aldo Lado<br> Ambretta Sampietro<br> Massimiliano Bruno<br> Luca Lucini<br> Ivan Calcaterra<br> Mario Garofalo<br> Lorenzo Ceva Valla</p>
+<h3>OSPITI</h3>
+<p>Giuseppe M. Gaudino<br> Isabella Sandri<br> Gianni Zanasi<br> Elibetta Sgarbi<br> Pietrangelo Buttafuoco<br> Piera Detassis<br> Davide Di Leo (Boosta)<br> Fiorella Infascelli<br> Ninni Bruschetta<br> Sonia Bergamasco<br> Vinicio Marchioni<br> Giulia Bevilacqua<br> Paolo Calabresi<br> Gigio Alberti</p>
+<h3>I PREMIATI NELL’EDIZIONE 2017</h3>
+<h3>Premio Made in Italy BAFF 2017 – Città di Busto Arsizio – Miglior film:</h3>
+<p><strong>“INDIVISIBILI” </strong>di Edoardo De Angelis</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=4ZKUoEAGfY4" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<h3>Premio Made in Italy – BAFF 2017 premio speciale “La Prealpina”</h3>
+<p>Veronica Pivetti</p>
+<p>Premio Made in Italy BAFF 2017 – Il Giornale – Opera prima: <strong>“LE ULTIME COSE” di IRENE DIONISIO<br> </strong></p>
+<p><strong>Premio Made in Italy BAFF 2017 – STRACULT – MASSIMO BOLDI</strong></p>
+<p>Premio BAFF OFF 2017 – Radio Number One – Miglior colonna sonora: <strong>LELE MARCHITELLI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Istituto Cinematografico M. Antonioni – <strong>MARIANNA e ANGELA FONTANA </strong></p>
+<p>Premio Made in Italy BAFF 2017 – BAFC Film Commission – Premio tecnico: <strong>APULIA FILM COMMISSION </strong></p>
+<p>Premio Made in Italy BAFF 2017 – Eroi della carta stampata: <strong>MAURO GERVASINI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Carlo Lizzani Miglior sceneggiatura <strong>ROBERTO ANDO’</strong></p>
+<p>Premio Made in Italy BAFF 2017 – PROMOSERVICE ITALIA – Giornate del cinema d’animazione – <strong>VIRGILIO VILLORESI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Publitalia ’80 – Miglior Attore: <strong>ANDREA SARTORETTI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Came S.p.a. – Miglior Attrice: <strong>CLAUDIA POTENZA</strong></p>
+<p>Premio Speciale Made in Italy BAFF 2017 – Migliore attrice di commedia: <strong>VALERIA BILELLO</strong></p>
+<p>Made in Italy Scuole Baff 2017 – <strong>“Piuma” di Roan Johnson </strong></p>
+<p>Baff Short Cut 2017 – miglior cortometraggio <strong>“Ossa” di Dario Imbrogno </strong></p>
+<p>Baff Short Cut 2017 – Premio Speciale Rai Cinema – miglior cortometraggio <strong>“Quello che non si vede” di Dario Leone</strong></p>
+<p>Baff Short Cut 2017 – Menzione speciale al cortometraggio <strong>“Alfredo” di Flavio Capuzzo Dolcetta</strong></p>
+<p>Premio Amici del BAFF 2017 – <strong>GIGI BELLOTI</strong> e <strong>MARCO CANDIANI</strong></p>
+        </div>
+    </section>
+    <section class="page-section" id="programma-2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Programma</h2>
+            <details class="archivio-details"><summary>Mostra programma</summary>
+<div class="archivio-testo"><p><strong>Entrata gratuita</strong> a tutti gli eventi fino a esaurimento posti</p>
+<h3>Venerdì 17 marzo 2017</h3>
+<p><strong>16:00</strong><br> <strong>MIBArt Multimedia Festival</strong> <br> <strong>Masterclass</strong> Piero Deggiovanni (Accademia Belle Arti Bologna) <strong><em>Teoria critica dell’ibridazione audiovisiva</em></strong></p>
+<p>Istituto M. Antonioni, Busto Arsizio</p>
+<p>Con la presenza di</p>
+<p>Piero Deggiovanni (Accademia Belle Arti Bologna)</p>
+<p><strong>18:00<br> </strong></p>
+<p>Inaugurazione</p>
+<p>mostra fotografica</p>
+<p><strong><em>La dolce vita</em></strong></p>
+<p>(raccolta di fotografie in bianco/nero scattate da alcuni dei maggiori fotografi italiani tra la fine degli anni 50’ ed il 1968)</p>
+<p>Istituto M. Antonioni, Busto Arsizio</p>
+<h3>Sabato 18 marzo 2017</h3>
+<p><strong>18:00</strong><br> <strong>Baff in Libreria </strong><br> <strong><em>Nei panni di un’altra</em></strong> di Eleonora Giorgi, presenta Laura Delli Colli</p>
+<p>Con la presenza di</p>
+<p>Eleonora Giorgi e Laura Delli Colli</p>
+<p>Spazio festival, Busto Arsizio</p>
+<p>21:00</p>
+<p>Serata d’inaugurazione</p>
+<p>, ospite d’onore Carlo Verdone</p>
+<p>Con la presenza di</p>
+<p>Carlo Verdone</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<h3>Domenica 19 marzo 2017</h3>
+<p><strong>10:45</strong><br> <strong>Incontro</strong> Guy Chiappaventi presenta <em>Aveva un volto bianco e tirato, il caso Re Cecconi</em>. Modera l’incontro Gigi Farioli</p>
+<p>Con la presenza di</p>
+<p>Guy Chiappaventi e Gigi Farioli</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>11:00</strong></p>
+<p>PRO PATRIA Corner</p>
+<p>incontri con i campioni di ieri e di oggi</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>12:00</strong></p>
+<p>Baff in libreria</p>
+<p><em>Mai all’altezza. Come sentirsi sempre inadeguata e felice</em></p>
+<p>di Veronica Pivetti, presenta Laura Delli Colli</p>
+<p>Con la presenza di</p>
+<p>Veronica Pivetti e Laura Delli Colli</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>15:00</strong></p>
+<p>40 anni di Star Wars</p>
+<p>, spade laser, dimostrazioni e prove a cura di Ludo Sport. Segue proiezione di</p>
+<p>Guerre Stellari</p>
+<p>di George Lucas (121’ USA, 1977)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>17:30</strong></p>
+<p>Documentario</p>
+<p><strong><em>Restaurare il cielo</em></strong></p>
+<p>di Tommaso Santi (46’ Italia, 2016)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><a href="#i-film-del-2017">Vai alla scheda del documentario</a></p>
+<p><strong>18:00</strong></p>
+<p>Presentazione video</p>
+<p><strong><em>Coruja</em></strong></p>
+<p>di Nicola Conti , art director Oscar Morelli e dibattito con Alessandro Solbiati, Don Luigi Garbini, Martinho Lutero, Nicola Conti</p>
+<p>Con la presenza di</p>
+<p>Alessandro Solbiati, Don Luigi Garbini, Martinho Lutero, Nicola Conti</p>
+<p>Molini Marzoli Sala Tramogge, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Concerto</p>
+<p>coro</p>
+<p><strong><em>Canto sospeso</em></strong></p>
+<p>, direttore Martinho Lutero</p>
+<p>Con la presenza di</p>
+<p>Martinho Lutero</p>
+<p>Basilica San Giovanni</p>
+<p><strong>22:00</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Calibro 9 DJ show</p>
+<p>– musiche e spezzoni dagli efferati e irresistibili poliziotteschi all’italiana del periodo 1968-1978, a cura di Maurizio Principato</p>
+<p>Con la presenza di</p>
+<p>Maurizio Principato</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Lunedì 20 marzo 2017</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>Piuma </em></strong>di Roan Johnson (98’ Italia, 2016) con Blu Di Martino, Sergio Pierattini, Luigi Fedele, Clara Alonso</p>
+<p>Con la presenza di</p>
+<p>Sergio Pierattini</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto Cinema</p>
+<p><strong><em>Dino Risi forever</em></strong></p>
+<p>di Fabrizio Corallo (45’ Italia, 2016)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>18:00</strong></p>
+<p>Baff in libreria</p>
+<p><strong><em>Dino Risi: pensieri, parole, immagini</em></strong></p>
+<p>di Steve Della Casa, presenta Mauro Gervasini</p>
+<p>Con la presenza di</p>
+<p>Steve Della Casa, Mauro Gervasini</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:30</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p><em>The Turing case history</em></p>
+<p>proiezioni e live demo con Maria Elisabetta Marelli (autore e regista) e Massimo Marchi (presidente AGON).</p>
+<p>Con la presenza di</p>
+<p>Maria Elisabetta Marelli e Massimo Marchi</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Film</p>
+<p><strong><em>Orecchie </em></strong></p>
+<p>di Alessandro Aronadio (90’ Italia, 2016) con Rocco Papaleo, Silvia D’Amico, Pamela Villoresi, Massimo Wertmuller.</p>
+<p>Preceduto da</p>
+<p>BAFF SHORT CUTS concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Alessandro Aronadio</p>
+<p>Cinema Teatro Dante, Castellanza</p>
+<p>Vai alla scheda del film</p>
+<p><strong>21:00</strong></p>
+<p>Effetto cinema</p>
+<p><em><strong>Nessuno ci può giudicare</strong></em></p>
+<p>di Steve Della Casa e Chiara Ronchini (60’ Italia, 2016). Preceduto da</p>
+<p>BAFF SHORT CUTS concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Steve Della Casa</p>
+<p>Cineteatro San Carlo MIMAT, Milano</p>
+<p>Vai alla scheda del film</p>
+<h3>Martedì 21 marzo 2017</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <em><strong>Come diventare grandi nonostante i genitori</strong></em> di Luca Lucini (90’ Italia, 2016) con Giovanna Mezzogiorno, Margherita Buy, Paolo Calabresi, Fabrizio Campanelli</p>
+<p>Con la presenza di</p>
+<p>Fabrizio Campanelli</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto cinema<br> <em>Così mangiavano</em></p>
+<p>di Giancarlo Rolandi (Italia, 2016)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>17:00</strong></p>
+<p>Carta bianca a Elisabetta Sgarbi</p>
+<p>incontro con Mauro Covacich</p>
+<p>Con la presenza di</p>
+<p>Elisabetta Sgarbi</p>
+<p>e</p>
+<p>Mauro Covacich</p>
+<p>Palazzo Cicogna, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Effetto cinema<br> <em>Alfredo Bini, ospite inatteso </em></p>
+<p>di Simone Isola (83’ Italia, 2015)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>18:00</strong></p>
+<p>MIBArt Multimedia Festival</p>
+<p><strong>Proiezioni, lecture, talk.<em> Cinema d’artista e video arte dalla collezione della galleria Fumagalli</em> </strong></p>
+<p>con Angela Madesani (critica d’arte) e Annamaria Maggi (gallerista).</p>
+<p>Con la presenza di</p>
+<p>Angela Madesani</p>
+<p>e</p>
+<p>Annamaria Maggi</p>
+<p>Cineteatro San Carlo MIMAT, Milano</p>
+<p><strong>18:15</strong></p>
+<p>Convegno</p>
+<p><em><strong>Estetica della giustizia penale. Prassi, media, fiction</strong></em></p>
+<p>dal saggio omonimo di Ennio Amodio. Intervengono l’autore, Gianni Canova, Carmelo Leotta, GianLuigi Nuzzi</p>
+<p>Con la presenza di</p>
+<p>Ennio Amodio, Gianni Canova, Carmelo Leotta e GianLuigi Nuzzi</p>
+<p>Molini Marzoli Sala Tramogge, Busto Arsizio</p>
+<p><strong>20:30</strong></p>
+<p>MIBArt Multimedia Festival</p>
+<p><strong><em>Proiezioni, lecture, talk. LEMEH 42 </em></strong>con LEMEH 42 (artista) ed Eleonora Frattarolo (storica dell’arte).</p>
+<p>Con la presenza di</p>
+<p>LEMEH 42</p>
+<p>e</p>
+<p>Eleonora Frattarolo</p>
+<p>Cineteatro San Carlo MIMAT, Milano</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy<strong> – Film</strong></p>
+<p><em><strong>Slam – tutto per una ragazza</strong></em></p>
+<p>di Andrea Molaioli (100’ Italia, 2016), con Barbara Ramella, Ludovico Tersigni, Jasmine Trinca, Luca Marinelli. Preceduto da</p>
+<p>BAFF SHORT CUTS concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Barbara Ramella, Ludovico Tersigni</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>22:00</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Varadero Social Club</p>
+<p>– musica tradizionale cubana</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Mercoledì 22 marzo 2017</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <em><strong>Slam – tutto per una ragazza</strong></em> di Andrea Molaioli (100’ Italia, 2016), con Barbara Ramella, Ludovico Tersigni, Jasmine Trinca, Luca Marinelli.</p>
+<p>Con la presenza di</p>
+<p>Barbara Ramella, Ludovico Tersigni</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>16:00</strong></p>
+<p>PRO PATRIA Corner</p>
+<p>incontri con i campioni di ieri e di oggi</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto Cinema</p>
+<p><em>Nessuno ci può giudicare</em></p>
+<p>di Steve Della Casa e Chiara Ronchini (60’ Italia, 2016)</p>
+<p>Con la presenza di</p>
+<p>Steve Della Casa</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>18:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni, lecture, talk</p>
+<p>.</p>
+<p>Presentazione del libro</p>
+<p><em><strong>Conoscere la video arte</strong></em></p>
+<p>di Gabriele Tosi e Umberto Tosi – Talk con Alessandro Solbiati (musicista e videoartista).</p>
+<p>Con la presenza di</p>
+<p>Gabriele Tosi e Alessandro Solbiati</p>
+<p>Cineteatro San Carlo MIMAT, Milano</p>
+<p><strong>18:00</strong></p>
+<p>Incontro</p>
+<p><strong><em>Fotoreportage – narrazioni fotografiche del ‘900 e di oggi</em></strong></p>
+<p>, a cura di Claudio Argentiero/AFI</p>
+<p>Con la presenza di</p>
+<p>Claudio Argentiero</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Convegno</p>
+<p><strong><em>Dalla nuova legge cinema alle forme più innovative di visione</em></strong></p>
+<p>intervengono Nicola Borrelli, Ester Corvi, Minnie Ferrara, Paolo Mereghetti (moderatore)</p>
+<p>Con la presenza di</p>
+<p>Nicola Borrelli, Ester Corvi, Minnie Ferrara, Paolo Mereghetti</p>
+<p>Istituto M. Antonioni, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Film</p>
+<p><em><strong>La mia famiglia a soqquadro</strong></em></p>
+<p>di Max Nardari (90’ Italia, 2017) con Gabriele Caprio, Bianca Nappi, Elisabetta Pellini, Eleonora Giorgi, Roberto Carrubba. Preceduto da</p>
+<p>BAFF SHORT CUTS concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Max Nardari, Elisabetta Pellini e Roberto Carrubba</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy<strong> – Film</strong></p>
+<p><em><strong>Monte</strong></em></p>
+<p>di Amir Naderi (110’ Italia, 2016) con Andrea Sartoretti, Claudia Potenza, Anna Bonaiuto, Marco Boriero. Preceduto da</p>
+<p>BAFF SHORT CUTS concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Andrea Sartoretti</p>
+<p>Sala Ratti, Legnano</p>
+<p>Vai alla scheda del film</p>
+<p><strong>21:30</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni, lecture, talk</p>
+<p>.</p>
+<p><em><strong>Arte Vs Cinema</strong></em></p>
+<p>di Roberto Paci Dalò a cura di Martina Cavallarin</p>
+<p>Con la presenza di</p>
+<p>Roberto Paci Dalò, Martina Cavallarin</p>
+<p>Cinema Mexico, Milano</p>
+<p><strong>22:00</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Painted Rock</p>
+<p>– storia del rock dipinta e suonata a cura di Filippo D’Angelo – ingresso tessera arci €5</p>
+<p>Con la presenza di</p>
+<p>Filippo D’Angelo</p>
+<p>Circolo Gagarin, Busto Arsizio</p>
+<h3>Giovedì 23 marzo 2017</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> <em>Un bacio </em></strong>di Ivan Cotroneo (101’ Italia, 2016) con Valentina Romani, Leonardo Pazzagli, Rimau Ritzberger Grillo, Giorgio Marchesi</p>
+<p>Con la presenza di</p>
+<p>Ivan Cotroneo</p>
+<p><a href="luoghi.html">Cinema Fratello Sole, Busto Arsizio<br> </a></p>
+<p>Vai alla scheda del film</p>
+<p><strong>09:00</strong></p>
+<p>Made in Italy – Scuole<br> <em>Indivisibili</em></p>
+<p>di Edoardo De Angelis (100’ Italia, 2016) con Angela Fontana, Marianna Fontana, Antonia Truppo, Pierpaolo Verga</p>
+<p>Con la presenza di</p>
+<p>Pierpaolo Verga</p>
+<p>Cinema Lux, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto cinema</p>
+<p><strong><em>L’arma più forte – l’uomo che inventò Cinecittà</em></strong></p>
+<p>di Vanni Gandolfo (54’ Italia, 2016)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>18:00</strong></p>
+<p>Incontro</p>
+<p><em>La Busto del grande schermo</em></p>
+<p>a cura di Diego Pisati (in collaborazione con La Prealpina)</p>
+<p>Con la presenza di</p>
+<p>Diego Pisati</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Corto</p>
+<p><strong><em>Un delitto esemplare</em></strong></p>
+<p>di Pier Belloni (con Riccardo Rossi) (7,4’ Italia, 2015)</p>
+<p>Made in Italy – Film</p>
+<p>Omaggio a Totò<br> <em>Uccellacci uccellini</em></p>
+<p>di Pier Paolo Pasolini (88’ Italia, 1966) con Ninetto Davoli, Totò, Femi Benussi, Umberto Bevilacqua</p>
+<p>Con la presenza di</p>
+<p>Riccardo Rossi</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p>Vai alla scheda del corto</p>
+<p>Vai alla scheda del film</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Corto</p>
+<p><strong><em>Inside</em></strong></p>
+<p>di Eliana Miglio (7’ Italia, 2015)</p>
+<p>Made in Italy – Film</p>
+<p><strong><em>Strane straniere</em></strong></p>
+<p>di Elisa Amoruso (78’ Italia, 2016) con Fenxia “Sonia” Zhou, Ana Laznibat, Ljuba Jovicevic, Radoslava Petrova</p>
+<p>Con la presenza di</p>
+<p>Eliana Miglio, Elisa Amoruso</p>
+<p>Sala Ratti, Legnano</p>
+<p>Vai alla scheda del film</p>
+<p>Vai alla scheda del corto</p>
+<p><strong>21:30</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Calibro 9</p>
+<p>– i film, cocktail e le sparatorie Made in Italy degli anni settanta</p>
+<p>(Pulp &amp; Roll BAFF edition), Maurizio Principato</p>
+<p>Con la presenza di</p>
+<p>Maurizio Principato</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Venerdì 24 marzo 2017</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> <em>Questi giorni</em></strong> di Giuseppe Piccioni (120’ Italia, 2016) con Margherita Buy, Marta Gastini, Laura Adriani, Maria Roveran</p>
+<p>Con la presenza di</p>
+<p>Giuseppe Piccioni</p>
+<p><a href="luoghi.html">Cinema S.Giovanni Bosco, Busto Arsizio<br> </a></p>
+<p>Vai alla scheda del film</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>16:00</strong></p>
+<p>Masterclass</p>
+<p>Elisa Amoruso</p>
+<p>Con la presenza di</p>
+<p>Elisa Amoruso</p>
+<p>Istituto M. Antonioni, Busto Arsizio</p>
+<p><strong>16:00</strong></p>
+<p>Effetto cinema</p>
+<p><strong><em>Marcello Mastroianni</em></strong></p>
+<p>di Mimma Nocelli (45’ Italia, 2016)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del film</p>
+<p><strong>17:00</strong></p>
+<p>Proiezione</p>
+<p>dei corti del concorso</p>
+<p>BAFF SHORT CUTS</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:30</strong></p>
+<p>Possibilità di visitare la collezione di testi antichi ed esposizione straordinaria del</p>
+<p>Codice di Busto Arsizio (IX secolo)</p>
+<p>a cura del dott. Franco Bertolli</p>
+<p>Biblioteca Capitolare, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Documentario</p>
+<p><em>Wallah – je te jure</em></p>
+<p>regia di Marcello Merletto (63’ Niger/Senegal, Italia 2016)</p>
+<p>Con la presenza di</p>
+<p>Marcello Merletto</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>Vai alla scheda del doc</p>
+<p><strong>19:00</strong></p>
+<p>Proiezione</p>
+<p><strong><em>La voce sola</em></strong></p>
+<p>di Marco Ottavio Graziano (23’ Italia, 2010) in collaborazione con Telefono amico</p>
+<p>Con la presenza di</p>
+<p>Marco Ottavio Graziano</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – <strong>Film</strong><br> <em>Pino Da</em><em>niele – Il tempo resterà</em></p>
+<p>di Giorgio Verdelli (Italia, 2017).</p>
+<p>Preceduto da</p>
+<p>BAFF SHORT CUTS</p>
+<p>concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Giorgio Verdelli</p>
+<p><a href="luoghi.html">Cinema Lux, Busto Arsizio<br> </a></p>
+<p>Vai alla scheda del film</p>
+<p><strong>21:30</strong></p>
+<p>Made in Italy – <strong>Doc<br> </strong><em>Senza Lucio</em></p>
+<p>di Mario Sesti (86’ Italia, 2014).</p>
+<p>Preceduto da</p>
+<p>BAFF SHORT CUTS</p>
+<p>concorso cortometraggi</p>
+<p>Con la presenza di</p>
+<p>Mario Sesti</p>
+<p>Cinema Mexico, Milano</p>
+<p>Vai alla scheda del film</p>
+<p><strong>23:30</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Concerto</p>
+<p>Babbutzi Orkestar</p>
+<p>e</p>
+<p>Madsoundsystem djset</p>
+<p>in collaborazione con Il circolone di Legnano</p>
+<p>Serata a pagamento €5 + €10 per tessera</p>
+<p>Circolo Gagarin, Busto Arsizio</p>
+<h3>Sabato 25 marzo 2017</h3>
+<p><strong>10:15</strong><br> <strong>MIBArt Multimedia Festival</strong> <br> <strong>Masterclass <em>La videoteca Giaccari</em></strong> con Angela Madesani e G.C. Maud</p>
+<p>Liceo artistico Candiani, Busto Arsizio</p>
+<p>Con la presenza di</p>
+<p>Angela Madesani e G.C. Maud</p>
+<p><strong>11:00</strong></p>
+<p>PRO PATRIA Corner</p>
+<p>incontri con i campioni di ieri e di oggi</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>12:00</strong></p>
+<p><strong>MIBArt Multimedia Festival</strong></p>
+<p>Proiezioni della selezione di opere di videoarte a cura di Piero Deggiovanni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:30</strong></p>
+<p>Possibilità di visitare la collezione di testi antichi ed esposizione straordinaria del</p>
+<p>Codice di Busto Arsizio (IX secolo)</p>
+<p>a cura del dott. Franco Bertolli</p>
+<p>Biblioteca Capitolare, Busto Arsizio</p>
+<p>20:30</p>
+<p>Red Carpet e serata di premiazione</p>
+<p>Proiezioni<em><br> Telealtomilanese e Antenna 3: il sogno e il cambiamento </em></p>
+<p>di Marco Maccaferri e gli studenti dell’Istituto M. Antonioni.</p>
+<p><em>Junior BaffLab</em></p>
+<p>.</p>
+<p>Ingresso gratuito.</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p>23:00</p>
+<p>Festa di chiusura. Ingresso gratuito.</p>
+<p>Istituto M. Antonioni, Busto Arsizio</p></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="i-premiati-2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">I premiati</h2>
+            <div class="archivio-testo"><h3>I PREMIATI DEL B. A. FILM FESTIVAL 2017</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/04/premio2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/04/premio2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Premio Made in Italy BAFF 2017 – Città di Busto Arsizio – Miglior Film : <strong>“INDIVISIBILI” di Edoardo De Angelis </strong></p>
+<p>Premio Made in Italy BAFF 2017 – La PREALPINA – Premio speciale: <strong>VERONICA PIVETTI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Il Giornale – Opera prima: <strong>“LE ULTIME COSE” di IRENE DIONISIO </strong></p>
+<p><strong>Premio Made in Italy BAFF 2017 – STRACULT – MASSIMO BOLDI</strong></p>
+<p>Premio BAFF OFF 2017 – Radio Number One – Miglior colonna sonora: <strong>LELE MARCHITELLI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Istituto Cinematografico M. Antonioni – <strong>MARIANNA e ANGELA FONTANA </strong></p>
+<p>Premio Made in Italy BAFF 2017 – BAFC Film Commission – Premio tecnico: <strong>APULIA FILM COMMISSION </strong></p>
+<p>Premio Made in Italy BAFF 2017 – Eroi della carta stampata: <strong>MAURO GERVASINI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Carlo Lizzani Miglior sceneggiatura <strong>ROBERTO ANDO’</strong></p>
+<p>Premio Made in Italy BAFF 2017 – PROMOSERVICE ITALIA – Giornate del cinema d’animazione – <strong>VIRGILIO VILLORESI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Publitalia ’80 – Miglior Attore: <strong>ANDREA SARTORETTI</strong></p>
+<p>Premio Made in Italy BAFF 2017 – Came S.p.a. – Miglior Attrice: <strong>CLAUDIA POTENZA</strong></p>
+<p>Premio Speciale Made in Italy BAFF 2017 – Migliore attrice di commedia: <strong>VALERIA BILELLO</strong></p>
+<p>Made in Italy Scuole Baff 2017 – <strong>“Piuma” di Roan Johnson </strong></p>
+<p>Baff Short Cut 2017 – miglior cortometraggio <strong>“Ossa” di Dario Imbrogno </strong></p>
+<p>Baff Short Cut 2017 – Premio Speciale Rai Cinema – miglior cortometraggio <strong>“Quello che non si vede” di Dario Leone</strong></p>
+<p>Baff Short Cut 2017 – Menzione speciale al cortometraggio <strong>“Alfredo” di Flavio Capuzzo Dolcetta</strong></p>
+<p>Premio Amici del BAFF 2017 – <strong>GIGI BELLOTI</strong> e <strong>MARCO CANDIANI</strong></p></div>
+        </div>
+    </section>
+    <section class="page-section" id="fotografa-il-baff2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Fotografa il #Baff</h2>
+            <div class="archivio-testo"><p>Mostraci le tue foto più belle che scatterai durante l’edizione 2017!<br> Le foto pubblicate su <strong>instagram</strong> verranno subito visualizzate in questa pagina, non dimenticarti di inserire #baff2017.</p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="i-film-del-2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">I film</h2>
+            <details class="archivio-details"><summary>Mostra i film</summary>
+<div class="archivio-testo"><h3>I FILM, DOCUMENTARI E CORTI IN PROGRAMMA NELL’EDIZIONE 2017</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/bini-poster.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/bini-poster-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Alfredo Bini, ospite inatteso</h3>
+<p>di Simone Isola (83’ Italia, 2015)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 18:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Simone Isola<br> <strong>Interpreti: </strong>Valerio Mastandrea, Claudia Cardinale, Gianni Bisiach<br> <strong>Sceneggiatura: </strong>Simone Isola<br> <strong>Fotografia:</strong> Edoardo Rebecchi, Luca Lardieri<br> <strong>Montaggio:</strong> Mario Marrone<br> <strong>Produzione: </strong>Kimerafilm, Axelotil Film, Istituto Luce-Cinecittà</p>
+<p><strong>SINOSSI</strong><br> Montalto di Castro, 2001. Di fronte al Motel Magic di Giuseppe Simonelli giunge un anziano signore. Si trova temporaneamente senza dimora e chiede ospitalità per due o tre giorni. Simonelli gliela concede, affascinato dai racconti e dalla simpatia di quell’uomo. Non lo sa ancora, ma l’ospite inatteso è Alfredo Bini, storico produttore cinematografico. I due o tre giorni di ospitalità diventeranno dieci anni, e un rapporto speciale, come tra padre e figlio. Dalla storia di Giuseppe, e dalle testimonianze di ‘collaboratori’ come Bernardo Bertolucci, Claudia Cardinale, Ugo Gregoretti, Piero Tosi, Giuliano Montaldo e altri ancora, e attraverso immagini di repertorio, film, foto e memorie autobiografiche “rilette” da Valerio Mastandrea, viene ripercorsa una vita vissuta per il cinema.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/come-diventare-grandi-nonostante-i-genitori-poster-locandina-2016-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/come-diventare-grandi-nonostante-i-genitori-poster-locandina-2016-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Come diventare grandi nonostante i genitori</h3>
+<p>di Luca Lucini (90’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 09:00 </strong>presso<strong> Teatro Sociale Delia Cajelli</strong></p>
+<p>Con la presenza di <strong>Fabrizio Campanelli</strong></p>
+<p><strong>Regia:</strong> Luca Lucini<br> <strong>Interpreti</strong>: Giovanna Mezzogiorno, Margherita Buy, Matthew Modine, Leonardo Cecchi<br> <strong>Sceneggiatura</strong>: Gennaro Nunziante<br> <strong>Fotografia:</strong> Manfredo Archinto<br> <strong>Montaggio:</strong> Carlotta Cristiani<br> <strong>Produzione: </strong> Piero Crispino<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI</strong><br> Il liceale Alex ha formato insieme ai suoi amici Sam, Christian, Emma e Nicole un gruppo: gli Alex &amp; Co. Quando la radio annuncia un nuovo concorso per gruppi musicali nei licei di zona, i ragazzi si preparano a partecipare entusiasti. Ma dovranno vedersela con la nuova severissima preside della scuola, molto contraria all’idea, e anche con i genitori, che non sembrano volerli appoggiare…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/mangiavano.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/mangiavano-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Così mangiavano: Gli italiani, la tavola, i film</h3>
+<p>di Giancarlo Rolandi (Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> Giancarlo Rolandi<br> <strong>Interpreti</strong>: Antonello Fassari, Valentina Lodovini, Vinicio Marchioni, Gianmarco Tognazzi<br> Con la voce di Claudia Cardinale<br> <strong>Produzione: </strong> Rai Movie<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI</strong><br> Un filmato che usa le lenti del cinema per inquadrare e proiettare ricordi di piatti e di film che scorrono a comporre un percorso nel gusto e nella società tra il dopoguerra al trasferimento del cibo in televisione. Il cinema è un mondo traboccante di cibo: fotogrammi, sequenze, scene, interi film. Il cibo può essere uno spunto, un tema, uno sfondo, una comparsa o un protagonista assoluto. Spezzoni di film, repertorio, citazioni recitate da attori che interpretano personaggi del cinema italiano del passato, libri, e immagini che compongono un viaggio nel gusto del cinema italiano per raccontare il passaggio dalla fame alla sovrabbondanza.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2016/03/risi-4.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2016/03/risi-4-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Dino Risi forever</h3>
+<p>di Fabrizio Corallo (45’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> Fabrizio Corallo</p>
+<p><strong>SINOSSI</strong><br> In occasione del centenario della nascita del regista, un collage di interviste inedite, ricorda il maestro della commedia italiana scomparso nel 2008 mentre rievoca tra ricordi e aneddoti il suo lungo e ricco percorso nel cinema italiano.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/star-wars-a-new-hope-1977-style-c-by-tom-chantrell.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/star-wars-a-new-hope-1977-style-c-by-tom-chantrell-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Guerre stellari</h3>
+<p>di George Lucas (121’ USA, 1977)</p>
+<h3>Proiezione:</h3>
+<p><strong>Domenica 19 marzo 2017 alle 15:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> George Lucas<br> <strong>Sceneggiatura:</strong> George Lucas<br> <strong>Produttore:</strong> Gary Kurtz<br> Rick McCallum (Edizione Speciale)<br> <strong>Produttore esecutivo:</strong> George Lucas<br> <strong>Fotografia:</strong> Gilbert Taylor<br> <strong>Montaggio:</strong> Paul Hirsch, Richard Chew, Marcia Lucas, George Lucas (non accreditato)<br> T.M. Christopher (Edizione Speciale)<br> <strong>Effetti speciali:</strong> Industrial Light &amp; Magic<br> <strong>Musiche:</strong> John Williams<br> <strong>Scenografia:</strong> John Barry<br> <strong>Interpreti</strong>: Harrison Ford, Alec Guinness, Mark Hamill, Carrie Fisher, David Prowse, Peter Cushing, Anthony Daniels</p>
+<p><strong>SINOSSI</strong><br> In un lontana Galassia è in atto una rivolta contro i suoi dispotici capi, tra i quali il più cattivo è Dart Fener. Prima di cadere nelle sue mani, la principessa Leila Organa, rappresentante dei ribelli, riesce ad affidare a due robot i piani della “Morte Nera” – la potentissima base spaziale di Dart Fener, capace di disintegrare un intero pianeta – e un appello al vecchio generale Obi Wan Kenobi, che abita sul pianeta Tatooine, perché accorra in aiuto dei rivoltosi. Il messaggio viene raccolto dal giovane Luke Skywalker che, rintracciato Obi Wan Kenobi, parte con lui in soccorso della principessa a bordo di un’astronave guidata dal mercenario Ian Solo e dal suo secondo Chewbecca. Liberata Leila, Luke raggiunge la base segreta degli insorti che, grazie ai piani trafugati dalla ragazza, possono ora sferrare l’attacco decisivo contro la “Morte Nera”.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/indivisibili-poster-locandina-2016-11.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/indivisibili-poster-locandina-2016-11-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Indivisibili</h3>
+<p>di Edoardo De Angelis (100’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Lux, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Pierpaolo Verga</strong></p>
+<p><strong>Interpreti</strong>: Angela Fontana, Marianna Fontana, Antonia Truppo, Massimiliano Rossi, Toni Laudadio<br> <strong>Sceneggiatura</strong>: Nicola Guaglianone, Barbara Petronio, Edoardo De Angelis<br> <strong>Fotografia:</strong> Ferran Paredes Rubio<br> <strong>Montaggio:</strong> Chiara Griziotti<br> <strong>Produzione: </strong> Tramp Limited, O’Groove<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Viola e Daisy sono due gemelle siamesi che cantano ai matrimoni e alle feste, dando così da vivere a tutta la famiglia. Le cose vanno bene fino a quando non scoprono di potersi dividere. Il loro sogno (in particolare quello di una delle due) è la normalità: un gelato, viaggiare, ballare, bere vino senza timore che l’altra si ubriachi… fare l’amore. Il film parla di una storia dell’amore tra due sorelle, ma finisce per raccontare anche un popolo che sta cercando di separare la propria immagine da quella del malaffare e della criminalità, camorristica e non.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/lmfas-001-data.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/lmfas-001-data-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>La mia famiglia a soqquadro</h3>
+<p>di Max Nardari (90’ Italia, 2017)</p>
+<h3>Proiezione:</h3>
+<p><strong>Mercoledì 22 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Manzoni, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Max Nardari</strong>, <strong>Elisabetta Pellini e</strong> <strong>Roberto Carrubba </strong></p>
+<p><strong>Regia:</strong> Max Nardari<br> <strong>Interpreti</strong>: Gabriele Caprio, Bianca Nappi, Marco Cocci<br> <strong>Sceneggiatura</strong>: Max Nardari, Fausto Petronzio<br> <strong>Fotografia:</strong> Beppe Gallo<br> <strong>Montaggio:</strong> Carlo Balestrieri<br> <strong>Produzione: </strong> Reset Production srl<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Martino ha 11 anni e, arrivato nel nuovo mondo della scuola media, si trova di fronte a un problema inaspettato: i suoi genitori non sono separati! E’ l’unico della classe ad avere ancora i genitori insieme… e col tempo inizia ad invidiare ai compagni i sontuosi viaggi, le vacanze e i regali ricevuti dai nuovi partner dei genitori. Nella sua mente scatta così l’idea di far separare i suoi genitori e di godere finalmente anche lui di tutti i privilegi dei compagni. La situazione però finirà per sfuggirgli di mano e tutto sembrerà andare per il peggio per la sua famiglia.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/arma.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/arma-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>L’arma più forte- L’uomo che inventò Cinecittà</h3>
+<p>di Vanni Gandolfo (54’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Vanni Gandolfo<br> <strong>Sceneggiatura: </strong>Valeria della Valle, Vanni Gandolfo<br> <strong>Interpreti</strong>: Diego Abatantuono, Angela Freddi Monteforte<br> <strong>Fotografia:</strong> Vanni Gandolfo<br> <strong>Montaggio:</strong> Patrizia Penzo<br> <strong>Produzione: </strong> Istituto Luce Cinecittà<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI<br> </strong>Cinecittà è famosa in tutto il mondo, ma nessuno ricorda più il nome di chi l’ha inventata. Quell’uomo si chiamava Luigi Freddi. Il documentario rievoca la vita di quello che è stato a lungo considerato, negli anni successivi alla caduta del regime, solo uno dei più influenti gerarchi del cinema del ventennio nero. Attraverso le immagini dell’Archivio Luce viene raccontata la storia di Freddi: futurista con Boccioni e Marinetti, interventista, volontario nella prima guerra mondiale, legionario dannunziano a Fiume, giornalista, appassionato di aviazione, fascista.Ma la passione dominante, nella vita di Freddi fu quella per il cinema. È lo stesso Freddi, direttore della cinematografia dal 1934 al 1939, a raccontare, con la voce di Diego Abatantuono, la storia della propria vita, i rapporti col duce, l’ambizioso progetto di far nascere una città del cinema con impianti all’avanguardia.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/marcello-rgb-800.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/marcello-rgb-800-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Marcello Mastroianni</h3>
+<p>di Mimma Nocelli (45’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 16:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Mimma Nocelli con la collaborazione di Alessandro Bignami<br> <strong>Genere:</strong> Documentario<br> <strong>Durata:</strong> 45 min</p>
+<p><strong>SINOSSI<br> </strong>Quello sguardo sornione che spunta da un paio d’occhiali da sole, nello splendore onirico di 8 e 1/2, racconta il cinema italiano del Novecento e una delle sue espressioni più pure e popolari, Marcello Mastroianni, incarnazione per eccellenza dei sogni di Federico Fellini e di tutti gli altri grandi registi che hanno fatto la storia del nostro paese. “Marcello”, l’omaggio di Mimma Nocelli con la collaborazione di Alessandro Bignami, è un viaggio nella vita e nella carriera dell’attore attraverso il prezioso materiale delle Teche Rai e le sequenze di alcuni dei suoi film più celebri che meglio ne raccontano l’eleganza, la semplicità e la leggerezza mai superficiale.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-def.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/locandina-def-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Monte</h3>
+<p>di Amir Naderi (105’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Mercoledì 22 marzo 2017 alle 21:00 </strong>presso<strong> Sala Ratti, Legnano</strong></p>
+<p>Con la presenza di <strong>Andrea Sartoretti </strong></p>
+<p><strong>Regia:</strong> Amir Naderi<br> <strong>Interpreti</strong>: Andrea Sartoretti, Claudia Potenza, Zaccaria Zanghellini<br> <strong>Sceneggiatura</strong>: Amir Naderi<br> <strong>Fotografia:</strong> Roberto Cimatti<br> <strong>Produzione: </strong>Carlo S. Hintermann, Gerardo Panichi, Rino Sciarretta ,Eric Nyari<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>In un passato remoto, in un villaggio semi abbandonato ai piedi di una montagna, vive Agostino con la moglie Nina e il figlio Giovanni. La montagna sovrasta il villaggio e si erge come un muro contro i raggi dei sole che non arrivano mai a illuminare la loro terra, ridotta a pietre e sterpaglia. Il film racconta la lotta di Agostino e della sua famiglia, la loro sfida quotidiana per fronteggiare la montagna e la sua forza ancestrale per costruire qualcosa di eterno entrando in contatto con un luogo incantato.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/nessuno-ci-puo-giudicare.webp" class="archivio-zoom" data-caption="nessuno-ci-può-giudicare"><img src="images/archivio/2017/03/nessuno-ci-puo-giudicare-480.webp" alt="nessuno-ci-può-giudicare" loading="lazy" decoding="async"></a><figcaption>nessuno-ci-può-giudicare</figcaption></figure></div>
+<h3>Nessuno ci può giudicare</h3>
+<p>di Steve Della Casa, Chiara Ronchini (83’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 21:00 </strong>presso<strong> Cineteatro San Carlo MIMAT, Milano </strong>e<strong> mercoledì 22 marzo alle 17:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Steve della Casa</strong></p>
+<p><strong>Regia</strong> Steve Della Casa, Chiara Ronchini<br> <strong>Montaggio</strong> Chiara Ronchini<br> <strong>Direttore della fotografia</strong> Filippo Genovese<br> <strong>Operatori</strong> David Maggi, Angelo Marotta<br> <strong>Montaggio del suono</strong> Marco Furlani</p>
+<p><strong>SINOSSI<br> </strong>Nell’Italia del secondo dopoguerra e del miracolo economico, il cinema continua a essere il divertimento preferito degli italiani nonché lo specchio vero dell’Italia che cambia. E i film musicali, che vedono per protagonisti prima gli “urlatori” (Celentano, Mina, Dallara…) e poi i cantanti beat (Morandi, Pavone, Caselli, Mal…) raccontano un’Italia che cambia velocemente. I giovani per la prima volta nella storia nazionale possono essere indipendenti economicamente dalla famiglia e possono coltivare i loro gusti musicali, il proprio modo di vestire.</p>
+<p>Il cinema racconta puntualmente questo cambiamento, e l’Archivio dell’Istituto Luce lo segue passo dopo passo. Attraverso una serie di interviste inedite (Rita Pavone, Caterina Caselli, Shel Shapiro, Mal, Ricky Gianco, Gianni Pettenati, Piero Vivarelli…) e un’approfondita ricerca sul materiale d’archivio e sui film musicali, una carrellata sull’Italia che da paese agricolo diventa potenza industriale, che inventa un nuovo modo di divertirsi ma al tempo stesso scopre il gusto della ribellione.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/locandina-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Orecchie</h3>
+<p>di Alessandro Aronadio (90’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Teatro Dante, Castellanza</strong></p>
+<p>Con la presenza di <strong>Alessandro Aronadio </strong></p>
+<p><strong>Regia:</strong> Alessandro Aronadio<br> <strong>Interpreti</strong>: Daniele Parisi, Silvia D’Amico, Pamela Villoresi, Ivan Franek, Rocco Papaleo<br> <strong>Sceneggiatura</strong>: Alessandro Aronadio, con la collaborazione di Valerio Cilio<br> <strong>Fotografia:</strong> Francesco Di Giacomo<br> <strong>Montaggio:</strong> Roberto Di Tanna<br> <strong>Produzione: </strong> Costanza Coldagelli per Matrioska, in collaborazione con Roma Lazio Film Commission, Frame by Frame, Rec, Timeline<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Un uomo si sveglia una mattina con un fastidioso fischio alle orecchie.<br> Un biglietto sul frigo recita: “<em>È morto il tuo amico Luigi. P.S. Mi sono presa la macchina</em>”.<br> Il vero problema è che non si ricorda proprio chi sia, questo Luigi.</p>
+<p>Inizia così una tragicomica giornata alla scoperta della follia del mondo, una di quelle giornate che ti cambiano per sempre.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/pinodaniele-poster-100x140.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/pinodaniele-poster-100x140-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Pino Daniele – Il tempo resterà</h3>
+<p>di Giorgio Verdelli (105’ Italia, 2017)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Lux, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Giorgio Verdelli</strong></p>
+<p><strong>Regia:</strong> Giorgio Verdelli<br> <strong>Interpreti</strong>: Pino Daniele, Claudio Amendola<br> <strong>Fotografia:</strong> Francesca Amitrano<br> <strong>Montaggio:</strong> Emiliano Portone<br> <strong>Produzione: </strong> Sudovest con Rai Cinema<br> <strong>Genere: </strong>Docu-film</p>
+<p><strong>SINOSSI<br> </strong>A due anni di distanza dalla scomparsa del musicista, arriva nei cinema italiani <em>Pino Daniele – Il Tempo Resterà</em>, un viaggio attraverso la musica, i concerti e la vita del grande artista partenopeo con una straordinaria serie di immagini – molte delle quali mai mostrate finora – testimonianze e performance musicali. Nel film si intersecano immagini di repertorio, testimonianze e contributi. Accanto a Joe Amoruso Tony Esposito, Tullio De Piscopo, James Senese, Rino Zurzolo (i musicisti della storica band di “Vaimò” con cui Pino Daniele si riunì nel 2008 ) troviamo, tra gli altri personaggi, Renzo Arbore, Stefano Bollani, Ezio Bosso, Lorenzo Jovanotti Cherubini, Eric Clapton. Verdelli, grazie alla sua profonda conoscenza di Pino Daniele, realizza così un ritratto inedito del musicista, raccontandone il rapporto intimo e profondo con la città di Napoli e la capacità di essere un artista apprezzato a livello internazionale.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/piuma.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/piuma-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Piuma</h3>
+<p>di Roan Johnson (98’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 09:00 </strong>presso<strong> Teatro Sociale Delia Cajelli, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Sergio Pierattini</strong></p>
+<p><strong>Regia:</strong> Roan Johnson<br> <strong>Interpreti</strong>: Luigi Fedele, Blu Yoshimi, Michela Cescon, Sergio Pierattini<br> <strong>Sceneggiatura</strong>: Roan Johnson<br> <strong>Fotografia:</strong> Davide Manca<br> <strong>Montaggio:</strong> Paolo Landolfi, Davide Vizzini<br> <strong>Produzione: </strong> Sky Cinema e Palomar<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Ferro e Cate sono due diciottenni che condividono un’attesa che è un problema: lei è incinta. C’è anche l’esame di maturità che incombe e un viaggio in Spagna e Marocco da fare con gli amici. A casa poi ci sono i genitori: il padre di lui vorrebbe tornarsene in Toscana, quello di lei conduce una vita precaria. Per raccontare il film Roan Johnson imbocca la strada della leggerezza, che sta alla base dell’opera, senza per questo trasformarsi in superficialità.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/questi-giorni.webp" class="archivio-zoom" data-caption="questi giorni"><img src="images/archivio/2017/03/questi-giorni-480.webp" alt="questi giorni" loading="lazy" decoding="async"></a><figcaption>questi giorni</figcaption></figure></div>
+<h3>Questi giorni</h3>
+<p>di Giuseppe Piccioni (120’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 09:00 </strong>presso<strong> Cinema S. Giovanni Bosco, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Giuseppe Piccioni</strong></p>
+<p><strong>Regia:</strong> Giuseppe Piccioni<br> <strong>Interpreti</strong>: Marta Gastini, Laura Adriani, Maria Roveran, Caterina Le Caselle<br> <strong>Sceneggiatura</strong>: Giuseppe Piccioni, Pierpaolo Pirone, Chiara Ridolfi<br> <strong>Fotografia:</strong> Claudio Cofrancesco<br> <strong>Montaggio:</strong> Alice Roffinengo<br> <strong>Produzione: </strong> 11 marzo Film, Publispei e Rai Cinema<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Quattro amiche: Caterina, Liliana, Anna e Angela e una città di provincia. La prima ha ricevuto una proposta di lavoro in un hotel stellato a Belgrado e vuole accettarla. Le amiche decidono di accompagnarla, portandosi dietro i loro problemi: una malattia, un innamoramento non convenzionale, una gravidanza agli inizi. Il viaggio costituirà per tutte un momento di svolta. Una storia di amicizia che non nasce da interessi comuni o passioni travolgenti. A unire le quattro amiche sono abitudini, entusiasmi occasionali, sentimenti coltivati in segreto.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/restaurare-il-cielo-dvd.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/restaurare-il-cielo-dvd-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Restaurare il cielo</h3>
+<p>di Tommaso Santi (46’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p>Domenica<strong> 19 marzo 2017 alle 17:30 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Tommaso Santi</p>
+<p><strong>SINOSSI<br> </strong>Il documentario racconta passo dopo passo questa incredibile avventura di restauro e svela la meraviglia di un luogo simbolo che racchiude, tra l’altro, la grotta del Bambino Gesù.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-senzalucio.webp" class="archivio-zoom" data-caption="senza lucio 70×100"><img src="images/archivio/2017/03/locandina-senzalucio-480.webp" alt="senza lucio 70×100" loading="lazy" decoding="async"></a><figcaption>senza lucio 70×100</figcaption></figure></div>
+<h3>Senza Lucio</h3>
+<p>di Mario Sesti (86’ Italia, 2014)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 21:30 </strong>presso<strong> Cinema Mexico, Milano</strong></p>
+<p>Con la presenza di <strong>Mario Sesti</strong></p>
+<p><strong>Regia:</strong> Tommaso Santi</p>
+<p><strong>SINOSSI<br> </strong>Il film racconta Lucio Dalla attraverso gli occhi di chi gli è stato più vicino negli ultimi dieci anni: Marco Alemanno. Parla del suo incontro con Lucio, della sua crescita umana, professionale e artistica vivendo al suo fianco, ma anche di tutti gli aspetti più quotidiani e profondi della vita di Dalla: l’amore per il Sud Italia, la passione per il cinema, l’umorismo inesauribile. Non mancano nel film le voci di chi ha conosciuto e frequentato il cantante, tra cui Isabella Rossellini, Renzo Arbore, Piera Degli Esposti.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/slam.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/slam-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Slam – Tutto per una ragazza</h3>
+<p>di Andrea Molaioli (100’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio </strong>e <strong>mercoledì 22 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Manzoni, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Barbara Ramella, Ludovico Tersigni</strong></p>
+<p><strong>Regia:</strong> Andrea Molaioli<br> <strong>Interpreti</strong>: Ludovico Tersigni, Barbara Ramella, Jasmine Trinca, Luca Marinelli<br> <strong>Sceneggiatura</strong>: Francesco Bruni, Ludovica Rampoldi, Andrea Molaioli, dall’omonimo romanzo di Nick Hornby<br> <strong>Fotografia:</strong> Daria D’Antonio<br> <strong>Montaggio:</strong> Giogiò Franchini<br> <strong>Produzione: </strong> Indigo Film, Rai Cinema, con il contributo del MiBACT, con il sostegno della Regione Lazio<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Samuele ha sedici anni e una grande passione per lo skateboard. Passa e giornate coi suoi amici tra salti, evoluzioni e cadute e coltiva un’amicizia tutta immaginaria con il suo eroe, Tony Hawk, il più grande skater di tutti i tempi. Sam vorrebbe vivere, viaggiare e soprattutto essere il primo della sua famiglia a non inciampare nell’errore di diventare genitore a sedici anni, com’è capitato a sua mamma e sua nonna. E’ però difficile sfuggire al singolare destino della sua famiglia quando incontra Alice, che sembra rappresentare tutto ciò che lui desidera…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/53743.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/53743-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Strane straniere</h3>
+<p>di Elisa Amoruso (78’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Sala Ratti, Legnano</strong></p>
+<p>Con la presenza di <strong>Elisa Amoruso</strong></p>
+<p><strong>Regia:</strong> Elisa Amoruso<br> <strong>Interpreti</strong>: Fenxia “Sonia” Zhou, Ana Laznibat, Ljuba Jovicevic, Radoslava Petrova, Sihem Zrelli<br> <strong>Sceneggiatura</strong>: Elisa Amoruso, Maria Antonietta Mariani<br> <strong>Fotografia:</strong> Martina Cocco<br> <strong>Montaggio:</strong> Irene Vecchio, con la collaborazione di Chiara Griziotti e Sara Zavarise<br> <strong>Produzione: </strong> Matrioska, Rai Cinema, Tangram Film<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI<br> </strong>Ana, Sonia, Ljuba, Radoslava e Sihem sono cinque donne che hanno in comune più cose: sono straniere, sono arrivate in Italia per motivi diversi e sono riuscite a integrarsi con successo nella società, dando vita a qualcosa di proprio e reinventandosi.</p>
+<p>Sonia è proprietaria del ristorante cinese più noto di Roma; Sihem ha fondato un’associazione per aiutare chi si trova in difficoltà economiche; Radi ha dato vita a una cooperativa di sole donne; Ana e Ljuba hanno aperto insieme una galleria d’arte. Nel documentario, attraverso le cinque donne, la regista racconta cosa significhi costruirsi una nuova identità in un altro paese.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/uccellacci-e-uccellini.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/uccellacci-e-uccellini-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Uccellacci e uccellini</h3>
+<p>di Pier Paolo Pasolini (129’ Italia, 1966)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Pier Paolo Pasolini<br> <strong>Interpreti</strong>: Totò, Ninetto Davoli, Femi Benussi<br> <strong>Sceneggiatura</strong>: Dante Ferretti, Pier Paolo Pasolini<br> <strong>Fotografia:</strong> Mario Bernardo, Tonino Delli Colli<br> <strong>Montaggio:</strong> Nino Baragli<br> <strong>Produzione: </strong> Alfredo Bini<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Totò e suo figlio Ninetto stanno vagando per le campagne intorno a Roma quando incontrano un corvo (che, come specifica una didascalia, è un intellettuale di sinistra… di prima della morte di Togliatti). Il corvo racconta loro la storia di due frati francescani incaricati di evangelizzare falchi e passeri. Il viaggio di Totò e Ninetto prosegue: i due, in un contesto fortemente visionario, incontrano una serie di personaggi, tra cui proprietari terrieri, una famiglia in condizioni degradate e un gruppo di attori itineranti.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/delitto.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/delitto-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Un delitto esemplare</h3>
+<p>di Pier Belloni (7,4’ Italia, 2015)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Riccardo Rossi</strong></p>
+<p><strong>Fotografia</strong>: Lorenzo Adorisio<br> <strong>Produttore</strong>: Lorenzo Adorisio, Pier Belloni, Riccardo Rossi<br> <strong>Soggetto</strong>: Riccardo Rossi<br> <strong>Sceneggiatura</strong>: Pier Belloni<br> <strong>Produzione</strong>: Bomba Film<br> <strong>Montaggio</strong>: Claudio Di Mauro<br> <strong>Musica</strong>: Tietmeny<br> <strong>Interpreti</strong>: Fabio Camilli, Riccardo Rossi, Anna Zaneva, Alessandro Spigarelli<br> <strong>Suono</strong>: Maurizio Argentieri</p>
+<p><strong>SINOSSI<br> </strong>Riccardo, un uomo apparentemente innocuo, viene intervistato da una piccola troupe “fantasma” e, stimolato da una domanda non espressa ma implicita, racconta con tutta naturalezza il delitto dell’amico Renato.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/un-bacio.webp" class="archivio-zoom" data-caption="un bacio"><img src="images/archivio/2017/03/un-bacio-480.webp" alt="un bacio" loading="lazy" decoding="async"></a><figcaption>un bacio</figcaption></figure></div>
+<h3>Un bacio</h3>
+<p>di Ivan Cotroneo (101 Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Ivan Cotroneo</strong></p>
+<p><strong>Regia:</strong> Ivan Cotroneo<br> <strong>Interpreti</strong>: Rimau Grillo Ritzberg, Valentina Romani, Leonardo Pazzagli, Simonetta Solder, Giorgio Marchesi, Susy Laude<br> <strong>Sceneggiatura</strong>: Ivan Cotroneo, dal suo romanzo omonimo<br> <strong>Fotografia:</strong> Luca Bigazzi<br> <strong>Montaggio:</strong> Ilaria Fraioli<br> <strong>Produzione: </strong>Nicola Giuliano, Francesca Cima, Andrea Occhipinti, Guido Lombardo<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Lorenzo, Blu e Antonio sono tre sedicenni: frequentano la stessa classe al liceo e hanno tutti e tre delle famiglie che li amano. Tutti e tre, però, per motivi differenti, finiscono col venire isolati dagli altri coetanei. Il film non racconta solo l’adolescenza, le prime volte e la ricerca della felicità, ma anche il bullismo e l’omofobia. E quei modelli e schemi che impediscono (soprattutto ai ragazzi) di essere felici e di trovare la strada per la propria singola, particolare, personale felicità.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/wallah.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/wallah-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Wallah – je te jure</h3>
+<p>di Marcello Merletto (62′ Niger/Senegal, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 18:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Marcello Merletto</strong></p>
+<p><strong>Regia:</strong> Marcello Merletto</p>
+<p><strong>SINOSSI<br> </strong>Il documentario racconta le storie di uomini e donne in viaggio lungo le rotte migratorie dall’Africa occidentale all’Italia, passando per il Niger. Villaggi rurali del Senegal, stazioni degli autobus e “ghetti” di trafficanti in Niger, case e piazze italiane fanno da sfondo a viaggi coraggiosi, dalle conseguenze spesso drammatiche. L’Europa è una meta da raggiungere ad ogni costo, “Wallah”, lo giuro su Dio. Ma c’è anche chi, provato dalla strada, riprende la via di casa.</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="baff-short-cuts">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Baff Short Cuts</h2>
+            <details class="archivio-details"><summary>Mostra baff short cuts</summary>
+<div class="archivio-testo"><div class="archivio-foto"><figure><a href="images/archivio/2016/10/giovannigaravaglia25762-baff-busto-film-festival-roma-baff-busto-film-festival-p.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2016/10/giovannigaravaglia25762-baff-busto-film-festival-roma-baff-busto-film-festival-p-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Raccontare concisamente, condensare nuclei narrativi, concentrare psicologie, costruire microcosmi, alludere a mondi… questo è il difficile compito del/la regista di corti.</p>
+<p>Selezionare corti vuol dire approntare griglie di valutazione ma anche farsi trasportare e immergersi in universi di senso e di fascinazione. Processi razionali ma soprattutto simbolici ed emotivi ci hanno portato a costruire una selezione da proporre alla giuria finale (presieduta da Veronica Pivetti), costituita da diversi linguaggi e sfumature drammaturgiche: animazione tradizionale, stop-motion, finzioni (commedia grottesca, melò astronomico, dramma di formazione e introspettivo, fantascienza domestica, tragedia minimalista, omaggio all’immaginario di Tim Burton…).</p>
+<p>Una selezione che ci illudiamo riesca a rappresentare una piccola ricostruzione in miniatura di ciò che si può ‘osservare’ e ‘fotografare’ dell’interessantissimo e magmatico mare magnum del corto in Italia.</p>
+<p><strong>Paolo Castelli<br> </strong><em>Direttore esecutivo</em></p>
+<h3>I CORTI FINALISTI</h3>
+<p><strong>MARIA</strong><br> di Francesco Afro De Falco (15’:10”)</p>
+<p><strong>QUELLO CHE NON SI VEDE</strong><br> di Dario Leone (10’:27”)</p>
+<p><strong>FERRUCCIO, STORIA DI UN ROBOTTINO</strong><br> di Stefano De Felici (6’:30”)</p>
+<p><strong>OSSA</strong> (animazione)<br> di Dario Imbrogno (3’:55”)</p>
+<p><strong>LA VIAGGIATRICE</strong><br> di Davide Vigore (15’:02”)</p>
+<p><strong>VITTORIO DE SETA MAESTRO</strong> (animazione)<br> di Simone Massi (2’)</p>
+<p><strong>L’ULTIMA ORAZIONE</strong><br> di Gustav Baldassini (17’:02”)</p>
+<p><strong>ALFREDO</strong><br> di Flavio Capuzzo Dolcetta (5’ 32’’)</p>
+<h3>VERONICA PIVETTI</h3>
+<p><strong>Veronica Pivetti </strong>inizia l’attività di doppiatrice nel 1972 a soli sette anni, professione che svolge tuttora.</p>
+<p>Debutta al cinema nel 1995 con <em>Viaggi di nozze</em>, regia di Carlo Verdone.</p>
+<p>Nel 1996 è diretta da Lina Wertmuller nel film <em>Metalmeccanico e parrucchiera in un turbine di sesso e politica</em>. Seguono <em>Altri uomini </em>(1997) di Claudio Bonivento, <em>Le giraffe </em>(2000)<em>, </em>sempre per la regia di Claudio Bonivento, e <em>Les ritaliens</em> (2000) film tv di Philomène Esposito.</p>
+<p>Presenta il Festival di Sanremo nel 1998 e, nello stesso anno, è fra le protagoniste della serie televisiva <em>Commesse</em>, con la regia di Giorgio Capitani. Seguono altre miniserie, <em>Commesse 2</em>, alcune stagioni de <em>Il maresciallo Rocca</em> con Gigi Proietti e la fortunata serie <em>Provaci ancora prof!</em>, giunta alla sesta edizione, con la settima in lavorazione, prevista per la messa in onda nell’autunno 2017.</p>
+<p>Sempre in tv, è protagonista di <em>La ladra</em>, <em>Miacarabefana.it</em>, <em>S.O.S. Befana</em>.</p>
+<p>Conduce il programma “Fratelli e sorelle d’Italia” su La7 e due edizioni di “Per un pugno di libri”, su Rai 3.</p>
+<p>Nel 2002 è in teatro con <em>Boston Marriage</em> di David Mamet diretta da Franco Però. Nel 2011/2012/2013 con <em>Sorelle d’Italia – avanspettacolo fondamentalista</em> con Isa Danieli per la regia di Cristina Pezzoli. Seguono <em>Tête á Tête – Passioni stonate</em> e <em>Mortaccia</em>, testo e regia di Giovanna Gra.</p>
+<p>Alla radio interpreta gli sceneggiati <em>Mata Hari</em>, <em>Giovanna D’Arco</em>, <em>Jolanda la figlia del Corsaro Nero</em> per Radio 2 Rai. Conduce la trasmissione d’intrattenimento <em>Veronica in</em>, sempre per Radio 2 Rai e <em>La mezzanotte di Radio 2</em>.</p>
+<p>Nel 2012 esce il suo primo libro <em>Ho smesso di piangere</em> edito da Mondadori che diventa Oscar Mondadori nel 2013, dopo varie ristampe.</p>
+<p>Come doppiatrice lavora, tra gli altri, nei film <em>Tutto su mia madre</em> di Pedro Almodovar, <em>Hercules</em> della Disney, <em>Il club delle prime mogli</em> di Hugh Wilson, <em>Harry a pezzi</em> di Woody Allen, <em>Parole, parole, parole</em> di Alain Resnais, e nei cartoni animati <em>Kirikù e la strega Karabà</em> e <em>Ortone nel mondo dei Chi</em>.</p>
+<p><em>Né Giulietta, né Romeo</em> uscito nel 2015 è il suo primo film da regista.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2016/10/giovannigaravaglia25766-baff-busto-film-festival-roma-baff-busto-film-festival-p.webp" class="archivio-zoom" data-caption="Roma , Baff , Busto Film Festival , presentazione al Roma film festival"><img src="images/archivio/2016/10/giovannigaravaglia25766-baff-busto-film-festival-roma-baff-busto-film-festival-p-480.webp" alt="Roma , Baff , Busto Film Festival , presentazione al Roma film festival" loading="lazy" decoding="async"></a><figcaption>Roma , Baff , Busto Film Festival , presentazione al Roma film festival</figcaption></figure><figure><a href="images/archivio/2016/10/giovannigaravaglia25762-baff-busto-film-festival-roma-baff-busto-film-festival-p.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2016/10/giovannigaravaglia25762-baff-busto-film-festival-roma-baff-busto-film-festival-p-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="omaggio-a-toto">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Omaggio a Totò</h2>
+            <div class="archivio-testo"><p>Un omaggio al <em>principe della risata</em>, cinquantun anni dopo l’indelebile collaborazione con Pier Paolo Pasolini che fruttò alla cinematografia italiana quel capolavoro di<em> Uccellacci e uccellini</em> e all’attore napoletano un Nastro d’Argento (1967) e una menzione speciale al Festival di Cannes (1966). Fu per Antonio de Curtis, in arte Totò, uno sforzo notevole: dovette infatti rinunciare al suo consolidato tragicomico personaggio oltre che ad un metodo di lavoro a lui particolarmente congeniale, la recitazione a soggetto.</p>
+<p>Come se non bastasse, la sua prima impressione sul regista ʻborgataroʼ e sullo sceneggiatore Ninetto Davoli non fu delle migliori: scrive Poletti, «Totò non sopporta quell’aria da intellettuale, per giunta di sinistra, tipicamente pasoliniana, e i jean strappati di Davoli.» (cfr. “<em>Uccellacci e uccellini – Pier Paolo Pasolini – Recensione di Poletti.</em>”, in www.debaser.it, 2007).</p>
+<p>Eppure, superate le prime rimostranze, tra regista e attore si instaurò una rara intesa alchemica che, miscelando armonie e disarmonie, seppe traghettare Totò verso un’interiorità inesplorata. L’attore si spogliò della mordacia che caratterizzava i suoi ruoli comici e si rivestì della tenerezza che contraddistingue chi, smarrito, cerca disperatamente qualche appiglio alla realtà, ma questa, avara, ha da offrirgli solamente un criptico <em>uccellaccio</em> e qualche grottesco figuro.</p>
+<p>In un terreno scosceso e arido, figlio di una sensibilità che non apparteneva alla sua generazione di artisti, Totò riuscì a muoversi con incisività e destrezza, grazie anche alle numerose indicazioni che Pasolini, come l’attore stesso ricordò nelle interviste, pazientemente gli fornì. (r.l.)</p></div>
+        </div>
+    </section>
+    <section class="page-section" id="mibart-multimedia-festival">
+        <div class="page-section__container">
+            <h2 class="page-section__title">MIBArt Multimedia Festival</h2>
+            <details class="archivio-details"><summary>Mostra mibart multimedia festival</summary>
+<div class="archivio-testo"><div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2017/03/mibart-pagina-sito-logook.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/mibart-pagina-sito-logook-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Rumori che impercettibilmente divengono note musicali, suoni che generano forme e quindi figure, immagini astratte che raccontano la vita reale, immagini reali che compongono opere astratte, musica che rispecchia figure matematiche, suoni e immagini che si equivalgono e confondono; canoni narrativi che deformano la percezione della mente umana, forme e contenuti che tendono a una perfetta equivalenza (definendo il concetto di arte?), arte solare che mostra elementi indicibili, aberrazioni temporali che coesistono tendendo all’infinito. E le “istruzioni per l’uso”, una guida per capire ciò che a prima vista appare incomprensibile.</p>
+<p>Queste e altre cose sono la materia di cui è fatta l’edizione zero di MiBArt. Che apre con una master class sull’ibridazione audiovisiva (P. Deggiovanni, Icma, 17 marzo ore 16,00) e prosegue lunedì 20 (M.E. Marelli, ore 18,00, SpazioFestival Busto Arsizio) con l’incontro–narrazione sullo spettacolo multimediale dedicato al genio di Alan Turing, esperienza druidico–multimediale da non perdere per nessun motivo, come del resto tutti gli altri appuntamenti.</p>
+<p>Una sezione milanese on line (Teatro San Carlo, 21 e 22 marzo) che affonda le radici nella storia della Video Arte e getta uno sguardo su artisti emergenti (A. Madesani – A.M. Maggi, 21/3), o riflette su un percorso di lettura delle immagini in movimento (G. Tosi – A. Solbiati, 22/3) – appuntamenti alle ore 18,00; e apre le porte a due artisti dal profilo indescrivibile (Lemeh42 – E. Frattarolo, 21/3 ore 21,00, Teatro San Carlo; R. Paci D’Alò – M. Cavallarin, 22/3 ore 21,30, Cinema Mexico).</p>
+<p>Infine, la pentola d’oro ai piedi dell’arcobaleno: la collezione Giaccari, patrimonio di profilo mondiale sepolto nella memoria varesina, che emerge dall’oblio del ¾ U-Matic, formato in disuso da decenni (G.C. Maud – A. Madesani, Liceo Candiani, Busto Arsizio 25/3, ore 10,15) – e rivive l’era magica della nascita di Concettualismo, Minimalismo, Arte Povera e molto altro.<br> È poco; o forse tantissimo. Da non perdere, da vedere, da capire, da amare – forse da odiare, per troppo amore.</p>
+<p>Il futuro, più che il passato.</p>
+<h4>Leggi l’approfondimento in pdf</h4>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/deggiovani-francesca-leoni-davide-mastrangelo-con-tatto-androgynous-2015.webp" class="archivio-zoom" data-caption="Deggiovani-Francesca-Leoni-+-Davide-Mastrangelo_Con.Tatto,-Androgynous,-2015-"><img src="images/archivio/2017/03/deggiovani-francesca-leoni-davide-mastrangelo-con-tatto-androgynous-2015-480.webp" alt="Deggiovani-Francesca-Leoni-+-Davide-Mastrangelo_Con.Tatto,-Androgynous,-2015-" loading="lazy" decoding="async"></a><figcaption>Deggiovani-Francesca-Leoni-+-Davide-Mastrangelo_Con.Tatto,-Androgynous,-2015-</figcaption></figure></div>
+<h3>MASTERCLASS</h3>
+<p><strong>Prof. Piero Deggiovanni<br> </strong><strong>Teoria critica dell’ibridazione audiovisiva</strong></p>
+<p>Verranno presentate le teorie internazionali più accreditate sulle attuali produzioni audiovisive e un approfondimento critico sull’attuale panorama video artistico in Italia.</p>
+<p>Si affronteranno temi conseguenti alla sostanziale uniformazione delle produzioni cinematografiche e video a partire dalla completa digitalizzazione dei dispositivi audio-video e della postproduzione, per giungere ad una proposta metodologica e critica che rifletta il più possibile l’attuale tendenza all’ibridazione dei linguaggi videografici.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/turing.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/turing-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>THE TURING CASE HISTORY</h3>
+<p><strong>proiezioni e live demo con Maria Elisabetta Marelli e Massimo Marchi</strong></p>
+<p>Lo sviluppo di “TURING a staged case history”, spettacolo multimediale scritto e diretto da Maria Elisabetta Marelli, prodotto da AGON, andato in scena al Piccolo Teatro di Milano per il Centenario di Alan Turing. Maria Elisabetta Marelli e Massimo Marchi, che dello spettacolo ha diretto l’implementazione informatico tecnologica, ripercorrono le interconnessioni tra i linguaggi utilizzati per rappresentare la ricerca di Turing: videoarte, intelligenza artificiale, sintetizzatori analogici, algoritmi autogenerativi digitali. Live demo del quadro dedicato alla morfogenesi, realizzato da Michele Tadini e Francesco Grani, partendo da cellule musicali fino alla correlazione con il video generato in tempo reale.</p>
+<p><a href="http://www.turingcasehistory.net" target="_blank" rel="noopener">www.turingcasehistory.net</a></p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/lehme.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/lehme-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>LEMEH42, il disegno e la narrazione</h3>
+<p><strong>a cura di Eleonora Frattarolo</strong></p>
+<p>Lemeh42 non si limita semplicemente a raccontare delle storie, ma lavora con il fermo intento di destrutturare la forma narrativa del mezzo imprigionata tra un fotogramma e l’altro. Il senso sta nello spingere il medium e la tecnica che utilizza al suo limite intrinseco, spingerla fino al punto di rottura per tirarne fuori la massima forza espressiva, al fine di arrivare alla vera creazione.</p>
+<p><strong>Lista opere proiettate</strong></p>
+<p>Possible Cities – 28’ 55’’<br> Inner Klange – 9’ 47’’<br> New Italians – 2’ 19’’<br> Feminine – 3’ 17’’<br> Devenir Femme – 3’ 55’’<br> Ceci n’est pas un mur – 2’ 27’’<br> La mano nera – 3’ 20’’<br> Exempli Gratia – 3’ 09’’<br> Opus Imperfectum – 2’ 27’’<br> Stelle di XLII Grandezza – 3’ 52’’<br> Lovers – 4’ 17’’</p>
+<p>Con lettura di brani da Italo Calvino, Paul Auster, Lewis Carroll, David Foster Wallace, Gilles Deleuze e Dylan Marlais Thomas.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/grigio.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/grigio-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Cinema d’artista e Video Arte nella collezione della Galleria Fumagalli</h3>
+<p><strong>a cura di Annamaria Maggi ed Angela Madesani</strong></p>
+<p>Durante l’incontro verranno proiettati i seguenti video, con introduzione e commento critico.</p>
+<p>Vito Acconci, <strong>Three imitation studies</strong>, 1970 (12’)</p>
+<p>Chiara Dynys, <strong>Made in China</strong>, 2005 (8’50)</p>
+<p>Chiara Lecca, <strong>Bowels</strong>, 2010 (5’30)</p>
+<p>Dennis Oppenheim, <strong>Disappear</strong>, 1972 (5’51)</p>
+<p>Dennis Oppenheim, <strong>Material Interchange</strong>, 1970 (2’44 + 2’26)</p>
+<p>Peter Welz, <strong>Portrait #3 </strong>, 2016 (10’47) / <strong>Portrait #3 </strong>, 2015 (2’40)</p>
+<p>Richard Wilson, <strong>Butterfly</strong> (34’40)</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/libro-gabriele-2.webp" class="archivio-zoom" data-caption="Libro gabriele 2"><img src="images/archivio/2017/03/libro-gabriele-2-480.webp" alt="Libro gabriele 2" loading="lazy" decoding="async"></a><figcaption>Libro gabriele 2</figcaption></figure></div>
+<h3>Conoscere la Video Arte di Gabriele e Umberto Tosi</h3>
+<p><strong>presentazione libro e proiezioni</strong></p>
+<p><em>“Il libro è scritto per chi non conosce la Video Arte, ma crediamo che anche un esperto possa trovarvi arguti spunti di riflessione”. “Video Arte e internet formano un binomio dalle notevoli potenzialità. Non ha senso parlare di</em> immagini in movimento<em> limitandosi alla carta stampata, perciò il libro è stato scritto sulla base di 150 video facilmente rinvenibili in rete”.</em></p>
+<h3>Incontro con Alessandro Solbiati</h3>
+<p>Musicista di fama internazionale che ha lavorato con le immagini, oltre che coi suoni. Verrà proiettato il suo video “Inno”.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/artecinema.webp" class="archivio-zoom" data-caption="YE SHANGAI – Roberto Paci Dalò"><img src="images/archivio/2017/03/artecinema-480.webp" alt="YE SHANGAI – Roberto Paci Dalò" loading="lazy" decoding="async"></a><figcaption>YE SHANGAI – Roberto Paci Dalò</figcaption></figure></div>
+<h3>ARTE VS CINEMA</h3>
+<p><strong>di Roberto Paci Dalò</strong></p>
+<p><strong>a cura di Martina Cavallarin</strong></p>
+<p>Proiezione del film:</p>
+<p><strong>YE SHANGHAI</strong> (2012) di Roberto Paci Dalò</p>
+<p>Musicista, regista teatrale, sound artist, artista visivo, compositore, regista di film e di radiodrammi, Roberto Paci Dalò attraversa, ibridandolo, il territorio magico della multimedialità.</p>
+<p>Per questa innata predisposizione alla contaminazione trasversale sempre in stato di moto, che ha origine dall’indagine del rapporto tra suono e disegno, Roberto Paci Dalò è un autore importante e significativo all’interno del lancio MIBArt.</p>
+<p>Arte Vs Cinema è un invito, un presupposto di scambio, una locuzione a doppio senso di marcia. Dopo la proiezione di YE SHANGHAI segue un dialogo con l’autore.</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=cOJ2Fn23Sxo" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<p class="archivio-video"><a href="https://vimeo.com/114045759" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<div class="archivio-foto archivio-foto--strip"><figure><a href="images/archivio/2017/03/sh-still-05.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sh-still-05-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2017/03/sh-still-04.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sh-still-04-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2017/03/sh-still-03.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sh-still-03-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2017/03/sh-still-02.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sh-still-02-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2017/03/sh-still-01.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/sh-still-01-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2017/03/luciano-giaccari11.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/luciano-giaccari11-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Masterclass</h3>
+<p><strong>Prof. Angela Madesani (storica dell’arte) </strong></p>
+<p><strong>La videoteca Giaccari</strong></p>
+<p>Luciano Giaccari approdò alla Video Arte negli anni ‘60, quando era attivo a Varese, dopo aver esplorato diversi campi artistici. Diede inizio alla “via italiana al video” e nel 1971 aprì a Milano la sua prima “videosaletta”, uno spazio espositivo di video e un luogo-laboratorio di riflessione teoretico-pratica sul video in Arte. Il cospicuo materiale da lui prodotto o raccolto è conservato a Varese, presso la Videoteca Giaccari che, per i suoi ricchi e specifici contenuti, viene considerata un notevole videomuseo delle avanguardie internazionali del secondo Novecento, con una raccolta di rilievo europeo.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/grigiogiaccari.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/grigiogiaccari-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Proiezioni della selezione di opere di Video Arte</h3>
+<p><strong>a cura di Piero Deggiovanni</strong></p>
+<p>Le proiezioni saranno precedute dal video <strong>La sfida estrema</strong> di Max Croci e Gabriele Tosi (2014, 5’01’’)</p>
+<table>
+<tr><td>Amaducci Alessandro <br></td><td><strong>Concert for Shadows 11-14</strong> <br></td><td>2012 <br></td><td>4’00” <br></td></tr>
+<tr><td>APOTROPIA / Antonella Mignone<br> + Cristiano Panepuccia <br></td><td><strong>The Kiss</strong> <br></td><td>2016 <br></td><td>1’19’’ <br></td></tr>
+<tr><td>Bellantoni Elena <br></td><td><strong>The Struggle of Power, the fox and the wolf</strong> <br></td><td>2014 <br></td><td>8’42’’ <br></td></tr>
+<tr><td>Bonaventura Sara <br></td><td><strong>DemonIO</strong> <br></td><td>2017 <br></td><td>4’54’’ <br></td></tr>
+<tr><td>Casali Lorenzo +<br> Roubini Micol <br></td><td><strong>Outerdark</strong> <br></td><td>2014 <br></td><td>8’45’’ <br></td></tr>
+<tr><td>Casdia Rita <br></td><td><strong>Stangliro</strong> <br></td><td>2013 <br></td><td>4’01’’ <br></td></tr>
+<tr><td>Cillo Enzo <br></td><td><strong>Out of the Night</strong> <br></td><td>2016 <br></td><td>6’14’’ <br></td></tr>
+<tr><td>Basmati / Audray Coïaniz + Saul Saguatti <br></td><td><strong>Transitcity n.3 Aemilia</strong> <br></td><td>2015 <br></td><td>2’08’’ <br></td></tr>
+<tr><td>Con.Tatto / Francesca Leoni +<br> Davide Mastrangelo <br></td><td><strong>Androgynous</strong> <br></td><td>2015 <br></td><td>3’35’’ <br></td></tr>
+<tr><td>De Gennaro Silvia <br></td><td><strong>Travel Notebook: Praga</strong> <br></td><td>2015 <br></td><td>3’03’’ <br></td></tr>
+<tr><td>Di Sopra Elisabetta <br></td><td><strong>Dust Grains</strong> <br></td><td>2014 <br></td><td>3’32’’ <br></td></tr>
+<tr><td>Hadley Christina G. <br></td><td><strong>Louisianna</strong> <br></td><td>2016 <br></td><td>4’24’’ <br></td></tr>
+<tr><td>Imhoff Igor <br></td><td><strong>Neon</strong> <br></td><td>2015 <br></td><td>4’59’’ <br></td></tr>
+<tr><td>Insana Salvatore <br></td><td><strong>Access To Eden</strong> <br></td><td>2017 <br></td><td>3’45’’ <br></td></tr>
+<tr><td>Korporal Maria <br></td><td><strong>Anne Frank</strong> <br></td><td>2014 <br></td><td>6’20’’ <br></td></tr>
+<tr><td>Lolli Francesca <br></td><td><strong>Om Mani Padme Hum</strong> <br></td><td>2015 <br></td><td>1’41’’ <br></td></tr>
+<tr><td>Lunardi Marcantonio <br></td><td><strong>The Choir</strong> <br></td><td>2013 <br></td><td>4’12’’ <br></td></tr>
+<tr><td>Manca Eleonora <br></td><td><strong>Provvisorio/Interim</strong> <br></td><td>2017 <br></td><td>2’36’’ <br></td></tr>
+<tr><td>Matarazzo Antonello <br></td><td><strong>Happy ENDINGS</strong> <br></td><td>2016 <br></td><td>5’28’’ <br></td></tr>
+<tr><td>Mortelliti Rocco <br></td><td><strong>Oggetto volante non identificato</strong> <br></td><td>2017 <br></td><td>13’15’’ <br></td></tr>
+<tr><td>movimentomilc <br></td><td><strong>Méduses</strong> <br></td><td>2013 <br></td><td>5’02’’ <br></td></tr>
+<tr><td>Passarella Fabrizio <br></td><td><strong>Eurostalgia</strong> <br></td><td>2013-16 <br></td><td>6’54’’ <br></td></tr>
+<tr><td>Pezone Ilaria <br></td><td><strong>1510 Sogno su carta con video</strong> <br></td><td>2013 <br></td><td>7’18’’ <br></td></tr>
+<tr><td>Rizzo Sathyan <br></td><td><strong>BETHEREALYOU</strong> <br></td><td>2016 <br></td><td>13’27’’ <br></td></tr>
+<tr><td>Scacchioli Fabio + Vincenzo Core <br></td><td><strong>Scherzo</strong> <br></td><td>2015 <br></td><td>5’16’’ <br></td></tr>
+<tr><td>Terlizzi Cosimo <br></td><td><strong>La benedizione degli animali</strong> <br></td><td>2013 <br></td><td>7’40’’ <br></td></tr>
+<tr><td>Torre Danilo <br></td><td><strong>Don’t Loose Your Head</strong> <br></td><td>2016 <br></td><td>3’38’’ <br></td></tr>
+<tr><td>Venturelli Devis <br></td><td><strong>Pneumotion</strong> <br></td><td>2015 <br></td><td>3’00’’ <br></td></tr>
+<tr><td>Vrizzi Debora <br></td><td><strong>Family Portrait</strong> <br></td><td>2012 <br></td><td>3’22’’ <br></td></tr>
+<tr><td></td><td></td><td><strong>TOTALE</strong> <br></td><td>151’10’’ <br></td></tr>
+</table></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="gli-eroi-della-carta-stampata">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Gli eroi della carta stampata</h2>
+            <div class="archivio-testo"><p>La passione per la settima arte si manifesta anche fuori dalla sala cinematografica: alcuni uomini si sono distinti per aver saputo alimentare l’interesse del pubblico con articoli brillanti e dissertazioni sugli aspetti emblematici del Cinema. Ogni anno il BAFF premia i protagonisti più rappresentativi del giornalismo e della critica cinematografica e li ringrazia per l’acutezza con cui hanno saputo accompagnarci all’interno di questo mondo.</p>
+<p>Hanno ottenuto questo riconoscimento Tullio Kezich, Claudio G. Fava, Piera Detassis e Mauro Gervasini vincitore dell’edizione 2017.</p></div>
+        </div>
+    </section>
+    <section class="page-section" id="concorso-baffinvetrina">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Concorso #baffinvetrina</h2>
+            <div class="archivio-testo"><p>Che il Baff sia prima di tutto una festa è stato ripetuto più volte, ed è giusto quindi coinvolgere il maggior numero possibile di persone.</p>
+<p>Gli organizzatori del festival e i responsabili di <strong>Ascom</strong> hanno pensato anche ai commercianti, con un’iniziativa ad hoc. Partirà il 18 marzo, in concomitanza con l’inaugurazione della manifestazione, il <strong>concorso</strong> “<strong>Baff in vetrina</strong>”, aperto a tutti gli esercenti di Busto Arsizio e della Valle Olona.</p>
+<p>Partecipare è semplice. I commercianti che si iscriveranno al concorso riceveranno una vetrofania con il logo Baff 2017 e dovranno esporre nella loro vetrina – per due settimane – un elemento che ricordi il cinema e volendo, in particolare, la commedia all’italiana, fotografarla e condividerla sui social attraverso l’hashtag <strong>#baffinvetrina</strong>.</p>
+<p>Le 3 immagini che si classificheranno nei primi tre posti, ottenendo più “Like” sui canali ufficiali istagram e facebook del BAFF, vinceranno i seguenti premi offerti dell’Associazione Commercianti di Busto Arsizio:</p>
+<p>1° classificato: “Buono da € 150,00” e targa</p>
+<p>2° e 3°classificato: “Buono da € 100,00” e targa</p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="intervista-a-steve-della-casa-baff-2017">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Intervista a Steve Della Casa</h2>
+            <div class="archivio-testo"><p><strong>18 Marzo</strong> – Intervista a Steve Della Casa – Radio Inblu</p></div>
+        </div>
+    </section>
+    <section class="page-section" id="immagini">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Immagini</h2>
+            <div class="archivio-foto archivio-foto--strip"><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna860ok.webp" class="archivio-zoom" data-caption="25 Marzo 2017 — Premio Made in Italy Scuole 2017 a Piuma di Roan Johnson ritira Ass.Paola Magugliani Cultura Comune di Busto A."><img src="images/archivio/2017/03/credit-photo-nick-zonna860ok-480.webp" alt="Premio Made in Italy Scuole 2017 a Piuma di Roan Johnson ritira Ass.Paola Magugliani Cultura Comune di Busto A." loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna861ok.webp" class="archivio-zoom" data-caption="25 Marzo 2017 — Baff Short Cut miglior cortometraggio a Quello che non si vede di Dario Leone"><img src="images/archivio/2017/03/credit-photo-nick-zonna861ok-480.webp" alt="Baff Short Cut miglior cortometraggio a Quello che non si vede di Dario Leone" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna847ok.webp" class="archivio-zoom" data-caption="24 Marzo 2017 — Made in Italy-Scuole Cinema San Giovanni Bosco film Questi giorni presenta Giuseppe Piccioni regista con Cesare Colombo BAFF Scuole In the picture:Giuseppe Piccioni regista"><img src="images/archivio/2017/03/credit-photo-nick-zonna847ok-480.webp" alt="Made in Italy-Scuole Cinema San Giovanni Bosco film Questi giorni presenta Giuseppe Piccioni regista con Cesare Colombo BAFF Scuole In the picture:Giuseppe Piccioni regista" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna851ok.webp" class="archivio-zoom" data-caption="24 Marzo 2017 — Made in Italy-Scuole Cinema San Giovanni Bosco film Questi giorni presenta Giuseppe Piccioni regista con Cesare Colombo BAFF Scuole In the picture:Giuseppe Piccioni regista"><img src="images/archivio/2017/03/credit-photo-nick-zonna851ok-480.webp" alt="Made in Italy-Scuole Cinema San Giovanni Bosco film Questi giorni presenta Giuseppe Piccioni regista con Cesare Colombo BAFF Scuole In the picture:Giuseppe Piccioni regista" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/giogara-88069indivisibili-di-edoardo-de-angelis.webp" class="archivio-zoom" data-caption="23 Marzo 2017 — Made in Italy scuole ; Indivisibili , di Edoardo de Angelis nella foto ,Pierpaolo Verga , produttore"><img src="images/archivio/2017/03/giogara-88069indivisibili-di-edoardo-de-angelis-480.webp" alt="Made in Italy scuole ; Indivisibili , di Edoardo de Angelis nella foto ,Pierpaolo Verga , produttore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/giogara-88101indivisibili-di-edoardo-de-angelis.webp" class="archivio-zoom" data-caption="23 Marzo 2017 — Made in Italy scuole ; Indivisibili di Edoardo de Angelis nella foto ,Pierpaolo Verga , produttore"><img src="images/archivio/2017/03/giogara-88101indivisibili-di-edoardo-de-angelis-480.webp" alt="Made in Italy scuole ; Indivisibili di Edoardo de Angelis nella foto ,Pierpaolo Verga , produttore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna778ok.webp" class="archivio-zoom" data-caption="22 Marzo 2017 — Madein Italy-Scuole film Slam-Tutto per una ragazza presentazione di Celeste Colombo con Barbara Ramella attrice e Ludovico Tersigni attore In the picture: Barbara Ramella attrice e Ludovico Tersigni attore"><img src="images/archivio/2017/03/credit-photo-nick-zonna778ok-480.webp" alt="Madein Italy-Scuole film Slam-Tutto per una ragazza presentazione di Celeste Colombo con Barbara Ramella attrice e Ludovico Tersigni attore In the picture: Barbara Ramella attrice e Ludovico Tersigni attore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna781ok.webp" class="archivio-zoom" data-caption="22 Marzo 2017 — Madein Italy-Scuole film Slam-Tutto per una ragazza presentazione di Celeste Colombo con Barbara Ramella attrice e Ludovico Tersigni attore Nella foto: Celeste Colombo, Barbara Ramella attrice e Ludovico Tersigni attore"><img src="images/archivio/2017/03/credit-photo-nick-zonna781ok-480.webp" alt="Madein Italy-Scuole film Slam-Tutto per una ragazza presentazione di Celeste Colombo con Barbara Ramella attrice e Ludovico Tersigni attore Nella foto: Celeste Colombo, Barbara Ramella attrice e Ludovico Tersigni attore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna750ok.webp" class="archivio-zoom" data-caption="21 Marzo 2017 — Made in Italy film Scuole Come diventare grandi con la presentazione di Paolo Castelli,Fabrizio Campanelli compositore,Leonardo Cecchi attore In the picture: location presentazioni film Cinema Teatro Sociale Delia Cajelli con stundenti"><img src="images/archivio/2017/03/credit-photo-nick-zonna750ok-480.webp" alt="Made in Italy film Scuole Come diventare grandi con la presentazione di Paolo Castelli,Fabrizio Campanelli compositore,Leonardo Cecchi attore In the picture: location presentazioni film Cinema Teatro Sociale Delia Cajelli con stundenti" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna754ok.webp" class="archivio-zoom" data-caption="21 Marzo 2017 — Made in Italy film Scuole Come diventare grandi con la presentazione di Paolo Castelli. Nella foto: Fabrizio Campanelli compositore"><img src="images/archivio/2017/03/credit-photo-nick-zonna754ok-480.webp" alt="Made in Italy film Scuole Come diventare grandi con la presentazione di Paolo Castelli. Nella foto: Fabrizio Campanelli compositore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna736ok.webp" class="archivio-zoom" data-caption="20 Marzo 2017 — Made in Italy - Scuole - Piuma di Roan Johnson nella foto: Sergio Pierattini attore"><img src="images/archivio/2017/03/credit-photo-nick-zonna736ok-480.webp" alt="Made in Italy - Scuole - Piuma di Roan Johnson nella foto: Sergio Pierattini attore" loading="lazy"></a></figure><figure><a href="images/archivio/2017/03/credit-photo-nick-zonna739ok.webp" class="archivio-zoom" data-caption="20 Marzo 2017 — Made in Italy - Scuole - Piuma di Roan Johnson nella foto, Sergio Pierattini e Celeste Colombo"><img src="images/archivio/2017/03/credit-photo-nick-zonna739ok-480.webp" alt="Made in Italy - Scuole - Piuma di Roan Johnson nella foto, Sergio Pierattini e Celeste Colombo" loading="lazy"></a></figure></div><p style="margin-top:1rem"><a class="archivio-btn" href="immagini.html#anno-2017">Tutte le 216 foto del 2017</a></p>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="altre-edizioni">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Altre edizioni</h2>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2016.html">&larr; Edizione 2016</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2018.html">Edizione 2018 &rarr;</a></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <p class="footer__tagline">Il cinema a Busto Arsizio</p>
+                </div>
+                <div class="footer__columns">
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Il Festival</h4>
+                        <a href="festival.html" class="footer__link">Chi siamo</a>
+                        <a href="festival.html#storia" class="footer__link">Storia</a>
+                        <a href="immagini.html" class="footer__link">Immagini</a>
+                        <a href="archivio.html" class="footer__link">Archivio edizioni</a>
+                        <a href="giuria.html" class="footer__link">Giuria</a>
+                        <a href="festival.html#trasparenza" class="footer__link">Trasparenza</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Programma</h4>
+                        <a href="programma.html" class="footer__link">Concorso Italiano</a>
+                        <a href="programma.html" class="footer__link">Concorso Internazionale</a>
+                        <a href="programma.html" class="footer__link">Eventi Speciali</a>
+                        <a href="programma.html" class="footer__link">Masterclass</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Informazioni</h4>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
+                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="contatti.html" class="footer__link">Contatti</a>
+                        <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Seguici</h4>
+                        <a href="https://www.facebook.com/BAFilmFestival" target="_blank" rel="noopener" class="footer__link">Facebook</a>
+                        <a href="https://www.instagram.com/bafilmfestival/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+                        <a href="https://www.youtube.com/@bafilmfestival" target="_blank" rel="noopener" class="footer__link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 B.A. Film Festival — Busto Arsizio. Tutti i diritti riservati.</p>
+                <div class="footer__legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="cookie.html">Cookie Policy</a>
+                    <a href="note-legali.html">Note legali</a>
+                    <a href="/admin/index.html">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Torna su">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-banner__container">
+            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <div class="cookie-banner__actions">
+                <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
+                <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/archivio.js"></script>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
+      <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
+      <div class="search-overlay__panel">
+        <div class="search-overlay__header">
+          <div class="search-overlay__input-wrap">
+            <svg class="search-overlay__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" class="search-overlay__input" placeholder="Cerca nel sito..." autocomplete="off" spellcheck="false">
+          </div>
+          <button class="search-close" aria-label="Chiudi ricerca">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="search-overlay__body" id="searchResults">
+          <p class="search-overlay__hint">Digita per cercare nel sito...</p>
+        </div>
+      </div>
+    </div>
+    <script src="js/search.js"></script>
+</body>
+</html>

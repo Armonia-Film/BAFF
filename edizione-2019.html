@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Edizione 2019 — XVII BAFF — B.A. Film Festival</title>
+    <meta name="description" content="BAFF 2019, XVII edizione del B.A. Film Festival di Busto Arsizio (30 marzo – 6 aprile 2019): ospiti, premiati, film e immagini dall’archivio del festival.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/archivio.css">
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('img').forEach(function(img) {
+    img.addEventListener('error', function() {
+      this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure') 
+        ? this.closest('li, .gallery-item, .photo-item, .card, .ospite-card, .film-card, figure').style.display = 'none'
+        : this.style.display = 'none';
+    });
+  });
+});
+</script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar__container">
+            <div class="top-bar__left">
+                <a href="https://www.istitutoantonioni.it" target="_blank" class="top-bar__link">Istituto Antonioni</a> |
+                <a href="accreditamenti.html" class="top-bar__link">PASS</a> |
+                <a href="stampa.html" class="top-bar__link">Stampa</a>
+                <a href="contatti.html" class="top-bar__link">Contatti</a>
+                <a href="istituzionale.html" class="top-bar__link">Istituzionale</a>
+            </div>
+            <div class="top-bar__right">
+                <a href="#" class="top-bar__lang active">IT</a>
+                <a href="en/index.html" class="top-bar__lang">EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header__container">
+            <a href="index.html" class="header__logo">
+                <img src="images/logo-baff-header.png" alt="BA Film Festival" class="header__logo-img" loading="lazy">
+            </a>
+            <nav class="header__nav" id="mainNav">
+                <a href="festival.html" class="header__nav-link header__nav-link--active">Il Festival</a>
+                <a href="programma.html" class="header__nav-link">Programma</a>
+                <a href="selezione.html" class="header__nav-link">Selezione Ufficiale</a>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__nav-link">Tickets</a>
+                <a href="ospiti.html" class="header__nav-link">Ospiti</a>
+                <a href="giuria.html" class="header__nav-link">Giuria</a>
+                <a href="luoghi.html" class="header__nav-link">Luoghi</a>
+                <a href="sponsor.html" class="header__nav-link">Sponsor</a>
+            </nav>
+            <button class="search-trigger header__search-btn" aria-label="Cerca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="header__cart" aria-label="Carrello">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </a>
+            <button class="header__burger" id="burgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="mobile-menu__content">
+            <div class="mobile-menu__header">
+                <img src="images/logo-baff-header.png" alt="BAFF" class="mobile-menu__logo">
+                <button class="mobile-menu__close" id="mobileMenuClose" aria-label="Chiudi menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <nav class="mobile-menu__nav">
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Il Festival</span>
+                    <a href="festival.html" class="mobile-menu__link mobile-menu__link--sub">Il Festival</a>
+                    <a href="festival.html#storia" class="mobile-menu__link mobile-menu__link--sub">Storia</a>
+                    <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
+                    <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
+                    <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
+                    <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Programma</span>
+                    <a href="programma.html" class="mobile-menu__link mobile-menu__link--sub">Programma</a>
+                    <a href="programma.html#sezioni" class="mobile-menu__link mobile-menu__link--sub">Le sezioni</a>
+                    <a href="programma.html#eventi-speciali" class="mobile-menu__link mobile-menu__link--sub">Eventi Speciali</a>
+                    <a href="programma.html#masterclass" class="mobile-menu__link mobile-menu__link--sub">Masterclass</a>
+                    <a href="programma.html#fuori-orario" class="mobile-menu__link mobile-menu__link--sub">Fuori Orario</a>
+                    <a href="programma.html#prima-di-diventare-grandi" class="mobile-menu__link mobile-menu__link--sub">Prima di diventare grandi</a>
+                    <a href="programma.html#visioni-future-lab" class="mobile-menu__link mobile-menu__link--sub">Visioni Future Lab</a>
+                    <a href="programma.html#mostre" class="mobile-menu__link mobile-menu__link--sub">Mostre</a>
+                    <a href="programma.html#baff-in-libreria" class="mobile-menu__link mobile-menu__link--sub">BAFF in Libreria</a>
+                </div>
+                <div class="mobile-menu__group">
+                    <span class="mobile-menu__group-label">Selezione Ufficiale</span>
+                    <a href="selezione.html" class="mobile-menu__link mobile-menu__link--sub">Selezione Ufficiale</a>
+                    <a href="selezione.html#concorso-italiano" class="mobile-menu__link mobile-menu__link--sub">Concorso Italiano</a>
+                    <a href="selezione.html#concorso-internazionale" class="mobile-menu__link mobile-menu__link--sub">Concorso Internazionale</a>
+                    <a href="selezione.html#scuole" class="mobile-menu__link mobile-menu__link--sub">Made in Italy Scuole</a>
+                </div>
+                <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="mobile-menu__link">Tickets</a>
+                <a href="ospiti.html" class="mobile-menu__link">Ospiti</a>
+                <a href="giuria.html" class="mobile-menu__link">Giuria</a>
+                <a href="luoghi.html" class="mobile-menu__link">Luoghi</a>
+                <a href="sponsor.html" class="mobile-menu__link">Sponsor</a>
+            </nav>
+            <div class="mobile-menu__footer">
+                <a href="https://www.istitutoantonioni.it" target="_blank" rel="noopener" class="mobile-menu__footer-link">Istituto Antonioni</a>
+                <a href="accreditamenti.html" class="mobile-menu__footer-link">PASS</a>
+                <a href="stampa.html" class="mobile-menu__footer-link">Stampa</a>
+                <a href="contatti.html" class="mobile-menu__footer-link">Contatti</a>
+                <a href="istituzionale.html" class="mobile-menu__footer-link">Istituzionale</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-content">
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_4.jpg'); background-size: cover; background-position: center;">
+        <div class="page-hero__topbar"></div>
+        <div class="page-hero__bottombar"></div>
+        <div class="page-hero__leftbar"></div>
+        <div class="page-hero__content">
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" class="breadcrumb__link">Home</a><span class="breadcrumb__separator">/</span><a href="archivio.html" class="breadcrumb__link">Archivio</a><span class="breadcrumb__separator">/</span><span class="breadcrumb__current">Edizione 2019</span></nav>
+            <h1 class="page-hero__title">Edizione 2019</h1>
+            <p class="page-hero__subtitle">XVII edizione · 30 marzo – 6 aprile 2019</p>
+        </div>
+    </section>
+
+    <nav class="festival-subnav" id="edSubnav">
+      <div class="festival-subnav__container">
+        <a href="#edizione-2019" class="festival-subnav__link">L’edizione</a><a href="#programma-2019" class="festival-subnav__link">Programma</a><a href="#i-film-del-2019" class="festival-subnav__link">I film</a><a href="#i-premiati-del-2019" class="festival-subnav__link">I premiati</a><a href="#enrico-vanzina" class="festival-subnav__link">Enrico Vanzina</a><a href="#premio-stracult-a-luc-merenda" class="festival-subnav__link">Premio stracult a luc merenda</a><a href="#max-croci" class="festival-subnav__link">Max Croci</a><a href="#made-in-italy-scuole-2019" class="festival-subnav__link">Made in italy – scuole</a><a href="#anteprime-baff-2019" class="festival-subnav__link">Anteprime baff</a><a href="#baff-in-libreria" class="festival-subnav__link">BAFF in libreria</a><a href="#baff-con-france-odeon" class="festival-subnav__link">BAFF con France Odeon</a><a href="#documentari-istituto-antonioni" class="festival-subnav__link">Documentari dell’Istituto Antoni…</a><a href="#baff-in-corto-2019" class="festival-subnav__link">BAFF in corto</a><a href="#ba-film-festival-e-rai-cinema-channel-contest-per-corti-in-realta-virtuale" class="festival-subnav__link">Contest corti in realtà virtuale…</a><a href="#immagini" class="festival-subnav__link">Immagini</a>
+      </div>
+    </nav>
+    <section class="page-section">
+        <div class="page-section__container">
+            <div class="archivio-intro">
+                
+                <div class="archivio-intro__testo">
+                    <p class="archivio-kicker">XVII Edizione</p>
+                    <h2 class="page-section__title" style="margin-bottom:0.5rem">BAFF 2019</h2>
+                    <p style="font-size:0.9rem;color:var(--color-text-muted)"><strong>30 marzo – 6 aprile 2019</strong> · Busto Arsizio</p>
+                    
+                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Miglior Film: <strong>"Il Primo Re"</strong> di Matteo Rovere</div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Stracult a <strong>Luc Merenda</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 6 pellicole Made in Italy</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="edizione-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">L’edizione</h2>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2021/09/1-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/1-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2021/09/2-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/2-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2021/09/3-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/3-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2021/09/4-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/4-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2021/09/5-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/5-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2021/09/6-storia2019.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2021/09/6-storia2019-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p><a href="immagini.html#anno-2019">Immagini 2019</a></p>
+<p><a href="#programma-2019">Programma 2019</a></p>
+<p><a href="#i-film-del-2019">Premiati 2019</a></p>
+<h3>I NUMERI DEL FESTIVAL</h3>
+<p><strong>6</strong> pellicole per la sezione Made in Italy (3 anteprime nazionale)<br> <strong>6</strong> pellicole per la sezione Made in Italy – Scuole<br> <strong>2</strong> Master class organizzate per gli studenti<br> <strong>6</strong> documentari per la sezione Effetto Cinema<br> <strong>1</strong> documentario in anteprima<br> <strong>8</strong> sale cinematografiche<br> <strong>1</strong> incontro BAFF in libreria<br> Salotto letterario<br> Concorso BAFF VR / Rai Cinema Channel<br> Itinerari turistico culturali<br> <strong>1</strong> spazio festival in centro città a Busto Arsizio<br> Rassegna BAFFOFF<br> <strong>15</strong> premi assegnati<br> <strong>15.000</strong> spettatori</p>
+<h3>OSPITI</h3>
+<p>Luc Merenda<br> Enrico Vanzina<br> Francesco Castelnuovo<br> Anna Foglietta<br> Tullio de Piscopo<br> Barbara Bouchet<br> Claudio De Pasqualis<br> Luca Chikovani<br> Vinicio Marchioni<br> Luciano Sovena<br> Simone Catania<br> Giacomo Gatti<br> Neri Parenti</p>
+<h3>OSPITI</h3>
+<p>Vanessa Guide<br> Franco Martinotti<br> Valerio Aprea<br> Augustina Macri<br> Daniela Virgilio<br> Rocco Moccagatta<br> Michele Pellegrini<br> Antonio Catania<br> Anna Ferzetti<br> Ivano Marascotti<br> Rosario Terranova<br> Ciro D’Emilio</p>
+<h3>I PREMIATI NELL’EDIZIONE 2019</h3>
+<h3>Premio Made in Italy BAFF 2019 – Città di Busto Arsizio – Miglior film e regia:</h3>
+<p><strong><em>Il Primo Re</em></strong> di Matteo Rovere</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=boaHGOqWjTA" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<h3>Premio platinum all’eccellenza cinematografica</h3>
+<p>Enrico Vanzina</p>
+<p>Premio Platinum Dino Ceccuzzi all’eccellenza cinematografica a <strong>Enrico Vanzina</strong></p>
+<p>Premio Baff 2019 – Autocentauro – Miglior attrice a <strong>Anna Foglietta</strong></p>
+<p>Premio Baff 2019 – Chimitex – Miglior attore a <strong>Ivano Marescotti</strong> per il ruolo di Giorgio Vasari nel film <em>Michelangelo – infinit</em>o di Emanuele Imbucci</p>
+<p>Premio Baff 2019 – Il Giornale – Miglior attore non protagonista a <strong>Antonio Catania</strong></p>
+<p>Premio Baff 2019 – Publitalia ‘80 – Miglior attrice non protagonista a <strong>Anna Ferzetti</strong></p>
+<p>Premio Baff 2019 – La Prealpina – Premio speciale: <strong>Neri Parenti</strong></p>
+<p>Premio Baff 2019 – Giornate del cinema d’animazione: <strong>Fusako Yusaki</strong></p>
+<p>Premio Baff 2019 – De Piante Editore – Opera prima: <strong><em>Drive Me Home</em></strong> di Simone Catania</p>
+<p>Premio Baff 2019 – Premio Speciale Istituto Cinematografico Michelangelo Antonioni: <strong>Cristina Donadio</strong></p>
+<p>Premio Baff 2019 – Rai Cinema Channel VR: <strong><em>Habitat Pinguini</em></strong> di Francesco Rotunno e Ciro Tomaiuoli</p>
+<p>Premio Baff 2019 – Made in Italy Scuole: <strong><em>Quanto basta</em></strong> di Francesco Falaschi</p>
+<p>Premio Baff 2019 – concorso Baff in corto Miglior Cortometraggio: <strong><em>Inanimate</em></strong> di Lucia Bulgheroni</p>
+<p>Premio Baff 2019 – concorso Baff in corto menzione speciale: <strong><em>Fino alla fine</em></strong> di Giovanni Dota</p>
+<p>Premio Baff 2019 – BaffOff: <strong>Noemi</strong> per la canzone “Domani è un altro giorno”</p>
+<p>Premio Baff 2019 – Carlo Lizzani – Miglior sceneggiatore: <strong>Giacomo Ciarrapico</strong></p>
+<p>Premio Stracult a <strong>Luc Merenda</strong></p>
+<p>Premio Lello Bersani Rai Movie</p>
+<p>Premio Eroi della carta stampata: <strong>rivista Bianco e Nero</strong></p>
+<p>Premio B.A. Film Commission: <strong>Veneto Film Commission</strong></p>
+        </div>
+    </section>
+    <section class="page-section" id="programma-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Programma</h2>
+            <details class="archivio-details"><summary>Mostra programma</summary>
+<div class="archivio-testo"><p><strong>Entrata gratuita</strong> a tutti gli eventi fino a esaurimento posti</p>
+<p>Allo Spazio Festival sarà allestita la mostra fotografica di Giovanni Garavaglia<br> con le immagini scattate nelle scorse edizioni del BA Film Festival.</p>
+<h3>Sabato 30 marzo 2019</h3>
+<p><strong>17:30</strong><br> <strong>Conversazione</strong> con Luc Merenda</p>
+<p>Con la presenza di</p>
+<p>Luc Merenda</p>
+<p>Spazio festival, Busto Arsizio</p>
+<p>21:00</p>
+<p>Serata di inaugurazione BAFF 2019</p>
+<p><strong><em>Il Cinema che ho fatto e che ho amato</em></strong></p>
+<p>Incontro con Enrico Vanzina, madrina della serata Daniela Virgilio</p>
+<p>Con la presenza di</p>
+<p>Enrico Vanzina</p>
+<p>e</p>
+<p>Daniela Virgilio</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p>22:00</p>
+<p><strong>BAFF OFF<br> </strong></p>
+<p>Jama trio</p>
+<p>live</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Domenica 31 marzo 2019</h3>
+<p><strong>11:00</strong><br> <strong>Made in Italy – Corto </strong><br> <strong>Cortometraggio</strong>:<strong><em> Just a Joke</em></strong> di Max Croci (11’ Italia, 2011) con Associazione Telefono Amico</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>12:00<br> </strong></p>
+<p>Made in Italy – Corto</p>
+<p>Cortometraggio</p>
+<p>:</p>
+<p><strong><em> Magic Alps</em></strong></p>
+<p>di Andrea Brusa, Marco Scotuzzi (15’ Italia, 2018) in collaborazione con Ortigia Film Festival</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p>16:00</p>
+<p>Max! Omaggio all’amico e regista Max Croci</p>
+<p>presentano Steve Della Casa e Francesco Castelnuovo in collaborazione con Sky Cinema. Saranno presenti amici e collaboratori che hanno lavorato con Max.</p>
+<p>Con la presenza di</p>
+<p>Steve Della Casa</p>
+<p>e</p>
+<p>Francesco Castelnuovo</p>
+<p><a href="luoghi.html">Cinema Fratello Sole, Busto Arsizio</a></p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Film</p>
+<p><strong><em>Un giorno all’improvviso</em></strong></p>
+<p>di Ciro D’Emilio (88’ Italia, 2018) con Anna Foglietta</p>
+<p>Con la presenza di</p>
+<p>Anna Foglietta</p>
+<p>e</p>
+<p>Ciro D’Emilio</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p><strong>22:00</strong></p>
+<p><strong>BAFF OFF</strong></p>
+<p>Mimo</p>
+<p>live</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Lunedì 1 aprile 2019</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>Un giorno all’improvviso </em></strong>di Ciro D’Emilio (88’ Italia, 2018) con Anna Foglietta</p>
+<p>Con la presenza di</p>
+<p>Anna Foglietta</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto cinema – Dal piccolo al grande schermo</p>
+<p><strong><em>Sono Gassman! Vittorio, re della commedia </em></strong></p>
+<p>(95’ Italia, 2018) di Fabrizio Corallo e Federico Pontiggia</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>Qui è ora</em></strong></p>
+<p>di Giorgio Horn (61’ Italia, 2018)</p>
+<p>In collaborazione con Fondazione Ente dello Spettacolo</p>
+<p>interviene</p>
+<p>Don Davide Milani</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>Il fattore umano</em></strong></p>
+<p>di Giacomo Gatti (60’ Italia, 2018)</p>
+<p>In collaborazione con Fondazione Ente dello Spettacolo</p>
+<p>Con la presenza di</p>
+<p>Don Davide Milani</p>
+<p>e</p>
+<p>Giacomo Gatti</p>
+<p>Cinema Dante, Castellanza</p>
+<p><strong>21:30</strong></p>
+<p>Tullio De Piscopo si racconta</p>
+<p>Anteprima promo docufilm</p>
+<p><strong>Cacciatore di sogni</strong></p>
+<p>di Tullio de Piscopo e Alessandro Bencivenga</p>
+<p>Con la presenza di</p>
+<p>Tullio de Piscopo</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<h3>Martedì 2 aprile 2019</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>Troppa grazia </em></strong>di Gianni Zanasi (110’ Italia, 2018)</p>
+<p>Con la presenza di</p>
+<p>Michele Pellegrini</p>
+<p>Teatro S. Giovanni Bosco, Busto Arsizio</p>
+<p><strong>16:00</strong></p>
+<p>Baff in corto</p>
+<p>Proiezione finalisti (prima parte)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Effetto cinema – Dal piccolo al grande schermo</p>
+<p><strong><em>Sex Story </em></strong></p>
+<p>di Cristina Comencini e Roberto Moroni (60’ Italia, 2018)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Incontro</p>
+<p>con Barbara Bouchet</p>
+<p>Con la presenza di</p>
+<p>Barbara Bouchet</p>
+<p>Camera di commercio di Varese Sala Campiotti, Varese</p>
+<p><strong>18:00</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>Velo club. Cento anni di amore, cuore, passione</em></strong></p>
+<p>di Luca Casartelli e Matteo Colombo (10’ Italia, 2019) produzione Istituto M. Antonioni</p>
+<p>Con la presenza di</p>
+<p>Luca Casartelli</p>
+<p>e</p>
+<p>Matteo Colombo</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>BAFF/France Odeon – Film</p>
+<p>Film</p>
+<p>:</p>
+<p><strong>Comme des garçons</strong></p>
+<p>(90’ Francia, 2018) VO con sottotitoli di Julien Hallard con Vanessa Guide</p>
+<p>Con la presenza di</p>
+<p>Francesco Martinotti</p>
+<p>(direttore artistico di France Odeon)</p>
+<p>Cinema Lux, Busto Arsizio</p>
+<p><strong>21:30</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>28/2/19</em></strong></p>
+<p>(42’ Italia, 2019) di Claudio De Pasqualis intervengono dirigenti e giocatori della squadra di calcio Aurora Pro Patria 1919.</p>
+<p>Premiazione</p>
+<p>concorso vetrine.</p>
+<p>Con la presenza di</p>
+<p>Claudio De Pasqualis</p>
+<p>Teatro S. Giovanni Bosco, Busto Arsizio</p>
+<h3>Mercoledì 3 aprile 2019</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>La prima pietra </em></strong>di Rolando Ravello (77’ Italia, 2018)</p>
+<p>Con la presenza di</p>
+<p>Valerio Aprea</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Incontro B.A. in liberty</p>
+<p>Giuseppe Pacciarotti e Paolo Castelli dialogano di cinema e liberty</p>
+<p>Con la presenza di</p>
+<p>Giuseppe Pacciarotti</p>
+<p>e</p>
+<p>Paolo Castelli</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Baff in libreria</p>
+<p><strong><em>Carlo &amp; Enrico Vanzina. Artigiani del cinema popolare</em></strong></p>
+<p>(Bietti) di Rocco Moccagatta</p>
+<p>Con la presenza di</p>
+<p>Rocco Moccagatta</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>Portami su quello che canta – Storia di un libro guerriero</em></strong></p>
+<p>di Marino Bronzino e</p>
+<p>Claudio Zucchellini (73’ Italia, 2018). A seguire incontro con esperti in collaborazione con Moviemental.</p>
+<p>Con la presenza di</p>
+<p>Claudio Zucchellini</p>
+<p>e</p>
+<p>Marino Bronzino</p>
+<p>Sala Ratti, Legnano</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Anteprima Film<br> Film</p>
+<p>:</p>
+<p><strong><em>Bene ma non benissimo </em></strong></p>
+<p>di Francesco Mandelli (100’ Italia, 2018)</p>
+<p>Con la presenza di</p>
+<p>Rosario Terranova</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>BAFF/France Odeon – Film<br> Film</p>
+<p>:</p>
+<p><strong><em>À cause des filles… et des garçons!? </em></strong></p>
+<p>di Pascal Thomas (100’ Francia, 2019) VO con sottotitoli</p>
+<p>Interviene</p>
+<p>Francesco Martinotti</p>
+<p>(direttore artistico di France Odeon)</p>
+<p>Sala Ratti, Legnano</p>
+<h3>Giovedì 4 aprile 2019</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>Lazzaro felice </em></strong>di Alice Rohrwacher (130’ Italia, 2018) con Luca Chikovani</p>
+<p>Con la presenza di</p>
+<p>Luca Chikovani</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p><strong>16:30</strong></p>
+<p>Effetto cinema – Dal piccolo al grande schermo</p>
+<p><strong><em>24/25 il fotogramma in più </em></strong></p>
+<p>(50’ Italia, 2018) di Giancarlo Rolandi e Federico Pontiggia</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:15</strong></p>
+<p>Incontro Sport &amp; valori</p>
+<p>Il potenziale ruolo formativo ed educativo delle società sportive sul territorio</p>
+<p>. A cura di ITP Comunità Nuova Onlus e uc Ardor asd</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:30</strong></p>
+<p>Made in Italy – Corto<br> Cortometraggio</p>
+<p>:</p>
+<p><strong><em>Monsieur Quiconque </em></strong></p>
+<p>di Adalberto Lombardo (23’ Italia, 2019) a seguire incontro “Monsieur Quiconque, una fiaba a Parigi” con il regista, la scrittrice Costanza Bongiorni, il produttore esecutivo Enrico di Paola e il produttore creativo Davide R. Meraviglia.</p>
+<p>Con la presenza di</p>
+<p>Adalberto Lombardo</p>
+<p>,</p>
+<p>Costanza Bongiorni</p>
+<p>,</p>
+<p>Enrico di Paola</p>
+<p>e</p>
+<p>Davide R. Meraviglia</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>20:45</strong></p>
+<p>Anteprima Film<br> Film</p>
+<p>:</p>
+<p><strong><em>Le silence des papillons </em></strong></p>
+<p>di Hamid Basket (90’ Marocco-Francia, 2018) VO con sottotitoli</p>
+<p>Con la presenza di</p>
+<p>Luciano Sovena</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p><strong>21:30</strong></p>
+<p>Anteprima Film<br> Film</p>
+<p>:</p>
+<p><strong><em>Soledad </em></strong></p>
+<p>(100’ Italia Argentina, 2018) di Agustina Macri</p>
+<p>Con la presenza di</p>
+<p>Agustina Macri</p>
+<p>,</p>
+<p>Eleonora Giovanardi</p>
+<p>,</p>
+<p>Simona Banchi</p>
+<p>e</p>
+<p>Alfredo Federico</p>
+<p>Sala Ratti, Legnano</p>
+<h3>Venerdì 5 aprile 2019</h3>
+<p><strong>09:00</strong><br> <strong>Made in Italy – Scuole<br> Film</strong>: <strong><em>La terra dell’abbastanza </em></strong>di Damiano e Fabio D’Innocenzo (96’ Italia, 2018)</p>
+<p>Con la presenza di</p>
+<p>Milena Mancini</p>
+<p>Cinema Lux, Busto Arsizio</p>
+<p><strong>09:00</strong></p>
+<p>Made in Italy – Scuole<br> Film</p>
+<p>:</p>
+<p><strong><em>Quanto basta </em></strong></p>
+<p>di Francesco Falaschi (92’ Italia, 2018) con Vinicio Marchioni</p>
+<p>Con la presenza di</p>
+<p>Vinicio Marchioni</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p><strong>16:30</strong></p>
+<p>Made in Italy – Doc<br> Documentario</p>
+<p>:</p>
+<p><strong><em>Italiani due volte </em></strong></p>
+<p>di Luca Casartelli (22’ Italia, 2019) – Malpensa 2000 di Samuele Romano (12’ Italia, 2018) produzioni dell’Istituto M. Antonioni</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong></p>
+<p>Baff in corto</p>
+<p>Proiezione finalisti (seconda parte)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong></p>
+<p>Baff in libreria</p>
+<p><strong><em>Valentina Cortese. 100 ritratti </em></strong></p>
+<p>(Skira) a cura di Elisabetta Invernici e Antonio Zanoletti a seguire</p>
+<p>proiezione corto</p>
+<p><em><strong>Valentina Cortese. Una vita inimitabile</strong></em></p>
+<p>Con la presenza di</p>
+<p>Elisabetta Invernici</p>
+<p>e</p>
+<p>Antonio Zanoletti</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong></p>
+<p>Made in Italy – Anteprima Film<br> Film</p>
+<p>:</p>
+<p><strong><em>Drive me Home </em></strong></p>
+<p>di Simone Catania (90’ Italia, 2018) con Vinicio Marchioni</p>
+<p>Con la presenza di</p>
+<p>Simone Catania</p>
+<p>con</p>
+<p>Vinicio Marchioni</p>
+<p>Cinema Lux, Busto Arsizio</p>
+<p>22:00</p>
+<p><strong>BAFF OFF<br> </strong></p>
+<p>Malaluna</p>
+<p>live</p>
+<p>Millenote club, Busto Arsizio</p>
+<h3>Sabato 6 aprile 2019</h3>
+<p><strong>11:30</strong><br> <strong>Salotto De Piante Editore</strong><br> <em><strong>Kafka? Qui siamo all’apice della piramide nevrotica </strong></em>– Un omaggio a Paolo Villaggio (De Piante), intervengono Neri Parenti e Ugo Nespolo, letture Matteo Bosurgi</p>
+<p>Con la presenza di</p>
+<p>Neri Parenti</p>
+<p>e</p>
+<p>Ugo Nespolo</p>
+<p>, letture</p>
+<p>Matteo Bosurgi</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>16:00</strong></p>
+<p>Concorso VR BAFF/Rai Cinema Channel</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>20:30</strong></p>
+<p>Red Carpet e serata di premiazione</p>
+<p>Madrina della serata</p>
+<p>Daniela Virgilio</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<p><strong>23:00</strong></p>
+<p>Festa di chiusura</p>
+<p>Istituto M. Antonioni, Busto Arsizio</p></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="i-film-del-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">I film</h2>
+            <details class="archivio-details"><summary>Mostra i film</summary>
+<div class="archivio-testo"><h3>I FILM, DOCUMENTARI E CORTI IN PROGRAMMA NELL’EDIZIONE 2019</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/bini-poster.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/bini-poster-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Alfredo Bini, ospite inatteso</h3>
+<p>di Simone Isola (83’ Italia, 2015)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 18:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Simone Isola<br> <strong>Interpreti: </strong>Valerio Mastandrea, Claudia Cardinale, Gianni Bisiach<br> <strong>Sceneggiatura: </strong>Simone Isola<br> <strong>Fotografia:</strong> Edoardo Rebecchi, Luca Lardieri<br> <strong>Montaggio:</strong> Mario Marrone<br> <strong>Produzione: </strong>Kimerafilm, Axelotil Film, Istituto Luce-Cinecittà</p>
+<p><strong>SINOSSI</strong><br> Montalto di Castro, 2001. Di fronte al Motel Magic di Giuseppe Simonelli giunge un anziano signore. Si trova temporaneamente senza dimora e chiede ospitalità per due o tre giorni. Simonelli gliela concede, affascinato dai racconti e dalla simpatia di quell’uomo. Non lo sa ancora, ma l’ospite inatteso è Alfredo Bini, storico produttore cinematografico. I due o tre giorni di ospitalità diventeranno dieci anni, e un rapporto speciale, come tra padre e figlio. Dalla storia di Giuseppe, e dalle testimonianze di ‘collaboratori’ come Bernardo Bertolucci, Claudia Cardinale, Ugo Gregoretti, Piero Tosi, Giuliano Montaldo e altri ancora, e attraverso immagini di repertorio, film, foto e memorie autobiografiche “rilette” da Valerio Mastandrea, viene ripercorsa una vita vissuta per il cinema.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/come-diventare-grandi-nonostante-i-genitori-poster-locandina-2016-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/come-diventare-grandi-nonostante-i-genitori-poster-locandina-2016-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Come diventare grandi nonostante i genitori</h3>
+<p>di Luca Lucini (90’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 09:00 </strong>presso<strong> Teatro Sociale Delia Cajelli</strong></p>
+<p>Con la presenza di <strong>Fabrizio Campanelli</strong></p>
+<p><strong>Regia:</strong> Luca Lucini<br> <strong>Interpreti</strong>: Giovanna Mezzogiorno, Margherita Buy, Matthew Modine, Leonardo Cecchi<br> <strong>Sceneggiatura</strong>: Gennaro Nunziante<br> <strong>Fotografia:</strong> Manfredo Archinto<br> <strong>Montaggio:</strong> Carlotta Cristiani<br> <strong>Produzione: </strong> Piero Crispino<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI</strong><br> Il liceale Alex ha formato insieme ai suoi amici Sam, Christian, Emma e Nicole un gruppo: gli Alex &amp; Co. Quando la radio annuncia un nuovo concorso per gruppi musicali nei licei di zona, i ragazzi si preparano a partecipare entusiasti. Ma dovranno vedersela con la nuova severissima preside della scuola, molto contraria all’idea, e anche con i genitori, che non sembrano volerli appoggiare…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/mangiavano.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/mangiavano-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Così mangiavano: Gli italiani, la tavola, i film</h3>
+<p>di Giancarlo Rolandi (Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> Giancarlo Rolandi<br> <strong>Interpreti</strong>: Antonello Fassari, Valentina Lodovini, Vinicio Marchioni, Gianmarco Tognazzi<br> Con la voce di Claudia Cardinale<br> <strong>Produzione: </strong> Rai Movie<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI</strong><br> Un filmato che usa le lenti del cinema per inquadrare e proiettare ricordi di piatti e di film che scorrono a comporre un percorso nel gusto e nella società tra il dopoguerra al trasferimento del cibo in televisione. Il cinema è un mondo traboccante di cibo: fotogrammi, sequenze, scene, interi film. Il cibo può essere uno spunto, un tema, uno sfondo, una comparsa o un protagonista assoluto. Spezzoni di film, repertorio, citazioni recitate da attori che interpretano personaggi del cinema italiano del passato, libri, e immagini che compongono un viaggio nel gusto del cinema italiano per raccontare il passaggio dalla fame alla sovrabbondanza.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2016/03/risi-4.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2016/03/risi-4-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Dino Risi forever</h3>
+<p>di Fabrizio Corallo (45’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> Fabrizio Corallo</p>
+<p><strong>SINOSSI</strong><br> In occasione del centenario della nascita del regista, un collage di interviste inedite, ricorda il maestro della commedia italiana scomparso nel 2008 mentre rievoca tra ricordi e aneddoti il suo lungo e ricco percorso nel cinema italiano.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/star-wars-a-new-hope-1977-style-c-by-tom-chantrell.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/star-wars-a-new-hope-1977-style-c-by-tom-chantrell-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Guerre stellari</h3>
+<p>di George Lucas (121’ USA, 1977)</p>
+<h3>Proiezione:</h3>
+<p><strong>Domenica 19 marzo 2017 alle 15:00 </strong>presso<strong> Spazio Festival</strong></p>
+<p><strong>Regia:</strong> George Lucas<br> <strong>Sceneggiatura:</strong> George Lucas<br> <strong>Produttore:</strong> Gary Kurtz<br> Rick McCallum (Edizione Speciale)<br> <strong>Produttore esecutivo:</strong> George Lucas<br> <strong>Fotografia:</strong> Gilbert Taylor<br> <strong>Montaggio:</strong> Paul Hirsch, Richard Chew, Marcia Lucas, George Lucas (non accreditato)<br> T.M. Christopher (Edizione Speciale)<br> <strong>Effetti speciali:</strong> Industrial Light &amp; Magic<br> <strong>Musiche:</strong> John Williams<br> <strong>Scenografia:</strong> John Barry<br> <strong>Interpreti</strong>: Harrison Ford, Alec Guinness, Mark Hamill, Carrie Fisher, David Prowse, Peter Cushing, Anthony Daniels</p>
+<p><strong>SINOSSI</strong><br> In un lontana Galassia è in atto una rivolta contro i suoi dispotici capi, tra i quali il più cattivo è Dart Fener. Prima di cadere nelle sue mani, la principessa Leila Organa, rappresentante dei ribelli, riesce ad affidare a due robot i piani della “Morte Nera” – la potentissima base spaziale di Dart Fener, capace di disintegrare un intero pianeta – e un appello al vecchio generale Obi Wan Kenobi, che abita sul pianeta Tatooine, perché accorra in aiuto dei rivoltosi. Il messaggio viene raccolto dal giovane Luke Skywalker che, rintracciato Obi Wan Kenobi, parte con lui in soccorso della principessa a bordo di un’astronave guidata dal mercenario Ian Solo e dal suo secondo Chewbecca. Liberata Leila, Luke raggiunge la base segreta degli insorti che, grazie ai piani trafugati dalla ragazza, possono ora sferrare l’attacco decisivo contro la “Morte Nera”.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/indivisibili-poster-locandina-2016-11.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/indivisibili-poster-locandina-2016-11-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Indivisibili</h3>
+<p>di Edoardo De Angelis (100’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Lux, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Pierpaolo Verga</strong></p>
+<p><strong>Interpreti</strong>: Angela Fontana, Marianna Fontana, Antonia Truppo, Massimiliano Rossi, Toni Laudadio<br> <strong>Sceneggiatura</strong>: Nicola Guaglianone, Barbara Petronio, Edoardo De Angelis<br> <strong>Fotografia:</strong> Ferran Paredes Rubio<br> <strong>Montaggio:</strong> Chiara Griziotti<br> <strong>Produzione: </strong> Tramp Limited, O’Groove<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Viola e Daisy sono due gemelle siamesi che cantano ai matrimoni e alle feste, dando così da vivere a tutta la famiglia. Le cose vanno bene fino a quando non scoprono di potersi dividere. Il loro sogno (in particolare quello di una delle due) è la normalità: un gelato, viaggiare, ballare, bere vino senza timore che l’altra si ubriachi… fare l’amore. Il film parla di una storia dell’amore tra due sorelle, ma finisce per raccontare anche un popolo che sta cercando di separare la propria immagine da quella del malaffare e della criminalità, camorristica e non.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/lmfas-001-data.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/lmfas-001-data-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>La mia famiglia a soqquadro</h3>
+<p>di Max Nardari (90’ Italia, 2017)</p>
+<h3>Proiezione:</h3>
+<p><strong>Mercoledì 22 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Manzoni, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Max Nardari</strong>, <strong>Elisabetta Pellini e</strong> <strong>Roberto Carrubba </strong></p>
+<p><strong>Regia:</strong> Max Nardari<br> <strong>Interpreti</strong>: Gabriele Caprio, Bianca Nappi, Marco Cocci<br> <strong>Sceneggiatura</strong>: Max Nardari, Fausto Petronzio<br> <strong>Fotografia:</strong> Beppe Gallo<br> <strong>Montaggio:</strong> Carlo Balestrieri<br> <strong>Produzione: </strong> Reset Production srl<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Martino ha 11 anni e, arrivato nel nuovo mondo della scuola media, si trova di fronte a un problema inaspettato: i suoi genitori non sono separati! E’ l’unico della classe ad avere ancora i genitori insieme… e col tempo inizia ad invidiare ai compagni i sontuosi viaggi, le vacanze e i regali ricevuti dai nuovi partner dei genitori. Nella sua mente scatta così l’idea di far separare i suoi genitori e di godere finalmente anche lui di tutti i privilegi dei compagni. La situazione però finirà per sfuggirgli di mano e tutto sembrerà andare per il peggio per la sua famiglia.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/arma.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/arma-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>L’arma più forte- L’uomo che inventò Cinecittà</h3>
+<p>di Vanni Gandolfo (54’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 17:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Vanni Gandolfo<br> <strong>Sceneggiatura: </strong>Valeria della Valle, Vanni Gandolfo<br> <strong>Interpreti</strong>: Diego Abatantuono, Angela Freddi Monteforte<br> <strong>Fotografia:</strong> Vanni Gandolfo<br> <strong>Montaggio:</strong> Patrizia Penzo<br> <strong>Produzione: </strong> Istituto Luce Cinecittà<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI<br> </strong>Cinecittà è famosa in tutto il mondo, ma nessuno ricorda più il nome di chi l’ha inventata. Quell’uomo si chiamava Luigi Freddi. Il documentario rievoca la vita di quello che è stato a lungo considerato, negli anni successivi alla caduta del regime, solo uno dei più influenti gerarchi del cinema del ventennio nero. Attraverso le immagini dell’Archivio Luce viene raccontata la storia di Freddi: futurista con Boccioni e Marinetti, interventista, volontario nella prima guerra mondiale, legionario dannunziano a Fiume, giornalista, appassionato di aviazione, fascista.Ma la passione dominante, nella vita di Freddi fu quella per il cinema. È lo stesso Freddi, direttore della cinematografia dal 1934 al 1939, a raccontare, con la voce di Diego Abatantuono, la storia della propria vita, i rapporti col duce, l’ambizioso progetto di far nascere una città del cinema con impianti all’avanguardia.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/marcello-rgb-800.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/marcello-rgb-800-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Marcello Mastroianni</h3>
+<p>di Mimma Nocelli (45’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 16:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Mimma Nocelli con la collaborazione di Alessandro Bignami<br> <strong>Genere:</strong> Documentario<br> <strong>Durata:</strong> 45 min</p>
+<p><strong>SINOSSI<br> </strong>Quello sguardo sornione che spunta da un paio d’occhiali da sole, nello splendore onirico di 8 e 1/2, racconta il cinema italiano del Novecento e una delle sue espressioni più pure e popolari, Marcello Mastroianni, incarnazione per eccellenza dei sogni di Federico Fellini e di tutti gli altri grandi registi che hanno fatto la storia del nostro paese. “Marcello”, l’omaggio di Mimma Nocelli con la collaborazione di Alessandro Bignami, è un viaggio nella vita e nella carriera dell’attore attraverso il prezioso materiale delle Teche Rai e le sequenze di alcuni dei suoi film più celebri che meglio ne raccontano l’eleganza, la semplicità e la leggerezza mai superficiale.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-def.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/locandina-def-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Monte</h3>
+<p>di Amir Naderi (105’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Mercoledì 22 marzo 2017 alle 21:00 </strong>presso<strong> Sala Ratti, Legnano</strong></p>
+<p>Con la presenza di <strong>Andrea Sartoretti </strong></p>
+<p><strong>Regia:</strong> Amir Naderi<br> <strong>Interpreti</strong>: Andrea Sartoretti, Claudia Potenza, Zaccaria Zanghellini<br> <strong>Sceneggiatura</strong>: Amir Naderi<br> <strong>Fotografia:</strong> Roberto Cimatti<br> <strong>Produzione: </strong>Carlo S. Hintermann, Gerardo Panichi, Rino Sciarretta ,Eric Nyari<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>In un passato remoto, in un villaggio semi abbandonato ai piedi di una montagna, vive Agostino con la moglie Nina e il figlio Giovanni. La montagna sovrasta il villaggio e si erge come un muro contro i raggi dei sole che non arrivano mai a illuminare la loro terra, ridotta a pietre e sterpaglia. Il film racconta la lotta di Agostino e della sua famiglia, la loro sfida quotidiana per fronteggiare la montagna e la sua forza ancestrale per costruire qualcosa di eterno entrando in contatto con un luogo incantato.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/nessuno-ci-puo-giudicare.webp" class="archivio-zoom" data-caption="nessuno-ci-può-giudicare"><img src="images/archivio/2017/03/nessuno-ci-puo-giudicare-480.webp" alt="nessuno-ci-può-giudicare" loading="lazy" decoding="async"></a><figcaption>nessuno-ci-può-giudicare</figcaption></figure></div>
+<h3>Nessuno ci può giudicare</h3>
+<p>di Steve Della Casa, Chiara Ronchini (83’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 21:00 </strong>presso<strong> Cineteatro San Carlo MIMAT, Milano </strong>e<strong> mercoledì 22 marzo alle 17:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Steve della Casa</strong></p>
+<p><strong>Regia</strong> Steve Della Casa, Chiara Ronchini<br> <strong>Montaggio</strong> Chiara Ronchini<br> <strong>Direttore della fotografia</strong> Filippo Genovese<br> <strong>Operatori</strong> David Maggi, Angelo Marotta<br> <strong>Montaggio del suono</strong> Marco Furlani</p>
+<p><strong>SINOSSI<br> </strong>Nell’Italia del secondo dopoguerra e del miracolo economico, il cinema continua a essere il divertimento preferito degli italiani nonché lo specchio vero dell’Italia che cambia. E i film musicali, che vedono per protagonisti prima gli “urlatori” (Celentano, Mina, Dallara…) e poi i cantanti beat (Morandi, Pavone, Caselli, Mal…) raccontano un’Italia che cambia velocemente. I giovani per la prima volta nella storia nazionale possono essere indipendenti economicamente dalla famiglia e possono coltivare i loro gusti musicali, il proprio modo di vestire.</p>
+<p>Il cinema racconta puntualmente questo cambiamento, e l’Archivio dell’Istituto Luce lo segue passo dopo passo. Attraverso una serie di interviste inedite (Rita Pavone, Caterina Caselli, Shel Shapiro, Mal, Ricky Gianco, Gianni Pettenati, Piero Vivarelli…) e un’approfondita ricerca sul materiale d’archivio e sui film musicali, una carrellata sull’Italia che da paese agricolo diventa potenza industriale, che inventa un nuovo modo di divertirsi ma al tempo stesso scopre il gusto della ribellione.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/locandina-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Orecchie</h3>
+<p>di Alessandro Aronadio (90’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Teatro Dante, Castellanza</strong></p>
+<p>Con la presenza di <strong>Alessandro Aronadio </strong></p>
+<p><strong>Regia:</strong> Alessandro Aronadio<br> <strong>Interpreti</strong>: Daniele Parisi, Silvia D’Amico, Pamela Villoresi, Ivan Franek, Rocco Papaleo<br> <strong>Sceneggiatura</strong>: Alessandro Aronadio, con la collaborazione di Valerio Cilio<br> <strong>Fotografia:</strong> Francesco Di Giacomo<br> <strong>Montaggio:</strong> Roberto Di Tanna<br> <strong>Produzione: </strong> Costanza Coldagelli per Matrioska, in collaborazione con Roma Lazio Film Commission, Frame by Frame, Rec, Timeline<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Un uomo si sveglia una mattina con un fastidioso fischio alle orecchie.<br> Un biglietto sul frigo recita: “<em>È morto il tuo amico Luigi. P.S. Mi sono presa la macchina</em>”.<br> Il vero problema è che non si ricorda proprio chi sia, questo Luigi.</p>
+<p>Inizia così una tragicomica giornata alla scoperta della follia del mondo, una di quelle giornate che ti cambiano per sempre.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/pinodaniele-poster-100x140.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/pinodaniele-poster-100x140-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Pino Daniele – Il tempo resterà</h3>
+<p>di Giorgio Verdelli (105’ Italia, 2017)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Lux, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Giorgio Verdelli</strong></p>
+<p><strong>Regia:</strong> Giorgio Verdelli<br> <strong>Interpreti</strong>: Pino Daniele, Claudio Amendola<br> <strong>Fotografia:</strong> Francesca Amitrano<br> <strong>Montaggio:</strong> Emiliano Portone<br> <strong>Produzione: </strong> Sudovest con Rai Cinema<br> <strong>Genere: </strong>Docu-film</p>
+<p><strong>SINOSSI<br> </strong>A due anni di distanza dalla scomparsa del musicista, arriva nei cinema italiani <em>Pino Daniele – Il Tempo Resterà</em>, un viaggio attraverso la musica, i concerti e la vita del grande artista partenopeo con una straordinaria serie di immagini – molte delle quali mai mostrate finora – testimonianze e performance musicali. Nel film si intersecano immagini di repertorio, testimonianze e contributi. Accanto a Joe Amoruso Tony Esposito, Tullio De Piscopo, James Senese, Rino Zurzolo (i musicisti della storica band di “Vaimò” con cui Pino Daniele si riunì nel 2008 ) troviamo, tra gli altri personaggi, Renzo Arbore, Stefano Bollani, Ezio Bosso, Lorenzo Jovanotti Cherubini, Eric Clapton. Verdelli, grazie alla sua profonda conoscenza di Pino Daniele, realizza così un ritratto inedito del musicista, raccontandone il rapporto intimo e profondo con la città di Napoli e la capacità di essere un artista apprezzato a livello internazionale.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/piuma.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/piuma-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Piuma</h3>
+<p>di Roan Johnson (98’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Lunedì 20 marzo 2017 alle 09:00 </strong>presso<strong> Teatro Sociale Delia Cajelli, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Sergio Pierattini</strong></p>
+<p><strong>Regia:</strong> Roan Johnson<br> <strong>Interpreti</strong>: Luigi Fedele, Blu Yoshimi, Michela Cescon, Sergio Pierattini<br> <strong>Sceneggiatura</strong>: Roan Johnson<br> <strong>Fotografia:</strong> Davide Manca<br> <strong>Montaggio:</strong> Paolo Landolfi, Davide Vizzini<br> <strong>Produzione: </strong> Sky Cinema e Palomar<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Ferro e Cate sono due diciottenni che condividono un’attesa che è un problema: lei è incinta. C’è anche l’esame di maturità che incombe e un viaggio in Spagna e Marocco da fare con gli amici. A casa poi ci sono i genitori: il padre di lui vorrebbe tornarsene in Toscana, quello di lei conduce una vita precaria. Per raccontare il film Roan Johnson imbocca la strada della leggerezza, che sta alla base dell’opera, senza per questo trasformarsi in superficialità.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/questi-giorni.webp" class="archivio-zoom" data-caption="questi giorni"><img src="images/archivio/2017/03/questi-giorni-480.webp" alt="questi giorni" loading="lazy" decoding="async"></a><figcaption>questi giorni</figcaption></figure></div>
+<h3>Questi giorni</h3>
+<p>di Giuseppe Piccioni (120’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 09:00 </strong>presso<strong> Cinema S. Giovanni Bosco, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Giuseppe Piccioni</strong></p>
+<p><strong>Regia:</strong> Giuseppe Piccioni<br> <strong>Interpreti</strong>: Marta Gastini, Laura Adriani, Maria Roveran, Caterina Le Caselle<br> <strong>Sceneggiatura</strong>: Giuseppe Piccioni, Pierpaolo Pirone, Chiara Ridolfi<br> <strong>Fotografia:</strong> Claudio Cofrancesco<br> <strong>Montaggio:</strong> Alice Roffinengo<br> <strong>Produzione: </strong> 11 marzo Film, Publispei e Rai Cinema<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Quattro amiche: Caterina, Liliana, Anna e Angela e una città di provincia. La prima ha ricevuto una proposta di lavoro in un hotel stellato a Belgrado e vuole accettarla. Le amiche decidono di accompagnarla, portandosi dietro i loro problemi: una malattia, un innamoramento non convenzionale, una gravidanza agli inizi. Il viaggio costituirà per tutte un momento di svolta. Una storia di amicizia che non nasce da interessi comuni o passioni travolgenti. A unire le quattro amiche sono abitudini, entusiasmi occasionali, sentimenti coltivati in segreto.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/restaurare-il-cielo-dvd.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/restaurare-il-cielo-dvd-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Restaurare il cielo</h3>
+<p>di Tommaso Santi (46’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p>Domenica<strong> 19 marzo 2017 alle 17:30 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Tommaso Santi</p>
+<p><strong>SINOSSI<br> </strong>Il documentario racconta passo dopo passo questa incredibile avventura di restauro e svela la meraviglia di un luogo simbolo che racchiude, tra l’altro, la grotta del Bambino Gesù.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/locandina-senzalucio.webp" class="archivio-zoom" data-caption="senza lucio 70×100"><img src="images/archivio/2017/03/locandina-senzalucio-480.webp" alt="senza lucio 70×100" loading="lazy" decoding="async"></a><figcaption>senza lucio 70×100</figcaption></figure></div>
+<h3>Senza Lucio</h3>
+<p>di Mario Sesti (86’ Italia, 2014)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 21:30 </strong>presso<strong> Cinema Mexico, Milano</strong></p>
+<p>Con la presenza di <strong>Mario Sesti</strong></p>
+<p><strong>Regia:</strong> Tommaso Santi</p>
+<p><strong>SINOSSI<br> </strong>Il film racconta Lucio Dalla attraverso gli occhi di chi gli è stato più vicino negli ultimi dieci anni: Marco Alemanno. Parla del suo incontro con Lucio, della sua crescita umana, professionale e artistica vivendo al suo fianco, ma anche di tutti gli aspetti più quotidiani e profondi della vita di Dalla: l’amore per il Sud Italia, la passione per il cinema, l’umorismo inesauribile. Non mancano nel film le voci di chi ha conosciuto e frequentato il cantante, tra cui Isabella Rossellini, Renzo Arbore, Piera Degli Esposti.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/slam.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/slam-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Slam – Tutto per una ragazza</h3>
+<p>di Andrea Molaioli (100’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Martedì 21 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio </strong>e <strong>mercoledì 22 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Manzoni, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Barbara Ramella, Ludovico Tersigni</strong></p>
+<p><strong>Regia:</strong> Andrea Molaioli<br> <strong>Interpreti</strong>: Ludovico Tersigni, Barbara Ramella, Jasmine Trinca, Luca Marinelli<br> <strong>Sceneggiatura</strong>: Francesco Bruni, Ludovica Rampoldi, Andrea Molaioli, dall’omonimo romanzo di Nick Hornby<br> <strong>Fotografia:</strong> Daria D’Antonio<br> <strong>Montaggio:</strong> Giogiò Franchini<br> <strong>Produzione: </strong> Indigo Film, Rai Cinema, con il contributo del MiBACT, con il sostegno della Regione Lazio<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Samuele ha sedici anni e una grande passione per lo skateboard. Passa e giornate coi suoi amici tra salti, evoluzioni e cadute e coltiva un’amicizia tutta immaginaria con il suo eroe, Tony Hawk, il più grande skater di tutti i tempi. Sam vorrebbe vivere, viaggiare e soprattutto essere il primo della sua famiglia a non inciampare nell’errore di diventare genitore a sedici anni, com’è capitato a sua mamma e sua nonna. E’ però difficile sfuggire al singolare destino della sua famiglia quando incontra Alice, che sembra rappresentare tutto ciò che lui desidera…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/53743.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/53743-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Strane straniere</h3>
+<p>di Elisa Amoruso (78’ Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Sala Ratti, Legnano</strong></p>
+<p>Con la presenza di <strong>Elisa Amoruso</strong></p>
+<p><strong>Regia:</strong> Elisa Amoruso<br> <strong>Interpreti</strong>: Fenxia “Sonia” Zhou, Ana Laznibat, Ljuba Jovicevic, Radoslava Petrova, Sihem Zrelli<br> <strong>Sceneggiatura</strong>: Elisa Amoruso, Maria Antonietta Mariani<br> <strong>Fotografia:</strong> Martina Cocco<br> <strong>Montaggio:</strong> Irene Vecchio, con la collaborazione di Chiara Griziotti e Sara Zavarise<br> <strong>Produzione: </strong> Matrioska, Rai Cinema, Tangram Film<br> <strong>Genere:</strong> Documentario</p>
+<p><strong>SINOSSI<br> </strong>Ana, Sonia, Ljuba, Radoslava e Sihem sono cinque donne che hanno in comune più cose: sono straniere, sono arrivate in Italia per motivi diversi e sono riuscite a integrarsi con successo nella società, dando vita a qualcosa di proprio e reinventandosi.</p>
+<p>Sonia è proprietaria del ristorante cinese più noto di Roma; Sihem ha fondato un’associazione per aiutare chi si trova in difficoltà economiche; Radi ha dato vita a una cooperativa di sole donne; Ana e Ljuba hanno aperto insieme una galleria d’arte. Nel documentario, attraverso le cinque donne, la regista racconta cosa significhi costruirsi una nuova identità in un altro paese.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/uccellacci-e-uccellini.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/uccellacci-e-uccellini-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Uccellacci e uccellini</h3>
+<p>di Pier Paolo Pasolini (129’ Italia, 1966)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p><strong>Regia:</strong> Pier Paolo Pasolini<br> <strong>Interpreti</strong>: Totò, Ninetto Davoli, Femi Benussi<br> <strong>Sceneggiatura</strong>: Dante Ferretti, Pier Paolo Pasolini<br> <strong>Fotografia:</strong> Mario Bernardo, Tonino Delli Colli<br> <strong>Montaggio:</strong> Nino Baragli<br> <strong>Produzione: </strong> Alfredo Bini<br> <strong>Genere:</strong> Commedia</p>
+<p><strong>SINOSSI<br> </strong>Totò e suo figlio Ninetto stanno vagando per le campagne intorno a Roma quando incontrano un corvo (che, come specifica una didascalia, è un intellettuale di sinistra… di prima della morte di Togliatti). Il corvo racconta loro la storia di due frati francescani incaricati di evangelizzare falchi e passeri. Il viaggio di Totò e Ninetto prosegue: i due, in un contesto fortemente visionario, incontrano una serie di personaggi, tra cui proprietari terrieri, una famiglia in condizioni degradate e un gruppo di attori itineranti.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/delitto.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/delitto-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Un delitto esemplare</h3>
+<p>di Pier Belloni (7,4’ Italia, 2015)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 21:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Riccardo Rossi</strong></p>
+<p><strong>Fotografia</strong>: Lorenzo Adorisio<br> <strong>Produttore</strong>: Lorenzo Adorisio, Pier Belloni, Riccardo Rossi<br> <strong>Soggetto</strong>: Riccardo Rossi<br> <strong>Sceneggiatura</strong>: Pier Belloni<br> <strong>Produzione</strong>: Bomba Film<br> <strong>Montaggio</strong>: Claudio Di Mauro<br> <strong>Musica</strong>: Tietmeny<br> <strong>Interpreti</strong>: Fabio Camilli, Riccardo Rossi, Anna Zaneva, Alessandro Spigarelli<br> <strong>Suono</strong>: Maurizio Argentieri</p>
+<p><strong>SINOSSI<br> </strong>Riccardo, un uomo apparentemente innocuo, viene intervistato da una piccola troupe “fantasma” e, stimolato da una domanda non espressa ma implicita, racconta con tutta naturalezza il delitto dell’amico Renato.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/un-bacio.webp" class="archivio-zoom" data-caption="un bacio"><img src="images/archivio/2017/03/un-bacio-480.webp" alt="un bacio" loading="lazy" decoding="async"></a><figcaption>un bacio</figcaption></figure></div>
+<h3>Un bacio</h3>
+<p>di Ivan Cotroneo (101 Italia, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Giovedì 23 marzo 2017 alle 09:00 </strong>presso<strong> Cinema Fratello Sole, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Ivan Cotroneo</strong></p>
+<p><strong>Regia:</strong> Ivan Cotroneo<br> <strong>Interpreti</strong>: Rimau Grillo Ritzberg, Valentina Romani, Leonardo Pazzagli, Simonetta Solder, Giorgio Marchesi, Susy Laude<br> <strong>Sceneggiatura</strong>: Ivan Cotroneo, dal suo romanzo omonimo<br> <strong>Fotografia:</strong> Luca Bigazzi<br> <strong>Montaggio:</strong> Ilaria Fraioli<br> <strong>Produzione: </strong>Nicola Giuliano, Francesca Cima, Andrea Occhipinti, Guido Lombardo<br> <strong>Genere:</strong> Drammatico</p>
+<p><strong>SINOSSI<br> </strong>Lorenzo, Blu e Antonio sono tre sedicenni: frequentano la stessa classe al liceo e hanno tutti e tre delle famiglie che li amano. Tutti e tre, però, per motivi differenti, finiscono col venire isolati dagli altri coetanei. Il film non racconta solo l’adolescenza, le prime volte e la ricerca della felicità, ma anche il bullismo e l’omofobia. E quei modelli e schemi che impediscono (soprattutto ai ragazzi) di essere felici e di trovare la strada per la propria singola, particolare, personale felicità.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2017/03/wallah.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2017/03/wallah-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Wallah – je te jure</h3>
+<p>di Marcello Merletto (62′ Niger/Senegal, 2016)</p>
+<h3>Proiezione:</h3>
+<p><strong>Venerdì 24 marzo 2017 alle 18:00 </strong>presso<strong> Spazio Festival, Busto Arsizio</strong></p>
+<p>Con la presenza di <strong>Marcello Merletto</strong></p>
+<p><strong>Regia:</strong> Marcello Merletto</p>
+<p><strong>SINOSSI<br> </strong>Il documentario racconta le storie di uomini e donne in viaggio lungo le rotte migratorie dall’Africa occidentale all’Italia, passando per il Niger. Villaggi rurali del Senegal, stazioni degli autobus e “ghetti” di trafficanti in Niger, case e piazze italiane fanno da sfondo a viaggi coraggiosi, dalle conseguenze spesso drammatiche. L’Europa è una meta da raggiungere ad ogni costo, “Wallah”, lo giuro su Dio. Ma c’è anche chi, provato dalla strada, riprende la via di casa.</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="i-premiati-del-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">I premiati</h2>
+            <details class="archivio-details"><summary>Mostra i premiati</summary>
+<div class="archivio-testo"><h3>I PREMIATI DEL B. A. FILM FESTIVAL 2019</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/04/premio2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/04/premio2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Premio Baff 2019 Città di Busto Arsizio – Miglior Film: <strong>Il Primo Re </strong>di <strong>Matteo Rovere</strong><br> <em>“Per la straordinaria capacità di inventare un modo di raccontare l’avventura del tutto originale nel panorama produttivo italiano”</em></p>
+<p>Premio Baff 2019 Chimitex – Miglior attore: <strong>Ivano Marescotti </strong>per il ruolo di Giorgio Vasari nel film Michelangelo – infinito di Emanuele Imbucci<br> <em>“Per la maestria con la quale ha impersonato un grande artista, risultando sempre credibile e coinvolgente”</em></p>
+<p>Premio Baff 2019 Autocentauro – Miglior attrice: <strong>Anna Foglietta</strong></p>
+<p>Premio Baff 2019 Il Giornale – Miglior attore non protagonista: <strong>Antonio Catania<br> </strong><em>“Per un carriera che lo ha visto sempre capace di caratterizzare, a volte con pochissime battute, personaggi risultati memorabili e per la simpatia che sa sempre unire a una grande professionalità”</em></p>
+<p>Premio Baff 2019 Publitalia ‘80 – Miglior attrice non protagonista:<strong>Anna Ferzetti<br> <em>“</em></strong><em>Per l’intelligenza e la bravura con la quale ha saputo inserirsi in un film tutto basato sull’amicizia maschile di due attori straordinari, dando respiro e significato al suo personaggio nel film “Domani è un altro giorno”.</em></p>
+<p>Premio Baff 2019 La Prealpina – Premio speciale: <strong>Neri Parenti<br> </strong><em>“Uno dei più grandi talenti del cinema popolare italiano, capace di mettere a suo agio tutti i grandi attori con i quali ha lavorato. Per la sua simpatia, che lo ha spinto a partecipare con entusiasmo alla meritoria iniziativa di ricordare con noi il grande Paolo Villaggio”</em></p>
+<p>Premio Baff 2019 Giornate del cinema d’animazione: <strong>Fusako Yusaki<br> </strong><em>“Per la sua costante e intensa ricerca sui temi della creazione e della mutazione e per lo stile inimitabile nel campo dell’animazione in plastilina (clay-animation)”</em></p>
+<p>Premio Baff 2019 De Piante Editore – Opera prima: <strong>Drive Me Home</strong> di <strong>Simone Catania</strong><br> <em>“Per un esordio che lascia il segno, proponendoci in veste inedita due straordinari giovani attori in una storia sorprendente e inusuale”</em></p>
+<p>Premio Baff 2019 Premio Speciale Istituto Cinematografico Michelangelo Antonioni: <strong>Cristina Donadio<br> </strong><em>“Una professionista di grande rigore, un’attrice completa e versatile che ha saputo interpretare con credibilità e potenza espressiva ruoli diversi a teatro, nel cinema e sul piccolo schermo, dove ha definitivamente conquistato il favore del grande pubblico”</em></p>
+<p>Premio Baff 2019 Rai Cinema Channel VR:<strong> Habitat Pinguini</strong> di <strong>Francesco Rotunno</strong> e <strong>Ciro Tomaiuoli<br> </strong><em>“Per aver scelto, nell’ambito di un linguaggio narrativo che immerge lo spettatore nel vivo dell’esperienza virtuale, di collocare il punto di vista nel mezzo di una scena dinamica e all’altezza del protagonista, spingendo ancor di più il pubblico ad un maggiore coinvolgimento”.</em></p>
+<p>Premio Baff 2019 Made in Italy Scuole: <strong>Quanto basta</strong> di Francesco Falaschi</p>
+<p>Premio Baff 2019 concorso Baff in corto Miglior Cortometraggio: <strong>Inanimate</strong> di <strong>Lucia Bulgheroni</strong><br> <em>“Per il modo in cui racconta una routine giornaliera, di come tutti siamo inconsciamente condizionati da “qualcuno”. La tecnica dello stop-motion viene utilizzata, mixata e smontata con effetti digitali e con la realtà in modo egregio. I colori sono ben utilizzati ed equilibrati in tutte le scenografie e le location. La sceneggiatura è ben scritta, con battute ben pensate che puntano a far capire allo spettatore l’idea che aleggia nel film.”</em></p>
+<p>Premio Baff 2019 concorso Baff in corto menzione speciale: <strong>Fino alla fine</strong> di <strong>Giovanni Dota<br> </strong><em>“È un lavoro che gioca sul filo del grottesco, recitato in modo sofisticato e ricercato. Tecnicamente perfetto. La sceneggiatura è ben strutturata e la svolta finale è inaspettata, anticipata solo dal titolo all’apparenza “criptico”, ma che si scopre essere rivelatore”</em></p>
+<p>Premio Baff 2019 Platinum Dino Ceccuzzi all’eccellenza cinematografica: <strong>Enrico Vanzina</strong></p>
+<p>Premio Baff 2019 BaffOff: <strong>Noemi</strong> per la canzone “<strong>Domani è un altro giorno</strong>”</p>
+<p>Premio Baff 2019 Carlo Lizzani – Miglior sceneggiatore:<strong> Giacomo Ciarrapico</strong>, Premio Stracult a <strong>Luc Merenda</strong></p>
+<p>Premio Lello Bersani<strong> Rai Movie</strong></p>
+<p>Premio Eroi della carta stampata: rivista<strong> Bianco e Nero</strong></p>
+<p>Premio B.A. Film Commission: <strong>Veneto</strong> <strong>Film Commission</strong></p></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="enrico-vanzina">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Enrico Vanzina</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2019/03/enrico-vanzinaok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/enrico-vanzinaok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>La serata di apertura del B.A. Film Festival vedrà protagonista <strong>Enrico Vanzina</strong> a cui sarà consegnato il prestigioso <strong>Premio Platinum Dino Ceccuzzi</strong> in occasione dell’incontro pubblico dal titolo <em>Al Cinema che ha Fatto e che ha amato</em>. Alla serata prederanno parte ospiti e amici che hanno accompagnato Vanzina nel corso della sua carriera.</p>
+<p>Enrico Vanzina, con il fratello Carlo, ha fatto la storia della commedia allʼitaliana. In oltre quarantʼanni di attività ha raccontato i cambiamenti della nostra società. Ha scritto oltre cento sceneggiature. La prima è quella di <em>Luna di miele in tre</em> del 1976, seguita da <em>Febbre da cavallo</em>, che molti considerano il suo capolavoro. Ma è assieme al fratello regista Carlo che scrive sceneggiature di film che vanno da <em>Sapore di mare</em> a <em>Il pranzo della domenica</em>, da <em>Eccezzziunale… veramente</em> alla serie <em>Vacanze di Natale</em>, da <em>Yuppies – I giovani di successo</em> a <em>Le finte bionde</em>, <em>Sotto il vestito niente</em>, <em>Via Montenapoleone</em>, <em>Il cielo in una stanza</em>, <em>Ex Amici come prima</em>, <em>Mai Stati Uniti</em>, <em>Non si ruba a casa dei ladri.</em> Ha inoltre prodotto film, fiction e molti programmi televisivi, tra cui le serie <em>I ragazzi della 3a C</em> (1987-1989), <em>Amori</em> (1989), <em>Anni ’50</em> (1998), <em>Anni ’60</em> (1999) e <em>Un ciclone in famiglia</em> (2005- 2008).</p>
+<p>Dagli anni ’90 il binomio dei fratelli Vanzina ha decretato alcuni tra i più grandi successi al botteghino in Italia. Autore anche di commedie teatrali e romanzi, oggi è considerato uno dei massimi esponenti della commedia all’italiana, autore di film di enorme successo di pubblico.</p>
+        </div>
+    </section>
+    <section class="page-section" id="premio-stracult-a-luc-merenda">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Premio stracult a luc merenda</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2019/03/merendapagina.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/merendapagina-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p><strong>A Luc Merenda</strong>, icona del cinema poliziesco italiano degli anni ’70, andrà il <strong>Premio Stracult </strong>e sarà protagonista di un incontro con il pubblico del Festival.<br> Nato in Francia, di origini italiane veniva da una famiglia stravagante. Il padre, architetto di Lugano, di nobili origini, dopo aver fatto furore ad Agadir aveva comprato un monastero in Provenza. Luc amava i film americani e si ritrovò a New York a fare il cameriere prima e il fotomodello poi. Sfonderà nel cinema, ma la sua Hollywood la troverà in Italia a Cinecittà, la sua patria d’adozione che lo accolse a braccia aperte agli inizi degli anni Settanta facendone uno dei protagonisti di quella stagione cinematografica. Luc Merenda non è però rimasto intrappolato nel cliché del commissario, che tante volte ha impersonato, e ha continuato la sua carriera nel cinema, fino alla fine degli anni ’80, interpretando qualsiasi personaggio gli venisse proposto, dal western alla commedia, dal dramma erotico al giallo.</p>
+<p><strong>Sergio Martino </strong>lo dirige, tra gli altri film, in <em>Milano trema: la polizia vuole giustizia </em>(1973), in <em>La città gioca d’azzardo </em>(1975) e ne <em>La polizia accusa</em>. <em>Il Servizio Segreto uccide </em>(1975), uno dei primi film ad affrontare il tema dei servizi deviati. Per la regia di <strong>Fernando Di Leo </strong>è un commissario corrotto in <em>Il poliziotto è marcio </em>(1974); interpreta invece un padre disperato, assettato di vendetta ne <em>La città sconvolta: caccia spietata ai rapitori </em>(1975) e recita la parte di un abilissimo truffatore nella commedia <em>Gli amici di Nick Hezard </em>(1976). Diretto da <strong>Stelvio Massi </strong>è protagonista con <strong>Carlos Monzón </strong>de <em>Il conto è chiuso </em>(1976) e con <strong>Tomas Milian </strong>de <em>La banda del trucido </em>(1977). Nel 1978 recita nel thriller <em>Pensione Paura </em>di <strong>Francesco Barilli</strong>. Lavora con <strong>Tinto Brass </strong>in <em>Action </em>(1980) e in ruoli comici, come quello dell’antagonista di <strong>Paolo Villaggio </strong>in <em>Superfantozzi </em>(1986). Nel 2007 <strong>Quentin Tarantino</strong>, che ha sempre dichiarato di considerare <strong>Luc Merenda </strong>uno degli attori ad avere ispirato la sua passione per il cinema, ne vuole fortemente il ritorno sul set. Luc Merenda appare infatti come guest star in <em>Hostel 2, </em>prodotto dallo stesso Tarantino e diretto da <strong>Eli Roth. </strong></p>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="max-croci">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Max Croci</h2>
+            <details class="archivio-details"><summary>Mostra max croci</summary>
+<div class="archivio-testo"><h3>OMAGGIO ALL’AMICO REGISTA MAX CROCI</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2019/03/max-croci.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/max-croci-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Il B.A. Film Festival rende omaggio a <strong>Max Croci</strong> alla presenza dei tanti amici che con lui hanno condiviso negli anni vita e lavoro. L’omaggio a Max Croci è stato realizzato in collaborazione con Sky Cinema.</p>
+<p><em>Grande appassionato di cinema, intelligente regista di cinema e di televisione, docente capace e amatissimo dai suoi allievi, persona straordinaria sul piano umano. E’ difficile trovare un terreno nel mondo dello spettacolo nel quale Max Croci, prematuramente scomparso l’8 novembre 2018, non abbia saputo dare il meglio di sè conquistandosi sempre l’affetto delle persone che hanno lavorato con lui. Di lui ci restano i divertenti film realizzati per il grande schermo con tanti attori importanti, le accurate e divertenti trasmissioni televisive realizzate prima per Tele+ e poi per Sky, il ricordo delle sorprendenti lezioni da lui tenute presso l’Istituto Antonioni di Busto Arsizio. Ma soprattutto, ci resta il ricordo di una persona intelligente, allegra, mai banale, sempre capace di interessare, di coinvolgere, di divertire.</em></p>
+<p>Steve Della Casa</p>
+<h3>MAX CROCI – biofilmografia</h3>
+<p>Max Croci, classe 1968, originario di Busto Arsizio, è stato illustratore e art director. Passa alla regia realizzando nel 1995 il suo primo cortometraggio, <em>Queen Be</em>, ambientato negli anni venti. Il colore dei cartoni animati di Tex Avery, le citazioni al cinema hollywoodiano classico e le attrici Alessandra Faiella e Nicoletta Maragno sono gli ingredienti di Rosso Tigre, secondo cortometraggio, che vince il terzo premio al Torino Film Festival e che viene invitato ad aprire il Festival Internazionale del cinema di Huesca, in Spagna.</p>
+<p>Grazie a Rosso Tigre dal 1998 Croci firma numerosi spot per diverse case di produzione milanesi. Continua a girare cortometraggi: <em>Glamour Express </em>(che partecipa ai Festival di Locarno, Berlino e New York) e <em>Marameo</em>, interpretato da Platinette in versione gangster, che inaugura il LAIFA, Los Angeles Italian Film Award, di Hollywood.</p>
+<p>Con <em>Volevo sapere sull’amore</em>, del 2004, inizia la sua collaborazione con lo scrittore Matteo B. Bianchi. Il film, con Marina Confalone, vince numerosi premi tra cui il Nastro d’argento all’interprete, il premio del pubblico a Berlino (Interfilm) e i premi Kodak e Shortvillage a Maremetraggio (Trieste). La commedia, uno dei generi cinematografici a cui è più legato, è il tema di un magazine che realizza per Tele+, <em>Commedia Mon Amour</em>, con Stefano Della Casa.<br> Con la produzione di Giorgio Bozzo dirige a teatro gli spettacoli-concerto <em>Tutto su di me </em>(con Platinette), <em>Cosa c’è di strano </em>(con Gennaro Cosmo Parlato) e <em>Non ce ne importa niente </em>(con Le Sorelle Marinetti).</p>
+<p>Dal 2003 è autore e regista di diverse produzioni per Sky Italia, come <em>il Dizionario del cinema</em>, con Steve Della Casa, alcuni documentari (tra cui <em>L’Italia dei generi </em>e <em>Italia 70</em>, <em>il cinema a mano armata </em>con Umberto Lenzi) e numerosi speciali, come <em>L’arte dei titoli di testa </em>e <em>Il cinema di carta</em>. Sempre per Sky gira diversi promo e la prima stagione di <em>Una poltrona per due</em>, <em>sketch-comedy </em>con Alessia Ventura e Nicola Savino, che è anche protagonista di <em>Sosta forzata </em>(scritto da Max Gnocchi), uno dei sei cortometraggi prodotti da Sky tra il 2005 e il 2007.</p>
+<p>Nel 2007 firma, con Lucio Pellegrini, la sit-com per Italia 1 <em>La strana coppia </em>con Luca Bizzarri e Paolo Kessisoglu, ispirata al classico di Neil Simon. Iaia Forte, Luciana Littizzetto, Marina Massironi, Justine Mattera e Carla Signoris sono le protagoniste di 5 corti al femminile scritti da Matteo B. Bianchi e presentati su Sky nel 2008 in occasione della festa della donna. Collabora a <em>Il movimento creato</em>, raccolta di scritti sul cinema di animazione e partecipa con un breve saggio al libro <em>Kill Baby Kill! Il cinema di Mario Bava</em>, di Gabriele Acerbo e Roberto Pisoni. Nel 2009 dirige il noir <em>Lacrime nere</em>, scritto da Matteo Bortolotti e interpretato da Alessandro Sampaoli e Lucrezia Piaggio. Realizza poi, con Hakim Zejjari, il documentario <em>Moana, magnifica ossessione</em>, che viene presentato al Fiction Fest di Roma. Chiude l’anno <em>Sex and the City, tutto in una notte </em>– una serie di sketch scritti da Giacomo Ciarrapico ed interpretati da Claudia Gerini e Fabio Troiano.</p>
+<p><em>Screwdriver</em>, cortometraggio scritto da Massimo Piesco, è un ritorno alla black comedy: <em>quattro donne e un morto nell’Italia del boom economico</em>. Il film, prodotto da Gianfilippo Napolitano di Movie&amp;Arts in collaborazione con Marco Crepaldi di MC Communication &amp; Video Production e con White Light, vince a “Cortinametraggio” il premio come miglior corto e si aggiudica il terzo posto a “Corto d’autore”, concorso riservato agli autori S.I.A.E. che lo premia anche per la sceneggiatura e per la miglior interpretazione femminile (tutto il cast).</p>
+<p>Nel 2010 dirige nuovamente <em>Luca e Paolo </em>in due web series prodotte da Beppe Caschetto (ITC) per Vodafone: <em>Panetteria Maiello </em>e <em>Un minuto e qualcosa</em>, una sorta di parodia della serie televisiva 24. Le due serie sono firmate da Martino Clericetti, Lorenzo De Marinis e Matteo Levati.<br> Maurizio Crozza ed il figlio Giovanni Crozza Signoris sono invece i protagonisti di <em>Soltanto uno scherzo</em>, cortometraggio tratto da un racconto di Antonio Amore vincitore del premio letterario Adriano Paganini, adattato da Francesco Pasqua e prodotto da Movie&amp;Arts in collaborazione con l’Istituto Cinematografico Michelangelo Antonioni (dove Croci era docente) e dal Consultorio per la famiglia-Onlus. Il film partecipa al GIFFONI Film Festival e al Roma Indipendent Film Festival e vince il premio “Best Short” al Festival Internazionale di Manhattan (IFFM) 2012.</p>
+<p>Il 2012 è anche l’anno di <em>Countdown</em>, corto scritto con Francesco Pasqua ed interpretato da Carla Signoris e Ambra Angiolini. Le due attrici si aggiudicano il Nastro D’Argento 2012 per la miglior interpretazione femminile. Nel 2013 dirige due nuovi cortometraggi: <em>Ladiesroom </em>e <em>La fuga</em>. Ambra Angiolini recita nella commedia <em>Ladiesroom</em>, scritta da Matteo B. Bianchi ed interpretata da Lucia Ocone, Grazia Schiavo e Corrado Fortuna. <em>La fuga </em>è un dramma carcerario interpretato da Lunetta Savino e da Alessandro Roja. Il corto, scritto da Fabiana De Bellis e da Cinzia Villari, è prodotto da Federico Ferrante (Zerosix Productions) e da Gianfilippo Napolitano (Movie &amp; Arts). <em>La fuga </em>si è aggiudicato due Nastri d’argento per le interpretazioni di Lunetta Savino e Alessandro Roja. Nel 2014 firma il programma per Sky Arte Camerini, di Marco Baliani e Barbara Frigerio, in cui attori come Stefano Accorsi, Francesco Favino e Valerio Mastandrea aprono le porte dei loro camerini mostrando il processo di trasformazione da attore a personaggio. Nel 2015 gira il cortometraggio <em>Era bellissima</em>, con Ambra Angiolini e Corrado Fortuna. Il primo lungometraggio è una commedia romantica dal titolo <em>Poli opposti</em>, prodotto da Rodeo Drive e Rai Cinema, con Sarah Felberbaum nei panni di un avvocato divorziata e Luca Argentero, in quelli di un terapista di coppia. Esce nelle sale ad ottobre del 2015. Nel 2016 esce il secondo lungometraggio, <em>Al posto tuo</em>, interpretato da Ambra Angiolini, Luca Argentero, Serena Rossi e Stefano Fresi, storia di due direttori creativi di un’azienda costretti a scambiarsi le vite per conquistare l’unico posto disponibile nella nuova società. Nel 2017 viene distribuito il terzo lungometraggio, prodotto da Notorious Pictures, <em>La verità, vi spiego, sull’amore</em>, con Ambra Angiolini, Carolina Crescentini, Massimo Poggio, Edoardo Pesce e Giuliana De Sio. Tratta dal libro omonimo e dal blog di Enrica Tesio Tiasmo, la commedia racconta la difficoltà di superare il trauma di una separazione.</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="made-in-italy-scuole-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Made in italy – scuole</h2>
+            <div class="archivio-testo"><h3><em>Domande/domani</em></h3>
+<p>di Paolo Castelli</p>
+<p><em>Il vero problema dell’attuale stato della nostra civiltà è che abbiamo smesso di farci delle domande</em><br> <strong>Zygmunt Bauman</strong></p>
+<p><em>Vivi le domande ora. Forse poi, in qualche giorno lontano nel futuro, inizierai gradualmente, senza neppure accorgertene, a vivere, a tuo modo, nella risposta</em><br> <strong>Rainer Maria Rilke</strong></p>
+<p><em>Quando pensi di avere tutte le risposte, la vita ti cambia tutte le domande</em><br> <strong>Charlie Brown</strong></p>
+<p><em> Un film deve essere come un sassolino in una scarpa</em><br> <strong>Lars Von Trier</strong></p>
+<p><em>Made in Italy -Scuole 2019 </em>suggerisce agli studenti e agli insegnanti sei film che indagano le realtà italiane in forma di commedia, di favola, di dramma, di tragedia (noir) ma che, soprattutto, si fanno e pongono (agli spettatori) delle domande. Domande su di noi, sulla società, sulle relazioni (inter-personali, inter-culturali, inter-generazionali), sulla famiglia, sulla scuola, sulle figure educative non parentali, sulle periferie, sull’integrazione, sulla crescita individuale e civile, sulla fede, sulla diversa-abilità, sulla povertà, sulla criminalità, sull’adolescenza, sulla giovinezzza, sul futuro…E lo fanno, in sei modi e toni diversi, attraverso la forza (drammaturgica, espressiva, simbolica, allegorica) delle forme e delle figure del linguaggio cinematografico (sguardo, spazio, luci, colori, tempo, suono….). Perché come Jean-Luc Godard fa dire a un suo personaggio (in <em>Pierrot le fou): “</em> Il cinema non è ‘le cose’, ma ciò che si trova tra le cose”.</p>
+<h3>Sei i film in programma:</h3>
+<h3>Un giorno all’improvviso</h3>
+<p>di Ciro D’Emilio</p>
+<p><strong>Parole chiave</strong>: Madre/figlio/figure non parentali/relazioni/educazione/calcio/passaggi/romanzo di formazione/futuro/periferie/dramma-turgia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=2bsvSRJpFiM" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<p>Iniziativa realizzata nell’ambito del Piano Nazionale Cinema per la Scuola promosso da MIUR e MIBAC</p>
+<h3>Troppa grazia</h3>
+<p>di Gianni Zanasi</p>
+<p><strong>Parole chiave</strong>: Visioni/apparizioni/solitudini/fede/razionalità/relazioni/precarietà/peasaggio/acqua/commedia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=8mlnI-Q46ZQ" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<h3>La prima pietra</h3>
+<p>di Rolando Ravello</p>
+<p><strong>Parole chiave</strong>: Scuola/inter-cultura/integrazione/relazioni/dialogo/scontro/micro-cosmo/ affresco/commedia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=BlpcTk8Hpb4" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<p>Iniziativa realizzata nell’ambito del Piano Nazionale Cinema per la Scuola promosso da MIUR e MIBAC</p>
+<h3>Lazzaro felice</h3>
+<p>di Alice Rohrwacher</p>
+<p><strong>Parole chiave</strong>: Comunità/società/relazioni/civiltà/campagna/città/periferie/non-luoghi/innocenza/povertà/favola/parabola</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=k5nM0w9Bq8c" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<p>Iniziativa realizzata nell’ambito del Piano Nazionale Cinema per la Scuola promosso da MIUR e MIBAC</p>
+<h3>La terra dell’abbastanza</h3>
+<p>di Damiano e Fabio D’Innocenzo</p>
+<p><strong>Parole chiave</strong>: Periferie/non-luoghi/amicizia/relazioni/romanzo di formazione/incidenti/coincidenze/passaggi/destini/fragilità/criminalità/noir/dramma-turgia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=a_xbNOXb-vg" target="_blank" rel="noopener">&#9654; Guarda il video</a></p>
+<p>Iniziativa realizzata nell’ambito del Piano Nazionale Cinema per la Scuola promosso da MIUR e MIBAC</p>
+<h3>Quanto basta</h3>
+<p>di Francesco Falaschi</p>
+<p><strong>Parole chiave</strong>: Diversa-abilità/ri-abilitazione/carcere/cucina/viaggio/relazioni/leggerezza/auto-stima/commedia</p>
+<p class="archivio-video"><a href="https://www.youtube.com/watch?v=-LajFV5brJQ" target="_blank" rel="noopener">&#9654; Guarda il video</a></p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="anteprime-baff-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Anteprime baff</h2>
+            <details class="archivio-details"><summary>Mostra anteprime baff</summary>
+<div class="archivio-testo"><div class="archivio-foto"><figure><a href="images/archivio/2019/03/drive-me-home.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/drive-me-home-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>DRIVE ME HOME</h3>
+<p><strong>REGIA</strong>: Simone Catania<br> <strong>con</strong>: Con Vinicio Marchioni, Marco D’Amore, Jennifer Ulrich, Lou Castel, Chiara Muscato, Nicola Adobati, Stephen Brian Tomasi</p>
+<p>2018/Italia/ 90’/italiano/ Inthelfilm Indyca in collaborazione con Rai Cinema, Kwassa Film</p>
+<p>Amici per la pelle, Antonio e Agostino crescono insieme in un piccolo paesino siciliano incastrato tra le montagne, sognando una vita diversa, altrove. Oggi trentenni, entrambi vivono all’estero, ma non si vedono né si sentono da anni. Quando Antonio scopre che la sua casa natia, abbandonata da anni, sta per essere venduta all’asta, decide di partire per incontrare il suo amico d’infanzia con l’intento di coinvolgerlo per non farsi portare via quella casa alla quale anche Agostino è molto legato. Le loro vite, però, sono cambiate profondamente. Vecchi conflitti e nuove rivelazioni li accompagnano in un viaggio attraverso l’Europa verso una fine inaspettata. Una storia generazionale alla ricerca di un posto che può chiamarsi casa, ovunque esso sia.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2019/03/benenonbenissimo.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/benenonbenissimo-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>BENE MA NON BENISSIMO</h3>
+<p><strong>REGIA</strong>: Francesco Mandelli<br> <strong>con</strong>: Francesca Giordano, Yan Schevchenko, Euridice Axen, Gioele Dix, Shade, Rosario Terranova, Gisella Donadoni, Maria di Biase</p>
+<p>2018 / Italia / 100′ / italiano/ Viva Productions</p>
+<p>Candida è un’adolescente paffutella e orfana di madre che vive in un piccolo paese del sud. Costretta a trasferirsi a Torino con il padre, deve affrontare la sfida dell’integrazione in una nuova città e in una nuova scuola a metà dell’anno scolastico. La sua fisicità e il marcato accento meridionale la rendono da subito oggetto di facile bullismo, come il suo nuovo inseparabile compagno di banco Jacopo, un ragazzino ricco e introverso. Ma grazie alla forza, alla positività e la battuta sempre pronta di Candida, le carte in tavola cambiano e tutti presto dovranno ricredersi e cambiare rotta.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2019/03/silence.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/silence-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>LE SILENCE DES PAPILLONS (Il silenzio delle farfalle)</h3>
+<p><strong>REGIA</strong>: Hamid Basket<br> <strong>Con</strong>: Rachid Ouali , Amine Naji , Sara Perles, Saida Baadi, Con la partecipazione di Samira El Kadiri</p>
+<p><strong>Durata</strong>: 90’<br> 2018 / Marocco Francia/90’/marocchino francese/ Marocco Movie Société Nationale de Radiodiffusion et de Télévision Centro Cinematografico Marocchino</p>
+<p>Samira, è una cantante lirica che conduce un’ intensa vita da artista. Un giorno viene trovata morta nel suo cottage sulla spiaggia. La polizia pensa ad un suicidio. Suo marito Omar, capo del dipartimento di psichiatria dell’ospedale della città, è molto scosso per la tragica morte. Si erano conosciuti tramite Sophia, un’amica di Samira. Il loro è stato amore a prima vista.</p>
+<p>Yasmine, figlia di una precedente unione di Samira ha sempre desiderato conoscere il nome di suo padre, ma sua madre non ha mai voluto rivelarglielo. Omar riprende il suo lavoro di psichiatra con coscienza e sacrificio mentre Yasmine, ancora molto disturbata, prosegue i suoi corsi alla Scuola di Belle Arti. La vita prosegue ma Jalal, un testardo agente di polizia, è incaricato di riaprire il caso dopo aver scoperto nuovi elementi. Non si tratta di un suicidio, ma di un omicidio. Jamal sospetta tutti i parenti di Samira, a cominciare da suo marito. Ma anche Omar conduce la sua personale indagine.</p>
+<p><strong><em>European Premiere</em></strong></p>
+<div class="archivio-foto"><figure><a href="images/archivio/2019/03/soledad.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/soledad-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>SOLEDAD</h3>
+<p><strong>REGIA</strong>: Agustina Macri<br> <strong>con</strong>: Vera Spinetta, Marco Leonardi, Eleonora Giovanardi, Giorgio Colangeli, Maurizio Lombardi, Marco Cocci, Tatiana Lepore, Viola Sartoretto, Fausta Cabra, Fabiana Garcìa Lago, Bruna Rossi, Florencia Dyszel, Mario Zucca</p>
+<p>2018 / Italia Argentina / 100′ /v.o italiano spagnolo st. inglese / 39FILMS e Cinema 7</p>
+<p>Soledad Rosas nel 1997 quando lascia l’Argentina ha 23 anni. Da Buenos Aires arriva a Torino dove incontra Edoardo Massari, attivista No Tav, di cui si innamora. Il 5 marzo 1998 i due vengono arrestati nell’ambito delle indagini della procura di Torino sugli attentati contro la costruzione della rete ferroviaria ad alta velocità in Val di Susa. Il 23 marzo Edoardo Massari, detto Baleno, si toglierà la vita in carcere e lei, Sole, l’11 luglio, nella casa dove scontava gli arresti domiciliari. Entrambi diventeranno simbolo del movimento anarchico italiano in una vicenda dai tratti ancora oscuri. Nel 2002, la Corte di Cassazione ha lasciato cadere l’accusa di sovversione e terrorismo per mancanza di prove.</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="baff-in-libreria">
+        <div class="page-section__container">
+            <h2 class="page-section__title">BAFF in libreria</h2>
+            <div class="archivio-testo"><p>Li abbiamo conosciuti per i loro ruoli davanti e dietro la macchina da presa e ora li riscopriamo come autori letterari che affidano i propri pensieri alla pagina bianca per trovare un modo nuovo di raccontare e raccontarsi, per condividere esperienze e donarci uno sguardo unico non solo sul mondo cinematografico ma anche sui suoi protagonisti. Biografie, autobiografie e studi cinefili scritti da chi il cinema l’ha vissuto in prima linea.</p>
+<p>Tornano per l’edizione 2019 le presentazioni di libri al BAFF. Tre gli appuntamenti in agenda.<br> Uno con Elisabetta Invernici e Antonio Zanoletti per una chiacchierata su Valentina Cortese, una protagonista assoluta del teatro e del cinema internazionale.<br> L’altro con Rocco Moccagatta per parlare dei fratelli Vanzina che, con il loro cinema comico goliardico e disimpegnato, ma non privo di spunti riflessivi, hanno raccontato la nostra società degli ultimi decenni.<br> Infine uno con Neri Parenti per parlare di Paolo Villaggio a partire da un’intervista inedita, pubblicata per la prima volta in occasione del festival.</p>
+<h3><strong>VALENTINA CORTESE – 100 RITRATTI </strong></h3>
+<p><strong>Curatore</strong>: Elisabetta Invernici, Antonio Zanoletti Editore: Skira<br> <strong>Collana</strong>: Fotografia<br> <strong>Anno edizione</strong>: 2013</p>
+<p>Dallo schermo alla vita privata, Valentina Cortese ha lasciato una traccia precisa e inconfondibile, icona di stile e star internazionale, da Cinecittà a Hollywood, al Piccolo Teatro di Milano. Attraverso cento ritratti, per immagini e parole, il volume ripercorre i momenti più significativi della vita di Valentina Cortese, che offre all’obiettivo il proprio profilo di donna, il proprio sguardo magnetico, la propria anima più segreta. Sfogliando i ritratti, scattati dai più grandi fotografi di ieri e oggi, sono evidenti le svolte del personalissimo stile della diva: elegante, attento testimone della società e della moda, interprete delle generazioni che cambiano. Cento ritratti colti in altrettanti attimi della vita di un’attrice cercata dai più importanti registi teatrali e cinematografici e amata profondamente dalla gente comune che vede in lei la diva, l’artista, l’amica della porta accanto, la donna che ti sa ascoltare.</p>
+<p><strong>Incontro con Elisabetta Invernici e Antonio Zanoletti</strong></p>
+<h3><strong>CARLO &amp; ENRICO VANZINA. ARTIGIANI DEL CINEMA POPOLARE </strong></h3>
+<p><strong>Autore</strong>: Rocco Moccagatta<br> <strong>Editore</strong>: Bietti<br> <strong>Collana</strong>: I libri di Inland<br> <strong>Anno edizione</strong>: 2018</p>
+<p>Amati, odiati, mitizzati, derisi, rimpianti, insultati: Carlo ed Enrico, ovvero “I Vanzina”. Una griffe tra le più riconoscibili del cinema italiano, di sicuro una delle più prolifiche. Sapore di mare, Vacanze di Natale, Eccezzziunale…veramente, I fichissimi, Sotto il vestito niente, S.P.Q.R. 2000 e 1⁄2 anni fa, A spasso nel tempo e Il pranzo della domenica sono solo alcuni dei loro sessanta film. Figli di Steno, uno dei padri della commedia nostrana, hanno proseguito la tradizione di famiglia non disdegnando anche altri generi, dal giallo al melodramma. Per quarant’anni hanno raccontato l’Italia e gli italiani con leggerezza e acume, senza mai prendersi troppo sul serio.</p>
+<p><strong>Incontro con Rocco Moccagatta</strong></p>
+<h3><strong>KAFKA? QUI SIAMO ALL’APICE DELLA PIRAMIDE NEVROTICA </strong></h3>
+<p><strong>Autore</strong>: Paolo Villaggio<br> <strong>Editore</strong>: De Piante Editore<br> <strong>Anno edizione</strong>: 2019<br> Un’intervista inedita a Paolo Villaggio che la casa editrice De Piante Editore presenterà in anteprima in occasione del BAFF.</p>
+<p><strong>Incontro con Neri Parenti </strong></p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/carlo-lizzani.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/carlo-lizzani-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Carlo Lizzani</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/silviomuccino-pupiavati.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/silviomuccino-pupiavati-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Pupi Avati e Silvio Muccino</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/paolo-taviani-e-celeste-colombo2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/paolo-taviani-e-celeste-colombo2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Paolo Taviani con Celeste Colombo</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/micheal-madsenok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/micheal-madsenok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Michael Madsen</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/gianni-canova.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/gianni-canova-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Gianni Canova</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2015/03/vittorio-giacci.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2015/03/vittorio-giacci-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Vittorio Giacci</p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="baff-con-france-odeon">
+        <div class="page-section__container">
+            <h2 class="page-section__title">BAFF con France Odeon</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2019/03/4436150.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/4436150-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>A CAUSE DES FILLES…ET DES GARÇONS!?</h3>
+<p><strong>REGIA</strong>: Pascal Thomas<br> <strong>con</strong>: José Garcia, Marie-Josée Croze Audrey Fleurot</p>
+<p>2019 / Francia / 100′ / francese / Paradis Films</p>
+<p>Un neo-marito, appena conclusa la cerimonia nuziale in chiesa, scappa con l’amante, lasciando sbigottiti sposina e invitati che in attesa di un suo probabile ritorno si rassegnano a festeggiare il pranzo, già pagato e, loro malgrado, si trovano a evocare alcune loro bizzarre esperienze amorose…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2019/03/locandina.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2019/03/locandina-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>COMME DES GARÇONS</h3>
+<p><strong>REGIA</strong>: Julien Hallard<br> <strong>Con</strong>: con Max Boublil, Vanessa Guide, Bruno Lochet, Carole Franck, Delphine Baril</p>
+<p>2018/Francia/90’/francese/ Mars Films</p>
+<p>Gli animi sono inquieti a Reims, nel 1969, quando la squadra di calcio locale retrocede nella Serie B francese. Un battibecco con il presidente del club costa una punizione a Paul, scanzonato reporter del quotidiano <em>Le Champenois</em>, a cui viene assegnata l’organizzazione di un evento per la fiera del giornale. Amante della provocazione, Paul raccoglie l’idea della segretaria Emmanuelle di un match amichevole di calcio femminile, un concetto inedito che in città incontra resistenze a ogni livello, dai mariti a casa fino ai più alti vertici della federazione sportiva. Ma per Paul ogni “no” è una sfida di arte seduttiva, e per Emmanuelle ogni “sì” una conquista da ottenere sul campo, indossando i tacchetti in prima persona e guidando un gruppo di ragazze, mamme e casalinghe alla scoperta di un’identità di squadra.</p>
+        </div>
+    </section>
+    <section class="page-section" id="documentari-istituto-antonioni">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Documentari dell’Istituto Antonioni</h2>
+            <div class="archivio-testo"><h3>I DOCUMENTARI DELL’ISTITUTO CINEMATOGRAFICO MICHELANGELO ANTONIONI</h3>
+<h3>28/2/19</h3>
+<p><strong>REGIA</strong>: Claudio De Pasqualis<br> 2019 / Italia / 35′ / italiano/ Istituto Cinematografico Michelangelo Antonioni</p>
+<p>Un doc sulla storica squadra di calcio Aurora Pro Patria che il 28 febbraio ha tagliato il traguardo dei 100 anni di vita e che racconta un pezzo di storia calcistica del nostro paese e un traguardo importante che consegna l’Aurora Pro Patria all’albo delle squadre più longeve del calcio italiano.</p>
+<p>Il documentario ripercorre i momenti salienti e più avvincenti di questa lunga storia grazie a preziosi materiali provenienti dall’Archivio dell’Istituto Luce, dalle Teche Rai e dall’Archivio del Pro Patria Club oltre agli archivi privati di alcuni appassionati storici della squadra bianco blu.</p>
+<h3>100 anni di Amore, Cuore e Passione</h3>
+<p><strong>REGIA</strong>: Luca Casartelli e Matteo Colombo<br> 2019 / Italia / 10′ / italiano/ Istituto Cinematografico Michelangelo Antonioni</p>
+<p>Velo Club: <em>100 anni di Amore, Cuore e Passione</em> per il ciclismo. Un documentario emozionale, che attraversa le testimonianze delle persone attive in quel periodo e degli appassionati, adattate in un racconto che ripercorre le tappe principali dal 1919 ad oggi passando per gare, atleti, luoghi e percorsi. Il tutto accompagnato dalle immagini di un ragazzo in sella ad una bici.</p>
+<h3>ITALIANI DUE VOLTE</h3>
+<p><strong>REGIA</strong>: Luca Casartelli e Gabriele Marelli<br> 2019 / Italia / 22′ / italiano/ Istituto Cinematografico Michelangelo Antonioni</p>
+<p>Attraverso materiale d’archivio (fotografico e filmato) e interviste a profughi e ad esponenti dell’Associazione Giuliani e Dalmati<em>, Italiani due volte</em> racconta le vicende che portarono all’esodo dall’Istria e dalla Dalmazia, per focalizzarsi in particolare sull’esperienza del villaggio di Borsano, che accolse i profughi all’inizio degli anni ’50, creando una vera e propria comunità, con alloggi, una scuola, esercizi commerciali e servizi.</p>
+<h3>MALPENSA 2000</h3>
+<p><strong>REGIA</strong>: Samuele Romano<br> 2018 / Italia / 12’/ italiano/ Istituto Cinematografico Michelangelo Antonioni</p>
+<p>Ci sono le immagini dei primi decolli e il racconto di quando il presidente americano John Fitzgerald Kennedy atterrò in brughiera, sequenze che mostrano l’emozione sui volti dei viaggiatori si alternano alle analisi delle ricadute sociali ed economiche: in poco più di dieci minuti si ripercorre la storia dell’Aeroporto di Milano Malpensa, nato nel 1948 come Aeroporto di Busto Arsizio per volontà dagli imprenditori della città, che volevano inserire il territorio della provincia di Varese nelle rotte aeree.</p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="baff-in-corto-2019">
+        <div class="page-section__container">
+            <h2 class="page-section__title">BAFF in corto</h2>
+            <details class="archivio-details"><summary>Mostra baff in corto</summary>
+<div class="archivio-testo"><h3>PRESIDENTE DI GIURIA CRISTINA DONADIO</h3>
+<h3>IN GIURIA GLI STUDENTI DELL’ISTITUTO CINEMATOGRAFICO MICHELANGELO ANTONIONI</h3>
+<h3>KRENK</h3>
+<p><strong>Regia</strong>: Tommaso Santi (14’48” – Commedia)</p>
+<p><strong>Sinossi</strong>: Un nuovo alunno sta arrivando in classe, proviene da un paese sconosciuto: Gianni è pronto ad accoglierlo, ma non si aspetta di dover fare i conti con KRENK, un essere straordinario, un extraterrestre simile a un polpo, con un occhio solo, appena arrivato da un pianeta vicino Saturno. Intelligentissimo e molto simpatico, Krenk conquista tutti, e il suo arrivo si trasforma per Gianni in un incubo. Perché alla fine KRENK è un estraneo che viene visto con curiosità o con timore e rappresenta la paura che tutti abbiamo che qualcuno possa prendere il nostro posto.</p>
+<h3>LE AVVENTURE DI MR FOOD E MRS WINE</h3>
+<p><strong>Regia</strong>: Antonio Silvestre (18’ – Commedia)<br> <strong>DISTRIBUZIONE</strong>: Associak</p>
+<p><strong>Sinossi</strong>: In un ristorante italiano a Parigi si intrecciano le vicende di un gruppo di pasticcioni capeggiati dal cuoco Giulio cesare, meglio noto come Mr Food. Una sera, l’arrivo del suo rivale, Don Vincenzo, lo chef italiano più famoso di Francia, darà inizio ad una serie di innumerevoli guai.</p>
+<h3>WALTER TREPPIEDI</h3>
+<p><strong>Regia</strong>: Elena Bouryka (15’ – Commedia, grottesco)<br> <strong>DISTRIBUZIONE</strong>: Associak</p>
+<p><strong>Sinossi</strong>: Una giornata in macchina con Walter Treppiedi: un talent manager di generici, attrici ed escort. Al suo fianco, la sua guardia del corpo sempre malata: un Rottweiler di nome Nero. La missione di Walter è quella di dire sempre la verità: la sua verità. Ma gli altri sono capaci di sentirla?</p>
+<h3>FINO ALLA FINE</h3>
+<p><strong>Regia</strong>: di Giovanni Dota (15’ – Commedia)<br> <strong>DISTRIBUZIONE</strong>: Prem1ere</p>
+<p><strong>Sinossi</strong>: uno sparo squarcia il silenzio della notte, quattro uomini fuggono dal luogo del delitto. Umberto “Si e No” infallibile killer del clan Caputo ha appena ucciso l’uomo sbagliato. Ora dovrà rendere conto al boss. Per sua sfortuna, la vittima è il nipote di Tonino O’ Infame il boss più temuto della città. Ma questo pare non essere il problema più grande: Umberto “Si e No” nasconde infatti un terribile segreto.</p>
+<h3>I-OCCUPY (2’ – Animazione)</h3>
+<p><strong>Regia</strong>: Lorenzo Lodovichi<br> <strong>DISTRIBUZIONE</strong>: Prem1ere</p>
+<p><strong>Sinossi</strong>: è in corso una manifestazione politica. A un certo punto una Molotov viene gettata ai poliziotti. È scontro. Camilla aiuta un ferito tra i manifestanti, sale sull’ambulanza, attraversa il cordone di poliziotti e scappa immediatamente per ritrovarsi di fronte a un misterioso palazzo.</p>
+<h3>SUGAR LOVE</h3>
+<p><strong>Regia</strong> Laura Lucchetti (9’ – Animazione)<br> <strong>DISTRIBUZIONE</strong>: Prem1ere</p>
+<p><strong>Sinossi</strong>: Gemma e Stefano stanno per sposarsi. Hanno desiderato a lungo questo momento. Manca pochissimo alla cerimonia e sono pieni di emozioni, paure, aspettative. Come tutti gli sposi si fanno coraggio l’un l’altro, fantasticando sul proprio futuro.</p>
+<h3>GOODBYE MARYLIN</h3>
+<p><strong>Regia</strong>: Maria Di Razza (12’ 41”- Animazione)<br> <strong>DISTRIBUZIONE</strong>: ZenMovie</p>
+<p><strong>Sinossi</strong>: Marilyn Monroe nell’estate del ’62 non ci ha lasciati, ma ha deciso di sparire dalle scene, vivendo per cinquant’anni lontana dal suo pubblico. Fino al giorno in cui una lettera la convince a rilasciare un’ultima intervista…</p>
+<h3>CLOSENESS</h3>
+<p><strong>Regia</strong>: Lorenzo Ferrante (14’- Drammatico)<br> <strong>DISTRIBUZIONE</strong>: ZenMovie</p>
+<p><strong>Sinossi</strong>: Una coppia sposata affronta il dolore per la perdita del figlio. Nel viaggio di ritorno verso casa dopo il funerale, l’uomo sente di essere lontano da sua moglie, mai come in quel momento. Cerca di colmare la distanza in ogni modo, tanto da sbagliare per entrambi.</p>
+<h3>INANIMATE</h3>
+<p><strong>Regia</strong>: Lucia Bulgheroni (8’40”- Animazione)<br> <strong>DISTRIBUZIONE</strong>: ZenMovie</p>
+<p>Sinossi: Katherine ha una vita normale, un lavoro normale, un fidanzato normale e un appartamento normale. O almeno è quello che pensa fino al momento in cui tutto comincia a caderle letteralmente a pezzi!</p>
+<h3>CLEPTOMAN</h3>
+<p><strong>Regia</strong>: Giuseppe Casapulla (5’- Commedia)</p>
+<p><strong>Sinossi</strong>: Durante un attentato terroristico una ragazza perde il suo smartphone, il quale viene prontamente rubato da un ragazzo cleptomane, anche lui in fuga. L’incauto gesto porterà a conseguenze inattese.</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="ba-film-festival-e-rai-cinema-channel-contest-per-corti-in-realta-virtuale">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Contest corti in realtà virtuale con Rai Cinema Channel</h2>
+            <div class="archivio-testo"><h3>BA FILM FESTIVAL E RAI CINEMA CHANNEL LANCIANO UN CONTEST PER CORTOMETRAGGI IN REALTÀ VIRTUALE</h3>
+<p><strong>Scroll down in order to download the English version of the contest rules and the registration form</strong></p>
+<p>Sono ammessi al concorso cortometraggi cinematografici realizzati in Virtual Reality, in versione monoscopica o stereoscopica</p>
+<p>I seguenti formati sono considerati ottimali:</p>
+<ul>
+<li>Stereoscopico: 3840×3840 30 fps h265, almeno 20 Mbs con proiezione equi rettangolare di Top /Bottom</li>
+<li>Monoscopic: 3840×3840 30 fps h265, almeno 15 Mbs con proiezione equi rettangolare.</li>
+</ul>
+<p>Tuttavia, altri formati VR saranno anche accettati, a condizione che vengano fornite proiezioni equi rettangolari nei loro formati.</p>
+<p>I lavori devono essere stati realizzati nel 2018 o 2019. La durata massima richiesta è 15 minuti.</p>
+<p>Le opere dovranno essere inviate, complete del materiale richiesto nel presente regolamento, entro e non oltre il 15 MARZO 2019.</p>
+<p>Una giuria, composta da <strong>Carlo Rodomonti</strong>, responsabile Marketing Strategico e Digital di Rai Cinema, da <strong>Gabriele Tosi</strong>, docente di Videoarte e da <strong>Anthony La Molinara</strong>, premio Oscar per gli effetti speciali di Spider-Man 2, decreterà il vincitore del premio:</p>
+<ul>
+<li>Premio BAFF Rai Cinema Channel VR: destinato al miglior cortometraggio in Realtà Virtuale, per un valore di euro 3.000 relativi all’acquisto dei diritti FREE VOD in esclusiva per il territorio italiano, per tre anni dalla data di stipula del contratto.</li>
+<li>Rai Cinema si riserva il diritto di assegnare ulteriori premi alle opere in concorso, ritenute particolarmente meritevoli.</li>
+</ul>
+<h3>ISCRIZIONE AL CONCORSO</h3>
+<p><strong>1</strong>. Il bando di concorso apre il 15 FEBBRAIO 2019.</p>
+<p><strong>2</strong>. È necessario scaricare e compilare la scheda di adesione presente sul sito di BA Film Festival (www.baff.it) e inviarla via mail insieme al presente regolamento firmato alla mail</p>
+<p><strong>3</strong>. Il video dovrà essere inviato tramite link di Youtube o Vimeo all’indirizzo</p>
+<p><strong>4</strong>. Sono ammesse al concorso opere della durata massima di 15 minuti. È richiesto che le opere siano realizzate nel 2018 o 2019.</p>
+<p><strong>5</strong>. L’autore e/o la produzione delle opere è responsabile delle autorizzazioni riguardanti musiche e immagini non originali.</p>
+<p><strong>6</strong>. Le iscrizioni al concorso termineranno il 15 MARZO 2019.</p>
+<p><strong>7</strong>. L’autore e/o la produzione autorizzano la pubblicazione dei loro dati sul sito www.baff.it e sul materiale promozionale del festival per la diffusione agli organi di stampa a fini promozionali.</p>
+<p><strong>8</strong>. L’iscrizione al concorso è gratuita.</p>
+<h3>SELEZIONE</h3>
+<p>1. Tra tutte le opere pervenute verranno selezionate quelle che parteciperanno alla fase finale del concorso con la possibilità di essere presentate, con apposita strumentazione VR, all’interno dell’edizione 2019 del BA Film Festival.</p>
+<p>2. Gli autori e/o le produzioni riceveranno comunicazione della selezione tramite e-mail.</p>
+<p>3. Gli autori e/o le produzioni dei film selezionati si impegnano ad inviare via email la scheda di adesione compilata in ogni sua parte.</p>
+<p><strong>Per info</strong>:</p>
+<h3>Regolamento del concorso “Baff VR 2019”</h3>
+<h3>Scheda di adesione del concorso “Baff VR 2019”</h3>
+<h3>Contest rules “Baff VR 2019”</h3>
+<h3>Contest registration form “Baff VR 2019”</h3></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="immagini">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Immagini</h2>
+            <div class="archivio-foto archivio-foto--strip"><figure><a href="images/archivio/2019/03/fnz-7729.webp" class="archivio-zoom" data-caption="6 Aprile 2019: serata finale — Antonio Catania"><img src="images/archivio/2019/03/fnz-7729-480.webp" alt="Antonio Catania" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/fnz-7703.webp" class="archivio-zoom" data-caption="6 Aprile 2019: serata finale — Cristina Donadio"><img src="images/archivio/2019/03/fnz-7703-480.webp" alt="Cristina Donadio" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/pnz-5596.webp" class="archivio-zoom" data-caption="6 Aprile 2019 — Omaggio a Paolo Villaggio intervengono Neri Parenti, Ugo Nespolo, Matteo Bosurgi"><img src="images/archivio/2019/03/pnz-5596-480.webp" alt="Omaggio a Paolo Villaggio intervengono Neri Parenti, Ugo Nespolo, Matteo Bosurgi" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/pnz-5619.webp" class="archivio-zoom" data-caption="6 Aprile 2019 — Neri Parenti"><img src="images/archivio/2019/03/pnz-5619-480.webp" alt="Neri Parenti" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/fnz-6965.webp" class="archivio-zoom" data-caption="5 Aprile 2019 — Scuole MADE IN ITALY / La Terra dell&#x27;Abbastanza con l&#x27;Attrice Milena MANCINI"><img src="images/archivio/2019/03/fnz-6965-480.webp" alt="Scuole MADE IN ITALY / La Terra dell&#x27;Abbastanza con l&#x27;Attrice Milena MANCINI" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/fnz-6976.webp" class="archivio-zoom" data-caption="5 Aprile 2019 — Scuole MADE IN ITALY / La Terra dell&#x27;Abbastanza con l&#x27;Attrice Milena MANCINI"><img src="images/archivio/2019/03/fnz-6976-480.webp" alt="Scuole MADE IN ITALY / La Terra dell&#x27;Abbastanza con l&#x27;Attrice Milena MANCINI" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/fnz-6649.webp" class="archivio-zoom" data-caption="4 Aprile 2019 — MONSIEUR QUITONQUE con Adalberto LOMBARDO , Costanza BONGIORNI , Enrico DI PAOLA e Davide MERAVIGLIA"><img src="images/archivio/2019/03/fnz-6649-480.webp" alt="MONSIEUR QUITONQUE con Adalberto LOMBARDO , Costanza BONGIORNI , Enrico DI PAOLA e Davide MERAVIGLIA" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/fnz-6761.webp" class="archivio-zoom" data-caption="4 Aprile 2019 — MONSIEUR QUITONQUE con Adalberto LOMBARDO , Costanza BONGIORNI , Enrico DI PAOLA e Davide MERAVIGLIA"><img src="images/archivio/2019/03/fnz-6761-480.webp" alt="MONSIEUR QUITONQUE con Adalberto LOMBARDO , Costanza BONGIORNI , Enrico DI PAOLA e Davide MERAVIGLIA" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/201photo-credit-nick-zonna.webp" class="archivio-zoom" data-caption="3 Aprile 2019 — Valerio Aprea, Celeste Colombo"><img src="images/archivio/2019/03/201photo-credit-nick-zonna-480.webp" alt="Valerio Aprea, Celeste Colombo" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/207photo-credit-nick-zonna.webp" class="archivio-zoom" data-caption="3 Aprile 2019 — Valerio Aprea, Celeste Colombo"><img src="images/archivio/2019/03/207photo-credit-nick-zonna-480.webp" alt="Valerio Aprea, Celeste Colombo" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/1915photo-credit-nick-zonna.webp" class="archivio-zoom" data-caption="2 Aprile 2019 — Ciro D&#x27;Emilio regista, Anna Foglietta attrice"><img src="images/archivio/2019/03/1915photo-credit-nick-zonna-480.webp" alt="Ciro D&#x27;Emilio regista, Anna Foglietta attrice" loading="lazy"></a></figure><figure><a href="images/archivio/2019/03/1917photo-credit-nick-zonna.webp" class="archivio-zoom" data-caption="2 Aprile 2019 — Ciro D&#x27;Emilio regista, Anna Foglietta attrice, Celeste Colombo"><img src="images/archivio/2019/03/1917photo-credit-nick-zonna-480.webp" alt="Ciro D&#x27;Emilio regista, Anna Foglietta attrice, Celeste Colombo" loading="lazy"></a></figure></div><p style="margin-top:1rem"><a class="archivio-btn" href="immagini.html#anno-2019">Tutte le 156 foto del 2019</a></p>
+        </div>
+    </section>
+    <section class="page-section" id="altre-edizioni">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Altre edizioni</h2>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2018.html">&larr; Edizione 2018</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2020.html">Edizione 2020 &rarr;</a></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
+        </div>
+    </section>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__top">
+                <div class="footer__brand">
+                    <img src="images/logo-baff.png" alt="BA Film Festival" class="footer__logo-img" loading="lazy">
+                    <p class="footer__tagline">Il cinema a Busto Arsizio</p>
+                </div>
+                <div class="footer__columns">
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Il Festival</h4>
+                        <a href="festival.html" class="footer__link">Chi siamo</a>
+                        <a href="festival.html#storia" class="footer__link">Storia</a>
+                        <a href="immagini.html" class="footer__link">Immagini</a>
+                        <a href="archivio.html" class="footer__link">Archivio edizioni</a>
+                        <a href="giuria.html" class="footer__link">Giuria</a>
+                        <a href="festival.html#trasparenza" class="footer__link">Trasparenza</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Programma</h4>
+                        <a href="programma.html" class="footer__link">Concorso Italiano</a>
+                        <a href="programma.html" class="footer__link">Concorso Internazionale</a>
+                        <a href="programma.html" class="footer__link">Eventi Speciali</a>
+                        <a href="programma.html" class="footer__link">Masterclass</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Informazioni</h4>
+                        <a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="footer__link">Biglietteria</a>
+                        <a href="accreditamenti.html" class="footer__link">Pass &amp; Accreditamenti</a>
+                        <a href="festival.html#sedi" class="footer__link">Luoghi</a>
+                        <a href="contatti.html" class="footer__link">Contatti</a>
+                        <a href="comunicati.html" class="footer__link">Comunicati stampa</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4 class="footer__col-title">Seguici</h4>
+                        <a href="https://www.facebook.com/BAFilmFestival" target="_blank" rel="noopener" class="footer__link">Facebook</a>
+                        <a href="https://www.instagram.com/bafilmfestival/" target="_blank" rel="noopener" class="footer__link">Instagram</a>
+                        <a href="https://www.youtube.com/@bafilmfestival" target="_blank" rel="noopener" class="footer__link">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2026 B.A. Film Festival — Busto Arsizio. Tutti i diritti riservati.</p>
+                <div class="footer__legal">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="cookie.html">Cookie Policy</a>
+                    <a href="note-legali.html">Note legali</a>
+                    <a href="/admin/index.html">Admin Panel</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    
+    <!-- Back to Top -->
+    <button class="back-to-top" aria-label="Torna su">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-banner__container">
+            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <div class="cookie-banner__actions">
+                <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
+                <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+    <script src="js/archivio.js"></script>
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
+      <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
+      <div class="search-overlay__panel">
+        <div class="search-overlay__header">
+          <div class="search-overlay__input-wrap">
+            <svg class="search-overlay__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" class="search-overlay__input" placeholder="Cerca nel sito..." autocomplete="off" spellcheck="false">
+          </div>
+          <button class="search-close" aria-label="Chiudi ricerca">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="search-overlay__body" id="searchResults">
+          <p class="search-overlay__hint">Digita per cercare nel sito...</p>
+        </div>
+      </div>
+    </div>
+    <script src="js/search.js"></script>
+</body>
+</html>
