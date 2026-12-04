@@ -8,74 +8,45 @@
     <link rel="stylesheet" href="css/fonts.css?v=20261204">
     <link rel="stylesheet" href="css/style.css?v=20261204">
     <style>
-    /* === HERO BIENNALE === */
-    .hero-biennale {
-        position: relative;
-        width: 100%;
-        height: 100vh;
-        overflow: hidden;
-        background-color: #0d0d0d;
+    /* === PRIMA SCHERMATA: LOCANDINA XXIV === */
+    .hero-xxiv { background: #16233f; color: #fff; margin-top: calc(var(--top-bar-height, 0px) + var(--header-height)); }
+    .hero-xxiv__inner {
+        max-width: 1200px; margin: 0 auto; padding: 2.5rem 2rem;
+        display: grid; grid-template-columns: minmax(260px, 460px) 1fr; gap: 3rem; align-items: center;
     }
-    .hero-biennale__content {
-        position: absolute;
-        bottom: 3rem;
-        left: 3rem;
-        z-index: 2;
-        max-width: 600px;
+    .hero-xxiv__poster { margin: 0; }
+    .hero-xxiv__poster img { display: block; width: 100%; height: auto; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+    .hero-xxiv__poster figcaption { font-size: 0.8rem; color: #d6dcea; margin-top: 0.6rem; }
+    .hero-xxiv__eyebrow { font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: #f2e14c; margin: 0 0 0.75rem; }
+    .hero-xxiv__title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1.05; margin: 0 0 1rem; color: #fff; }
+    .hero-xxiv__lead { font-family: 'DM Sans', sans-serif; font-size: 1.125rem; line-height: 1.6; color: #eef1f7; max-width: 34em; margin: 0 0 1.75rem; }
+    .hero-xxiv__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .hero-xxiv__btn {
+        display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem;
+        background: #cc0000; color: #fff; border: 2px solid #cc0000; border-radius: 3px; text-decoration: none;
+        font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
     }
-    .hero-biennale__eyebrow {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 0.85rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        color: #ffffff;
-        margin: 0 0 0.5rem;
+    .hero-xxiv__btn:hover { background: #a80000; border-color: #a80000; color: #fff; }
+    .hero-xxiv__btn--ghost { background: transparent; border-color: #fff; }
+    .hero-xxiv__btn--ghost:hover { background: #fff; color: #16233f; border-color: #fff; }
+    @media (max-width: 767px) {
+        .hero-xxiv { margin-top: var(--header-height); }
+        .hero-xxiv__inner { grid-template-columns: 1fr; gap: 1rem; padding: 1rem 1rem 1.75rem; }
+        .hero-xxiv__poster { width: min(62vw, 280px); margin: 0 auto; }
+        .hero-xxiv__poster figcaption { text-align: center; }
+        .hero-xxiv__title { font-size: 2rem; margin-bottom: 0.75rem; }
+        .hero-xxiv__lead { font-size: 1rem; margin-bottom: 1.25rem; }
+        .hero-xxiv__btn { flex: 1 1 100%; }
     }
-    .hero-biennale__title {
-        font-family: 'Montserrat', sans-serif;
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: 900;
-        color: #ffffff;
-        line-height: 1.05;
-        margin: 0 0 0.5rem;
-        letter-spacing: -0.01em;
-    }
-    .hero-biennale__subtitle {
-        font-family: 'DM Sans', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 400;
-        color: #ffffff;
-        margin: 0;
-        opacity: 0.9;
-    }
-    .hero-biennale__scroll {
-        position: absolute;
-        bottom: 2rem;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 2;
-        background: none;
-        border: 2px solid rgba(255,255,255,0.5);
-        border-radius: 50%;
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: border-color 0.3s;
-        padding: 0;
-    }
-    .hero-biennale__scroll:hover { border-color: #fff; }
-    .hero-biennale__scroll svg { stroke: rgba(255,255,255,0.8); }
-    @media (max-width: 768px) {
-        .hero-biennale__content {
-            left: 1.5rem;
-            bottom: 5rem;
-            right: 1.5rem;
-        }
-    }
+
+    /* === RIVEDI LA XXIV EDIZIONE === */
+    .xxiv-recap__eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cc0000; margin: 0 0 0.25rem; }
+    .xxiv-recap__text { font-size: 1.05rem; line-height: 1.65; max-width: 68ch; }
+    .xxiv-recap__links { list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .xxiv-recap__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid #cc0000; color: #cc0000; border-radius: 3px; font-weight: 700; text-decoration: none; }
+    .xxiv-recap__links a:hover { background: #cc0000; color: #fff; }
+    .xxiv-recap__next { margin-top: 1rem; padding: 1rem 1.25rem; background: #f5f5f5; border-left: 4px solid #cc0000; line-height: 1.6; }
+    .xxiv-recap__next a { color: #a80000; text-decoration: underline; }
 
     /* === QUICK NAV BAR === */
     .quicknav {
@@ -98,8 +69,8 @@
         white-space: nowrap;
     }
     .quicknav__link {
-        display: block;
-        padding: 0.9rem 1.2rem;
+        display: flex; align-items: center; min-height: 44px;
+        padding: 0 1.2rem;
         font-family: 'DM Sans', sans-serif;
         font-size: 0.75rem;
         font-weight: 500;
@@ -117,7 +88,7 @@
     }
     @media (max-width: 768px) {
         .quicknav__list { justify-content: flex-start; padding: 0 1rem; }
-        .quicknav__link { padding: 0.75rem 0.8rem; font-size: 0.7rem; }
+        .quicknav__link { padding: 0 0.8rem; font-size: 0.75rem; }
     }
 
     
@@ -240,51 +211,76 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
 
-    <!-- Hero Section (Biennale-inspired) -->
-    <section class="hero-biennale" role="img" aria-label="Locandina BAFF XXIV Edizione 2026" style="background-color:#0d0d0d;">
-        <div class="hero-biennale__content">
-            <p class="hero-biennale__eyebrow">BUSTO ARSIZIO &middot; 21-28 MARZO 2026</p>
-            <h1 class="hero-biennale__title">XXIV EDIZIONE</h1>
+    <!-- Prima schermata: locandina della XXIV edizione (illustrazione di Paolo Bacilieri) -->
+    <section class="hero-xxiv" aria-labelledby="hero-xxiv-title">
+        <div class="hero-xxiv__inner">
+            <figure class="hero-xxiv__poster">
+                <img src="images/baff-2026-locandina-xxiv-800.webp"
+                     srcset="images/baff-2026-locandina-xxiv-800.webp 800w, images/baff-2026-locandina-xxiv-1600.webp 1600w"
+                     sizes="(max-width: 767px) 92vw, 460px"
+                     width="800" height="1120" fetchpriority="high" decoding="async"
+                     alt="Locandina della XXIV edizione del B.A. Film Festival, 21-28 marzo 2026: due uomini alla guida di un taxi in una città illustrata">
+                <figcaption>Locandina 2026, illustrazione di Paolo Bacilieri</figcaption>
+            </figure>
+            <div class="hero-xxiv__text">
+                <p class="hero-xxiv__eyebrow">Busto Arsizio &middot; 21-28 marzo 2026</p>
+                <h1 class="hero-xxiv__title" id="hero-xxiv-title">Rivedi la XXIV edizione</h1>
+                <p class="hero-xxiv__lead">Il B.A. Film Festival &egrave; tornato a Busto Arsizio con la selezione ufficiale, sei masterclass, ospiti e concerti. La XXV edizione sar&agrave; annunciata presto.</p>
+                <div class="hero-xxiv__actions">
+                    <a href="#xxiv" class="hero-xxiv__btn">Rivedi la XXIV edizione</a>
+                    <a href="archivio.html" class="hero-xxiv__btn hero-xxiv__btn--ghost">Archivio edizioni</a>
+                </div>
+            </div>
         </div>
-        <button class="hero-biennale__scroll" aria-label="Scorri in basso" onclick="this.parentElement.nextElementSibling.scrollIntoView({behavior:'smooth'})">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
     </section>
 
     <!-- Quick Navigation Bar (Biennale-style) -->
-    <nav class="quicknav">
+    <nav class="quicknav" aria-label="Scorciatoie">
         <ul class="quicknav__list">
-            <li><a href="selezione.html" class="quicknav__link">Iscrizioni Opere</a></li>
-            <li class="quicknav__sep">|</li>
-            <li><a href="https://oooh.events/evento/?search=Busto+arsizio&advanced_search_lat=45.4754304&advanced_search_lng=9.1979776" target="_blank" rel="noopener noreferrer" class="quicknav__link">Biglietti</a></li>
-            <li class="quicknav__sep">|</li>
-            <li><a href="accreditamenti.html" class="quicknav__link">Accrediti</a></li>
-            <li class="quicknav__sep">|</li>
-            <li><a href="luoghi.html" class="quicknav__link">Sedi</a></li>
-            <li class="quicknav__sep">|</li>
-            <li><a href="contatti.html#come-raggiungerci" class="quicknav__link">Come raggiungerci</a></li>
-            <li class="quicknav__sep">|</li>
+            <li><a href="#xxiv" class="quicknav__link">XXIV edizione</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
+            <li><a href="programma.html" class="quicknav__link">Programma 2026</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
+            <li><a href="ospiti.html" class="quicknav__link">Ospiti</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
+            <li><a href="archivio.html" class="quicknav__link">Archivio edizioni</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
+            <li><a href="immagini.html" class="quicknav__link">Immagini</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
+            <li><a href="rassegna-stampa.html" class="quicknav__link">Rassegna stampa</a></li>
+            <li class="quicknav__sep" aria-hidden="true">|</li>
             <li><a href="contatti.html" class="quicknav__link">Contatti</a></li>
-            <li class="quicknav__sep">|</li>
-            <li><a href="stampa.html" class="quicknav__link">Press</a></li>
         </ul>
     </nav>
 
     <!-- Announcement Banner -->
     <main id="main-content">
-    <section class="announcement" id="accreditBanner" style="display:none;position:relative;z-index:1">
-        <div class="announcement__container">
-            <div class="announcement__icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            </div>
-            <p class="announcement__text">Gli accreditamenti per la XXIV edizione del B.A. Film Festival sono aperti. <a href="accreditamenti.html">Richiedi il tuo accreditamento &rarr;</a></p>
+
+    <!-- Rivedi la XXIV edizione -->
+    <section class="page-section xxiv-recap" id="xxiv" aria-labelledby="xxiv-title">
+      <div class="page-section__container">
+        <p class="xxiv-recap__eyebrow">XXIV edizione &middot; 21-28 marzo 2026</p>
+        <h2 class="page-section__title" id="xxiv-title">Rivedi la XXIV edizione</h2>
+        <p class="xxiv-recap__text">Otto giorni a Busto Arsizio e dintorni: concorso italiano e internazionale di opere prime, Made in Italy Scuole, sei masterclass, eventi speciali, mostre e il Gran Concerto Finale del 28 marzo. Qui sotto il programma come si &egrave; svolto, gli ospiti e i materiali.</p>
+        <ul class="xxiv-recap__links">
+          <li><a href="programma.html">Programma completo</a></li>
+          <li><a href="selezione.html">Selezione ufficiale</a></li>
+          <li><a href="ospiti.html">Ospiti</a></li>
+          <li><a href="giuria.html">Giuria</a></li>
+          <li><a href="comunicati.html">Comunicati stampa</a></li>
+          <li><a href="rassegna-stampa.html">Rassegna stampa</a></li>
+        </ul>
+        <div class="xxiv-recap__next">
+          <strong>La XXV edizione sar&agrave; annunciata presto.</strong>
+          Per notizie scrivi a <a href="mailto:info@bafilmfestival.it">info@bafilmfestival.it</a> o segui il festival su Instagram e Facebook.
         </div>
+      </div>
     </section>
 
     <!-- Calendario -->
     <section class="page-section page-section--alt" id="calendario">
       <div class="page-section__container">
-        <h2 class="page-section__title">Programma</h2>
+        <h2 class="page-section__title">Il programma della XXIV edizione</h2>
 
         <div class="schedule">
             <div class="schedule__tabs">
@@ -610,7 +606,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
 
         <div class="cta-buttons" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;">
-            <a href="programma.html" class="cta-btn" style="display:inline-block;background:transparent;color:#CC0000;border:2px solid #CC0000;padding:0.85rem 2.5rem;font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;border-radius:3px;transition:all 0.2s;">Vedi il Programma Completo</a>
+            <a href="programma.html" class="cta-btn" style="display:inline-block;background:transparent;color:#CC0000;border:2px solid #CC0000;padding:0.85rem 2.5rem;font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;border-radius:3px;transition:all 0.2s;">Programma completo 2026</a>
             <a href="https://oooh.events/evento/?search=Busto+arsizio" target="_blank" rel="noopener" class="cta-btn" style="display:inline-block;background:#CC0000;color:#fff;border:2px solid #CC0000;padding:0.85rem 2.5rem;font-family:'Montserrat',sans-serif;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;border-radius:3px;transition:all 0.2s;">Acquista i Biglietti</a>
         </div>
       </div>
@@ -871,8 +867,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div style="flex:1; min-width:260px;">
                     <span style="font-family:'Montserrat',sans-serif; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.15em; color:#CC0000;">Formazione & Cultura</span>
                     <h2 style="font-family:'Montserrat',sans-serif; font-size:2.2rem; font-weight:900; color:#111; margin:0.4rem 0 1rem; line-height:1.1;">Masterclass</h2>
-                    <p style="font-family:'DM Sans',sans-serif; font-size:1rem; color:#444; line-height:1.7; max-width:520px;">6 appuntamenti con grandi autori del cinema documentario e di ricerca. Dal 21 al 27 marzo, all'Istituto Cinematografico Michelangelo Antonioni e al Cinema Fratello Sole.</p>
-                    <a href="programma.html#masterclass" style="display:inline-block; margin-top:1.5rem; background:#CC0000; color:#fff; padding:0.8rem 2rem; font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; text-decoration:none; border-radius:3px;">Scopri le Masterclass</a>
+                    <p style="font-family:'DM Sans',sans-serif; font-size:1rem; color:#444; line-height:1.7; max-width:520px;">Nella XXIV edizione, dal 21 al 27 marzo 2026, 6 appuntamenti con autori del cinema documentario e di ricerca all'Istituto Cinematografico Michelangelo Antonioni e al Cinema Fratello Sole.</p>
+                    <a href="programma.html#masterclass" style="display:inline-block; margin-top:1.5rem; background:#CC0000; color:#fff; padding:0.8rem 2rem; font-family:'Montserrat',sans-serif; font-size:0.82rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; text-decoration:none; border-radius:3px;">Le masterclass del 2026</a>
                 </div>
                 <div class="masterclass-stats" style="flex:0 0 auto; display:flex; flex-direction:column; gap:0.75rem; min-width:200px;">
                     <div style="background:#CC0000; color:#fff; border-radius:3px; padding:0.9rem 1.4rem;">
@@ -952,19 +948,26 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="editions__slider" id="editionsSlider">
                 <div class="editions__track" id="editionsTrack">
+                    <a href="edizione-2025.html" class="editions__slide">
+                        <div class="editions__slide-image">
+                            <img src="images/archivio/2025/03/manifestobaff-480.webp" alt="Manifesto della XXIII edizione, 2025" width="343" height="480" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+                        </div>
+                        <h3 class="editions__slide-title">XXIII Edizione — 2025</h3>
+                        <p class="editions__slide-text">Premio Dino Ceccuzzi a David Cronenberg; ospiti Nanni Moretti, Giuseppe Tornatore, Nino Frassica</p>
+                    </a>
                     <a href="edizione-2024.html" class="editions__slide">
                         <div class="editions__slide-image">
                             <img src="images/archivio/2024/10/baff-2024-1.webp" alt="XXII Edizione 2024" style="width:100%;height:100%;object-fit:cover">
                         </div>
                         <h3 class="editions__slide-title">XXII Edizione — 2024</h3>
-                        <p class="editions__slide-text">Ospiti: Nichetti, Tornatore, Frassica</p>
+                        <p class="editions__slide-text">Ospiti: Bertrand Bonello, Maurizio Nichetti, Dante Spinotti (Premio Dino Ceccuzzi)</p>
                     </a>
                     <a href="edizione-2023.html" class="editions__slide">
                         <div class="editions__slide-image">
                             <img src="images/archivio/2024/06/slide2023-1.webp" alt="XXI Edizione 2023" style="width:100%;height:100%;object-fit:cover">
                         </div>
                         <h3 class="editions__slide-title">XXI Edizione — 2023</h3>
-                        <p class="editions__slide-text">Ospite d'onore: Paolo Virzì</p>
+                        <p class="editions__slide-text">Ospiti: Marco Bellocchio (Premio Dino Ceccuzzi), Jerzy Skolimowski (Premio speciale)</p>
                     </a>
                     <a href="edizione-2022.html" class="editions__slide">
                         <div class="editions__slide-image">
@@ -985,14 +988,14 @@ document.addEventListener('DOMContentLoaded', function() {
                             <img src="images/archivio/2021/09/storia2020.webp" alt="XVIII Edizione 2020" style="width:100%;height:100%;object-fit:cover" loading="lazy">
                         </div>
                         <h3 class="editions__slide-title">XVIII Edizione — 2020</h3>
-                        <p class="editions__slide-text">Edizione digitale</p>
+                        <p class="editions__slide-text">Edizione ridotta in presenza (9-11 ottobre): Mogol, Claudio Bisio (Premio Dino Ceccuzzi), I Legnanesi</p>
                     </a>
                     <a href="edizione-2019.html" class="editions__slide">
                         <div class="editions__slide-image">
                             <img src="images/archivio/2021/09/fronte2019.webp" alt="XVII Edizione 2019" style="width:100%;height:100%;object-fit:cover">
                         </div>
                         <h3 class="editions__slide-title">XVII Edizione — 2019</h3>
-                        <p class="editions__slide-text">Ospite d'onore: Ferruccio Soleri</p>
+                        <p class="editions__slide-text">Ospite d'onore: Enrico Vanzina (Premio Platinum Dino Ceccuzzi)</p>
                     </a>
                     <a href="edizione-2018.html" class="editions__slide">
                         <div class="editions__slide-image">
@@ -1020,7 +1023,7 @@ document.addEventListener('DOMContentLoaded', function() {
                             <img src="images/archivio/2015/02/2015.webp" alt="XIII Edizione 2015" style="width:100%;height:100%;object-fit:cover">
                         </div>
                         <h3 class="editions__slide-title">XIII Edizione — 2015</h3>
-                        <p class="editions__slide-text">Ospite d'onore: Pupi Avati</p>
+                        <p class="editions__slide-text">Premio Platinum Dino Ceccuzzi a Sergio Castellitto; omaggio a Mario Monicelli</p>
                     </a>
                 </div>
             </div>
@@ -1043,7 +1046,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
                 <h3 class="info__title">Date</h3>
-                <p class="info__text">21 — 28 Marzo 2026<br>XXIV Edizione</p>
+                <p class="info__text">XXIV edizione: 21-28 marzo 2026<br>XXV edizione: sar&agrave; annunciata presto</p>
                 <a href="programma.html" class="info__link">Calendario completo &rarr;</a>
             </div>
             <div class="info__card">
@@ -1150,7 +1153,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <script>
     // Sticky header visibility on scroll past hero
     if (window.matchMedia('(min-width: 768px)').matches) {
-        var heroBiennale = document.querySelector('.hero-biennale');
+        var heroBiennale = document.querySelector('.hero-xxiv');
         if (heroBiennale) {
             var obs = new IntersectionObserver(function(entries) {
                 entries.forEach(function(entry) {
