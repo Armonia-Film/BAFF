@@ -27,12 +27,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenu.classList.add('is-open');
         burgerBtn.classList.add('active');
         document.body.style.overflow = 'hidden';
+        document.body.classList.add('menu-open');
     }
 
     function closeMobileMenu() {
         mobileMenu.classList.remove('is-open');
         burgerBtn.classList.remove('active');
         document.body.style.overflow = '';
+        document.body.classList.remove('menu-open');
     }
 
     if (burgerBtn && mobileMenu) {
@@ -252,6 +254,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const isEnglish = document.documentElement.lang === 'en';
 
     // Moduli (newsletter, contatti, stampa, accreditamenti): js/forms.js
+
+    // --- Video YouTube: si caricano solo al clic, dal dominio senza cookie ---
+    document.querySelectorAll('.yt-facade').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.className = 'yt-frame';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.dataset.yt) + '?autoplay=1&rel=0';
+            f.title = btn.dataset.title || 'YouTube';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            btn.replaceWith(f);
+            f.focus();
+        });
+    });
 
     // --- Cookie Banner ---
     const cookieBanner = document.getElementById('cookieBanner');

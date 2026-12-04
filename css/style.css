@@ -6898,3 +6898,33 @@ textarea:focus-visible {
 }
 .form-notice a { color: #a80000; text-decoration: underline; font-weight: 600; word-break: break-word; }
 .form-notice__mail { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ============================================
+   FASE 1 — banner cookie compatto, contrasto AA
+   ============================================ */
+.cookie-banner { padding: 0.75rem 1rem; }
+.cookie-banner__text { font-size: 0.875rem; margin: 0; }
+.cookie-banner__text a, .footer a[href$="privacy.html"], .footer a[href$="cookie.html"] { color: #ff6b6b; }
+.cookie-banner__text a:hover { color: #ffffff; }
+.cookie-banner__btn { min-height: 44px; padding: 0 1.25rem; font-size: 0.8rem; }
+@media (max-width: 768px) {
+    .cookie-banner { padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom)); }
+    .cookie-banner__container { flex-direction: row; flex-wrap: wrap; text-align: left; gap: 0.5rem 0.75rem; }
+    .cookie-banner__text { flex: 1 1 100%; min-width: 0; font-size: 0.8125rem; line-height: 1.4; }
+    .cookie-banner__actions { width: 100%; justify-content: stretch; gap: 0.5rem; }
+    .cookie-banner__btn { flex: 1; }
+}
+.mobile-menu.is-open ~ .cookie-banner, body.menu-open .cookie-banner { display: none; }
+
+/* Video YouTube: si caricano solo al clic (youtube-nocookie) */
+.yt-facade {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    width: 100%; aspect-ratio: 16 / 9; min-height: 160px; border: 0; cursor: pointer;
+    background: #111; color: #fff; font: inherit;
+}
+.yt-facade:hover, .yt-facade:focus-visible { background: #222; }
+.yt-facade__play { width: 64px; height: 44px; border-radius: 10px; background: #cc0000; position: relative; }
+.yt-facade__play::after { content: ""; position: absolute; left: 26px; top: 12px; border-style: solid; border-width: 10px 0 10px 16px; border-color: transparent transparent transparent #fff; }
+.yt-facade__label { font-weight: 700; font-size: 1rem; }
+.yt-facade__note { font-size: 0.8rem; opacity: 0.85; }
+.yt-facade + iframe, iframe.yt-frame { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; display: block; }

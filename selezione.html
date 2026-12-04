@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Selezione Ufficiale — B.A. Film Festival</title>
     <meta name="description" content="Selezione Ufficiale della XXIV Edizione del B.A. Film Festival. I film in concorso nelle sezioni Concorso Italiano, Concorso Internazionale e I Primi Passi dei Maestri.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/fonts.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/film-detail.css">
 <script>
@@ -360,7 +357,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           <div class="scuole-card">
             <div class="scuole-card__video">
-              <iframe src="https://www.youtube.com/embed/_QODnFNXYJQ" title="Orfeo - Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <button type="button" class="yt-facade" data-yt="_QODnFNXYJQ" data-title="Orfeo - Trailer" aria-label="Guarda il trailer: Orfeo - Trailer"><span class="yt-facade__play" aria-hidden="true"></span><span class="yt-facade__label">Guarda il trailer</span><span class="yt-facade__note">YouTube</span></button>
             </div>
             <div class="scuole-card__body">
               <h3 class="scuole-card__title">Orfeo</h3>
@@ -376,7 +373,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           <div class="scuole-card">
             <div class="scuole-card__video">
-              <iframe src="https://www.youtube.com/embed/oN2F4BmncP0" title="Gioia mia - Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <button type="button" class="yt-facade" data-yt="oN2F4BmncP0" data-title="Gioia mia - Trailer" aria-label="Guarda il trailer: Gioia mia - Trailer"><span class="yt-facade__play" aria-hidden="true"></span><span class="yt-facade__label">Guarda il trailer</span><span class="yt-facade__note">YouTube</span></button>
             </div>
             <div class="scuole-card__body">
               <h3 class="scuole-card__title">Gioia mia</h3>
@@ -392,7 +389,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           <div class="scuole-card">
             <div class="scuole-card__video">
-              <iframe src="https://www.youtube.com/embed/3wAMRQBxI5o" title="Tienimi presente - Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <button type="button" class="yt-facade" data-yt="3wAMRQBxI5o" data-title="Tienimi presente - Trailer" aria-label="Guarda il trailer: Tienimi presente - Trailer"><span class="yt-facade__play" aria-hidden="true"></span><span class="yt-facade__label">Guarda il trailer</span><span class="yt-facade__note">YouTube</span></button>
             </div>
             <div class="scuole-card__body">
               <h3 class="scuole-card__title">Tienimi presente</h3>
@@ -408,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
           <div class="scuole-card">
             <div class="scuole-card__video">
-              <iframe src="https://www.youtube.com/embed/ZQPSreIUCyY" title="La vita da grandi - Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <button type="button" class="yt-facade" data-yt="ZQPSreIUCyY" data-title="La vita da grandi - Trailer" aria-label="Guarda il trailer: La vita da grandi - Trailer"><span class="yt-facade__play" aria-hidden="true"></span><span class="yt-facade__label">Guarda il trailer</span><span class="yt-facade__note">YouTube</span></button>
             </div>
             <div class="scuole-card__body">
               <h3 class="scuole-card__title">La vita da grandi</h3>
@@ -665,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Cookie Banner -->
     <div class="cookie-banner" id="cookieBanner">
         <div class="cookie-banner__container">
-            <p class="cookie-banner__text">Questo sito utilizza cookie tecnici e, previo tuo consenso, cookie di profilazione per migliorare la tua esperienza di navigazione. Per saperne di pi&ugrave; consulta la nostra <a href="privacy.html">Privacy Policy</a> e la <a href="cookie.html">Cookie Policy</a>.</p>
+            <p class="cookie-banner__text">Questo sito usa solo cookie tecnici. I video di YouTube si caricano solo se li avvii tu. <a href="privacy.html">Privacy</a> e <a href="cookie.html">Cookie Policy</a>.</p>
             <div class="cookie-banner__actions">
                 <button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept">Accetta</button>
                 <button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject">Rifiuta</button>
