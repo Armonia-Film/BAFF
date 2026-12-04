@@ -766,3 +766,5 @@ main .section-title::after, main .page-section__title::after { margin-left: 0 !i
     .film-card__synopsis { margin-top: var(--s-3) !important; }
     .film-card__section { width: fit-content; }
 }
+@media (min-width: 1024px) { .testata__menu, .testata__biglietti { display: none !important; } }
+.guest-card:has(> .guest-card__image > img[style*="none"]) { grid-template-columns: minmax(0, 1fr) !important; }
