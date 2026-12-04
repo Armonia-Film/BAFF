@@ -6889,3 +6889,12 @@ textarea:focus-visible {
     font-weight: 700; text-decoration: none; border-radius: 4px; word-break: break-word; text-align: center;
 }
 .shop-vetrina__btn:hover { background: #a80000; color: #fff; }
+
+/* Avviso dei moduli (js/forms.js) */
+.form-notice:empty { display: none; }
+.form-notice {
+    margin: 0 0 1.25rem; padding: 1rem 1.25rem; border-left: 4px solid var(--color-accent);
+    background: #fff5f5; color: #1a1a1a; font-size: 1rem; line-height: 1.55;
+}
+.form-notice a { color: #a80000; text-decoration: underline; font-weight: 600; word-break: break-word; }
+.form-notice__mail { display: inline-flex; align-items: center; min-height: 44px; }

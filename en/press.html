@@ -193,8 +193,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p>We will get back to you within 48 hours.</p>
             </div>
 
-            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST" data-success="press-success" data-subject-fields="testata">
+                <input type="hidden" name="access_key" value="">
                 <input type="hidden" name="subject" value="Press Request BAFF 2026">
                 <input type="hidden" name="from_name" value="BAFF Press Area">
                 <input type="hidden" name="to" value="info@bafilmfestival.it">
@@ -320,39 +320,9 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+    <script src="../js/config.js"></script>
+    <script src="../js/forms.js"></script>
     <script src="../js/main.js"></script>
-    <script>
-    (function() {
-        var form = document.getElementById('pressForm');
-        var successMsg = document.getElementById('press-success');
-        if (!form) return;
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            var testata = form.querySelector('[name="testata"]').value;
-            form.querySelector('[name="subject"]').value = 'Richiesta Stampa BAFF 2026 - ' + testata;
-
-            var data = new FormData(form);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: data
-            }).then(function(res) {
-                return res.json();
-            }).then(function(json) {
-                if (json.success) {
-                    form.style.display = 'none';
-                    successMsg.style.display = 'block';
-                } else {
-                    alert('Submission error. Please try again later.');
-                }
-            }).catch(function() {
-                alert('Network error. Please try again later.');
-            });
-        });
-    })();
-    </script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>

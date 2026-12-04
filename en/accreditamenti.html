@@ -181,8 +181,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p>We will get back to you within 48 hours.</p>
             </div>
 
-            <form class="contact-form" id="accreditationForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+            <form class="contact-form" id="accreditationForm" action="https://api.web3forms.com/submit" method="POST" data-success="accreditation-success" data-subject-fields="nome,cognome">
+                <input type="hidden" name="access_key" value="">
                 <input type="hidden" name="subject" value="Accreditation Request BAFF 2026">
                 <input type="hidden" name="from_name" value="BAFF Accreditations">
                 <input type="hidden" name="to" value="info@bafilmfestival.it">
@@ -311,40 +311,9 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+    <script src="../js/config.js"></script>
+    <script src="../js/forms.js"></script>
     <script src="../js/main.js"></script>
-    <script>
-    (function() {
-        var form = document.getElementById('accreditationForm');
-        var successMsg = document.getElementById('accreditation-success');
-        if (!form) return;
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            var nome = form.querySelector('[name="nome"]').value;
-            var cognome = form.querySelector('[name="cognome"]').value;
-            form.querySelector('[name="subject"]').value = 'Richiesta Accreditamento BAFF 2026 - ' + nome + ' ' + cognome;
-
-            var data = new FormData(form);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: data
-            }).then(function(res) {
-                return res.json();
-            }).then(function(json) {
-                if (json.success) {
-                    form.style.display = 'none';
-                    successMsg.style.display = 'block';
-                } else {
-                    alert('Submission error. Please try again later.');
-                }
-            }).catch(function() {
-                alert('Network error. Please try again later.');
-            });
-        });
-    })();
-    </script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>

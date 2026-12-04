@@ -377,8 +377,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p>Ti risponderemo entro 48 ore.</p>
             </div>
 
-            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+            <form class="contact-form" id="pressForm" action="https://api.web3forms.com/submit" method="POST" data-success="press-success" data-subject-fields="testata">
+                <input type="hidden" name="access_key" value="">
                 <input type="hidden" name="subject" value="Richiesta Stampa BAFF 2026">
                 <input type="hidden" name="from_name" value="BAFF Area Stampa">
                 <input type="hidden" name="to" value="info@bafilmfestival.it">
@@ -505,36 +505,12 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+    <script src="js/config.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/main.js"></script>
     <script>
     (function() {
-        // Press form
-        var form = document.getElementById('pressForm');
-        var successMsg = document.getElementById('press-success');
-        if (form) {
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                var testata = form.querySelector('[name="testata"]').value;
-                form.querySelector('[name="subject"]').value = 'Richiesta Stampa BAFF 2026 - ' + testata;
-                var data = new FormData(form);
-                fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    body: data
-                }).then(function(res) {
-                    return res.json();
-                }).then(function(json) {
-                    if (json.success) {
-                        form.style.display = 'none';
-                        successMsg.style.display = 'block';
-                    } else {
-                        alert('Errore nell\'invio. Riprova pi\u00f9 tardi.');
-                    }
-                }).catch(function() {
-                    alert('Errore di rete. Riprova pi\u00f9 tardi.');
-                });
-            });
-        }
-
+        // Invio del modulo stampa: js/forms.js
         // Press filters
         var filterBtns = document.querySelectorAll('#pressFilters .gallery-filters__btn');
         var articles = document.querySelectorAll('.press-article');

@@ -251,66 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- i18n helper ---
     const isEnglish = document.documentElement.lang === 'en';
 
-    // --- Newsletter Form (Web3Forms) ---
-    const newsletterForms = document.querySelectorAll('.newsletter__form');
-
-    newsletterForms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = form.querySelector('.newsletter__input');
-            const btn = form.querySelector('.newsletter__btn');
-            const successMsg = form.parentElement.querySelector('.newsletter__success');
-
-            if (!input || !input.value || !input.validity.valid) return;
-
-            btn.disabled = true;
-            var data = new FormData(form);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: data
-            }).then(function(res) {
-                return res.json();
-            }).then(function(json) {
-                if (json.success) {
-                    form.style.display = 'none';
-                    if (successMsg) successMsg.style.display = 'block';
-                } else {
-                    btn.disabled = false;
-                    alert(isEnglish ? 'Error. Please try again later.' : 'Errore. Riprova più tardi.');
-                }
-            }).catch(function() {
-                btn.disabled = false;
-                alert(isEnglish ? 'Network error. Please try again later.' : 'Errore di rete. Riprova più tardi.');
-            });
-        });
-    });
-
-    // --- Contact Form (legacy fallback for forms without Web3Forms) ---
-    const contactForm = document.querySelector('.contact-form:not([action])');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const btn = contactForm.querySelector('.contact-form__submit');
-
-            if (contactForm.checkValidity()) {
-                const originalText = btn.textContent;
-                btn.textContent = isEnglish ? 'Message sent!' : 'Messaggio inviato!';
-                btn.style.background = '#2d6a4f';
-                btn.disabled = true;
-                contactForm.reset();
-
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                }, 3000);
-            } else {
-                contactForm.reportValidity();
-            }
-        });
-    }
+    // Moduli (newsletter, contatti, stampa, accreditamenti): js/forms.js
 
     // --- Cookie Banner ---
     const cookieBanner = document.getElementById('cookieBanner');

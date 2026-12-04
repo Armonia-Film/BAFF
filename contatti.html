@@ -214,8 +214,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p>Ti risponderemo presto.</p>
             </div>
 
-            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="WEB3FORMS_KEY">
+            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" data-success="contact-success" data-subject-fields="tipo_richiesta">
+                <input type="hidden" name="access_key" value="">
                 <input type="hidden" name="subject" value="Contatto BAFF 2026">
                 <input type="hidden" name="from_name" value="BAFF Contatti">
                 <input type="hidden" name="to" value="info@bafilmfestival.it">
@@ -386,39 +386,9 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
         </div>
     </div>
+    <script src="js/config.js"></script>
+    <script src="js/forms.js"></script>
     <script src="js/main.js"></script>
-    <script>
-    (function() {
-        var form = document.getElementById('contactForm');
-        var successMsg = document.getElementById('contact-success');
-        if (!form) return;
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            var tipo = form.querySelector('[name="tipo_richiesta"]').value;
-            form.querySelector('[name="subject"]').value = 'Contatto BAFF 2026 - ' + tipo;
-
-            var data = new FormData(form);
-
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: data
-            }).then(function(res) {
-                return res.json();
-            }).then(function(json) {
-                if (json.success) {
-                    form.style.display = 'none';
-                    successMsg.style.display = 'block';
-                } else {
-                    alert('Errore nell\'invio. Riprova pi\u00f9 tardi.');
-                }
-            }).catch(function() {
-                alert('Errore di rete. Riprova pi\u00f9 tardi.');
-            });
-        });
-    })();
-    </script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
