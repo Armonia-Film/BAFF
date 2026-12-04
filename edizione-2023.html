@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Edizione 2023 — XXI BAFF — B.A. Film Festival</title>
-    <meta name="description" content="BAFF 2023 — XXI edizione del B.A. Film Festival: Aprile 2022. Ospiti: Bille August. di Busto Arsizio: dal 2003 uno dei festival cinematografici più importanti della Lombardia, dedicato al cinema italiano e internazionale.">
+    <meta name="description" content="BAFF 2023, XXI edizione del B.A. Film Festival di Busto Arsizio (15 – 21 aprile 2023): ospiti, premiati, film e immagini dall’archivio del festival.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/archivio.css">
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('img').forEach(function(img) {
@@ -37,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
             </div>
             <div class="top-bar__right">
                 <a href="#" class="top-bar__lang active">IT</a>
-                <a href="en/edizione-2023.html" class="top-bar__lang">EN</a>
+                <a href="en/index.html" class="top-bar__lang">EN</a>
             </div>
         </div>
     </div>
@@ -87,6 +88,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <a href="festival.html" class="mobile-menu__link mobile-menu__link--sub">Il Festival</a>
                     <a href="festival.html#storia" class="mobile-menu__link mobile-menu__link--sub">Storia</a>
                     <a href="immagini.html" class="mobile-menu__link mobile-menu__link--sub">Immagini</a>
+                    <a href="archivio.html" class="mobile-menu__link mobile-menu__link--sub">Archivio edizioni</a>
                     <a href="festival.html#sedi" class="mobile-menu__link mobile-menu__link--sub">Luoghi</a>
                     <a href="festival.html#trasparenza" class="mobile-menu__link mobile-menu__link--sub">Trasparenza</a>
                 </div>
@@ -126,99 +128,450 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <main id="main-content">
-    <section class="page-hero" style="background-image: url('images/Gemini_banner_0.jpg'); background-size: cover; background-position: center;">
+    <section class="page-hero" style="background-image: url('images/Gemini_banner_2.jpg'); background-size: cover; background-position: center;">
         <div class="page-hero__topbar"></div>
         <div class="page-hero__bottombar"></div>
         <div class="page-hero__leftbar"></div>
         <div class="page-hero__content">
-            <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="index.html" class="breadcrumb__link">Home</a>
-                <span class="breadcrumb__separator">/</span>
-                <a href="storia.html" class="breadcrumb__link">Storia</a>
-                <span class="breadcrumb__separator">/</span>
-                <span class="breadcrumb__current">Edizione 2023</span>
-            </nav>
+            <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" class="breadcrumb__link">Home</a><span class="breadcrumb__separator">/</span><a href="archivio.html" class="breadcrumb__link">Archivio</a><span class="breadcrumb__separator">/</span><span class="breadcrumb__current">Edizione 2023</span></nav>
             <h1 class="page-hero__title">Edizione 2023</h1>
-            <p class="page-hero__subtitle">XXI edizione · Aprile 2022</p>
+            <p class="page-hero__subtitle">XXI edizione · 15 – 21 aprile 2023</p>
         </div>
     </section>
 
     <nav class="festival-subnav" id="edSubnav">
       <div class="festival-subnav__container">
-        <a href="#ospite_donore:_bille_august" class="festival-subnav__link">Ospite d'onore: Bille August</a><a href="#i_premiati" class="festival-subnav__link">I premiati</a><a href="#film_in_concorso" class="festival-subnav__link">Film in concorso</a><a href="#baff_in_corto" class="festival-subnav__link">Baff in Corto</a><a href="#baff_in_libreria" class="festival-subnav__link">Baff in libreria</a>
+        <a href="#ospiti" class="festival-subnav__link">Ospiti</a><a href="#edizione-2023" class="festival-subnav__link">L’edizione</a><a href="#programma-2023" class="festival-subnav__link">Programma</a><a href="#i-premiati-del-2023" class="festival-subnav__link">I premiati</a><a href="#i-film-del-2023" class="festival-subnav__link">I film</a><a href="#anteprime" class="festival-subnav__link">Anteprime</a><a href="#effetto-cinema-2023" class="festival-subnav__link">Effetto cinema</a><a href="#mare-fuori" class="festival-subnav__link">Mare fuori</a><a href="#masterclass-2023" class="festival-subnav__link">Masterclass</a><a href="#made-in-italy-scuole-2023" class="festival-subnav__link">Made in Italy Scuole</a><a href="#baff-in-corto-2023" class="festival-subnav__link">BAFF in corto</a><a href="#baff-in-libreria-2023" class="festival-subnav__link">BAFF in libreria</a><a href="#immagini" class="festival-subnav__link">Immagini</a>
       </div>
     </nav>
-
     <section class="page-section">
         <div class="page-section__container">
-            <div style="display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
-                <div>
-                    <p style="font-family:var(--font-display);font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--color-accent);margin-bottom:0.3rem">XXI Edizione</p>
+            <div class="archivio-intro">
+                
+                <div class="archivio-intro__testo">
+                    <p class="archivio-kicker">XXI Edizione</p>
                     <h2 class="page-section__title" style="margin-bottom:0.5rem">BAFF 2023</h2>
-                    <p style="font-size:0.9rem;color:var(--color-text-muted)"><strong>Aprile 2022</strong> · Busto Arsizio</p>
-                    <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--color-text-muted)">Ospiti: <strong>Bille August</strong></p>
+                    <p style="font-size:0.9rem;color:var(--color-text-muted)"><strong>15 – 21 aprile 2023</strong> · Busto Arsizio</p>
+                    <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--color-text-muted)">Ospiti: <strong>Marco Bellocchio, Jerzy Skolimowski</strong></p>
+                    <div class="storia-entry__body" style="margin-top:1rem"><div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Dino Ceccuzzi a <strong>Marco Bellocchio</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospite internazionale: <strong>Jerzy Skolimowski</strong></div><div class="storia-entry__detail"><span class="storia-entry__icon">&#127917;</span> Nuovo direttore artistico: <strong>Giulio Sangiorgio</strong></div></div>
                 </div>
             </div>
         </div>
     </section>
-
-
-    <section class="page-section" id="ospite_donore:_bille_august">
+    <section class="page-section page-section--alt" id="ospiti">
         <div class="page-section__container">
-            <h2 class="page-section__title">Ospite d'onore: Bille August</h2>
+            <h2 class="page-section__title">Ospiti</h2>
             <div class="guest-grid">
                 <div class="guest-card">
                     <div class="guest-card__image">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Bille_August_%282014%29.jpg/300px-Bille_August_%282014%29.jpg" alt="Bille August" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Marco_Bellocchio_%28Ciak_d%27oro_2012%29.jpg/300px-Marco_Bellocchio_%28Ciak_d%27oro_2012%29.jpg" alt="Marco Bellocchio" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
                     </div>
                     <div class="guest-card__body">
-                        <h3 class="guest-card__name">Bille August</h3>
-                        <span class="guest-card__role">Ospite d'onore</span>
-                        <p class="guest-card__desc">Regista danese, unico ad aver vinto due Palme d'oro a Cannes: Pelle alla conquista del mondo (1988, anche Oscar) e Con le migliori intenzioni (1992).</p>
+                        <h3 class="guest-card__name">Marco Bellocchio</h3>
+                        <span class="guest-card__role">Premio Dino Ceccuzzi all'eccellenza</span>
+                        <p class="guest-card__desc">Tra i più grandi registi italiani. Autore di I pugni in tasca, Buongiorno notte, Il traditore. Premio Dino Ceccuzzi BAFF 2023.</p>
+                    </div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-card__image">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Jerzy_Skolimowski.jpg/300px-Jerzy_Skolimowski.jpg" alt="Jerzy Skolimowski" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'">
+                    </div>
+                    <div class="guest-card__body">
+                        <h3 class="guest-card__name">Jerzy Skolimowski</h3>
+                        <span class="guest-card__role">Premio Speciale ospite internazionale</span>
+                        <p class="guest-card__desc">Regista polacco, autore di Deep End (1970) e EO (2022), Orso d'argento Berlino. Premio Speciale BAFF 2023.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
-    <section class="page-section page-section--alt" id="i_premiati">
+    <section class="page-section" id="edizione-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">L’edizione</h2>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2024/06/slide2023-1.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2024/06/slide2023-1-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2024/06/slide2023-2.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2024/06/slide2023-2-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2024/06/slide2023-3.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2024/06/slide2023-3-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2024/06/slide2023-4.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2024/06/slide2023-4-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p><a href="immagini.html#anno-2023">Immagini 2023</a></p>
+<p><a href="#programma-2023">Programma 2023</a></p>
+<h3>I NUMERI DEL FESTIVAL</h3>
+<p><strong>3</strong> film per la sezione Made in Italy (2 anteprime nazionali)<br> <strong>4</strong> documentari per la sezione Effetto Cinema<br> <strong>5</strong> sale cinematografiche<br> <strong>4</strong> film per la sezione Made in Italy – Scuole<br> <strong>18</strong> premi assegnati<br> <strong>3</strong> Masterclass per gli studenti<br> <strong>2</strong> incontri BAFF in libreria<br> <strong>1</strong> serate speciali con ospite internazionale<br> <strong>3</strong> serate speciali con dialoghi e proiezioni con ospiti<br> <strong>1</strong> Focus serie tv<br> <strong>1</strong> rassegna corti in collaborazione con FICE<br> <strong>3</strong> appuntamenti Baff in Corto proiezione dei 12 finalisti</p>
+<h3>OSPITI</h3>
+<p>Jerzy Skolimowski<br> Marco Bellocchio<br> Simona Ventura<br> Giovanni Terzi<br> Barbara Ronchi<br> Francesco Di Leva<br> Sydney Sibilia<br> Anna Praderio<br> Luca Lucini<br> Andrea Pennacchi<br> Davide Ferrario<br> Lucrezia Guidone</p>
+<h3>OSPITI</h3>
+<p>Domenico Cuomo<br> Vincenzo Ferrera<br> Clara Soccini<br> Andrea Bosca<br> Pilar Fogliati<br> Paolo Jannacci<br> Enzo Gentile<br> Marco Lavezzi<br> Luca Pollini<br> Sarah Maestri<br> Luca Beatrice<br> Luigi Mascheroni</p>
+<h3>I PREMIATI NELL’EDIZIONE 2023</h3>
+<h3>Premio Baff 2023 Platinum Dino Ceccuzzi all’eccellenza cinematografica</h3>
+<p>Marco Bellocchio</p>
+<p>Premio Speciale Baff 2023 ospite internazionale a <strong>Jerzy Skolimowski</strong></p>
+<p>Premio BAFF 2023 – Città di Busto Arsizio – Miglior Film a<strong><em>“</em>Mixed by Erri<em>” </em>di Sydney Sibilia</strong></p>
+<p>Premio Baff 2023 – Carlo Lizzani – Miglior Sceneggiatura a <strong>“L’Ombra del giorno”</strong> scritto da<strong> Annick Emdin, Giuseppe Piccioni </strong>e<strong> Gualtiero Rosella </strong>per la regia diGiuseppe Piccioni</p>
+<p>Premio Baff 2023 Miglior attrice a <strong>Barbara Ronchi</strong></p>
+<p>Premio Baff 2023 Miglior opera prima a<strong> “Romantiche” di Pilar Fogliati </strong></p>
+<p>Premio Baff 2023 – Miglior attore a <strong>Francesco di Leva</strong></p>
+<p>Premio speciale Baff 2023 per il documentario a <strong>“Pier Paolo Pasolini, una visione nuova”</strong> di Giancarlo Scarchilli</p>
+<p>Premio Bianchi Industrial al miglior artista internazionale in Italia a <strong>Jun Ichikawa</strong></p>
+<p>Premio speciale Chimitex Baff 2023 a <strong>Andrea Bosca</strong></p>
+<p>Premio Speciale Baff 2023 dell’Istituto Cinematografico Michelangelo Antonioni al <strong>cast di “Mare Fuori”</strong></p>
+<p>Premio BAFF 2023 – B.A. Film Commission alla <strong>Friuli Venezia Giulia Film Commission</strong>, presieduta da Chiara Valenti Omero</p>
+<p>Premio BAFF 2023 – RETI Innovazione e Sostenibilità è andato a <strong>Diabolik – Ginko all’attacco! </strong>dei Manetti Bros</p>
+<p>Premio Lello Bersani 2023 dei Giornalisti Cinematografici (SNGCI) ad <strong>Anna Praderio</strong></p>
+<p>Premio Speciale BAFF 2023 Per i Costumi di “Chiara” di Susanna Nicchiarelli a <strong>Massimo Cantini Parrini</strong></p>
+<p>Premio BAFF 2023 – Made in Italy Scuole a <strong>“Piano Piano” di Nicola Prosatore</strong></p>
+<p>Premio BAFF in Corto 2023 ex aequo a <strong>“Ballatoio n.5” di Chiara De Angelis</strong> e<strong> “Ieri” di Edoardo Paganelli</strong></p>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="programma-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Programma</h2>
+            <details class="archivio-details"><summary>Mostra programma</summary>
+<div class="archivio-testo"><p><strong>Ingresso agli eventi almeno 30 minuti prima</strong> dall’orario di inizio</p>
+<h3>Sabato 15 aprile</h3>
+<p><strong>10.00 </strong>e<strong> 11:30</strong><br> <strong>Visita guidata</strong><br> <em>L’arte a Busto Arsizio<br> </em><a href="https://www.eventbrite.it/e/biglietti-visita-la-galleria-darte-in-campus-reti-602461186627?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<p>Campus Reti, Busto Arsizio</p>
+<p><strong>dalle 15:00 alle 18:00</strong><br> <strong>Mostra fotografica</strong><br> <em>Guardando ai ‘70. Un importante decennio del passato visto dal cinema italiano contemporaneo</em></p>
+<p>A&amp;A Studio Legale, Busto Arsizio</p>
+<p><strong>18:00</strong><br> <strong>Proiezione</strong><br> <em>Pop Screen</em> (52’ Italia, 2022) di Luca Beatrice e Luigi Mascheroni.<br> Ospiti Luca Beatrice e Luigi Mascheroni (autori)<br> <a href="https://www.eventbrite.it/e/biglietti-pop-screen-larte-nel-cinema-italiano-degli-anni-sessanta-e-settanta-60?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<p>Campus Reti, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Serata di inaugurazione BAFF 2023<br> </strong></p>
+<p>Incontro con Jerzy Skolimowski, Francesco Di Leva e la madrina Lucrezia Guidone</p>
+<p><a href="https://www.eventbrite.it/e/biglietti-serata-di-inaugurazione-baff-2023-skolimowski-guidone-di-leva-618106060867" target="_blank" rel="noopener">Prenota con Eventbrite</a></p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<h3>Domenica 16 aprile</h3>
+<p><strong>dalle 15:00 alle 18:00</strong><br> <strong>Mostra fotografica</strong><br> <em>Guardando ai ‘70. Un importante decennio del passato visto dal cinema italiano contemporaneo</em></p>
+<p>A&amp;A Studio Legale, Busto Arsizio</p>
+<p><strong>16:00</strong><br> <em>Giochiamo al cinema</em> con Luca Borsa</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>17:00</strong><br> <strong>Baff in Libreria</strong><br> <em>Stringimi a te</em> di Sarah Maestri<br> Laura Delli Colli dialoga con Sarah Maestri</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Baff – Serie tv</strong><br> Incontro con il cast di <em>Mare Fuori</em><br> Ospiti Lucrezia Guidone, Domenico Cuomo, Clara Soccini, Vincenzo Ferrera (attori)</p>
+<p><a href="https://www.eventbrite.it/e/biglietti-incontro-con-il-cast-di-mare-fuori-evento-in-streaming-616485975147" target="_blank" rel="noopener">Prenota la diretta streaming con Eventbrite</a></p>
+<p>Cinelandia, Busto Arsizio</p>
+<h3>Lunedì 17 aprile</h3>
+<p><strong>10:30</strong><br> <strong>Evento per le scuole</strong><br> <em>Prevenire le molestie sui luoghi di lavoro</em> a cura di Gruppo Terziario Donna e Confcommercio</p>
+<p>Teatro Sociale Delia Cajelli, Busto Arsizio</p>
+<p><strong>16:30</strong><br> <strong>BaffinCorto</strong><br> Proiezione dei cortometraggi finalisti al concorso</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong><br> <strong>Proiezione</strong><br> <em>Il presente del passato</em> (100’ Italia, 2022) di Clemente Pollastro e Arnaldo Boniello da un’idea di Rossella Panaro</p>
+<p>Molini Marzoli, Sala Tramogge, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Effetto cinema – Ritratti</strong><br> <em>Marco inedito: dagli ultimi cento giorni di Marco Pannella</em> di Simona Ventura.<br> Ospite Simona Ventura (regista) e Giovanni Terzi (autore)</p>
+<p>Cinelandia, Busto Arsizio</p>
+<h3>Martedì 18 aprile</h3>
+<p><strong>9</strong><strong>:00</strong><br> <strong>Made in Italy Scuole</strong><br> <em>Le voci sole</em> (80’ Italia, 2022) di Marco Scotuzzi, Andrea Brusa<br> Ospiti Marco Scotuzzi e Andrea Brusa (registi)</p>
+<p>Cinema San Giovanni Bosco, Busto Arsizio</p>
+<p><strong>14:30</strong><br> <strong>Masterclass</strong><br> Francesco Grisi EDI Effetti Digitali Italiani<br> <a href="https://www.eventbrite.it/e/biglietti-masterclass-cinema-ed-effetti-digitali-con-francesco-grisi-604665239007?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<p>Campus Reti, Busto Arsizio</p>
+<p><strong>16:30</strong><br> <strong>Cortometraggi FICE</strong></p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong><br> <strong>Convegno</strong><br> <em>L’Amministrazione di Sostegno: dal cinema, al resto dell’Italia</em><br> Ospiti Nicoletta Guerrero (magistrato), Paolo Masciocchi (avvocato), Francesco Comelli (psichiatra e psicanalista)</p>
+<p>Palazzo Cicogna, Busto Arsizio</p>
+<p><strong>20:30</strong><br> <strong>Made in Italy – Film</strong><br> <em>Chiara</em> (106’ Italia, 2022) di Susanna Nicchiarelli – Presentazione Festival del Cinema Nuovo<br> Ospiti Don Davide Milani (pres. della Fondazione ente dello spettacolo, Luigi Colombo (pres. Festival del Cinema Nuovo), Massimo Cantini Parrini (costumista)</p>
+<p>Cinema San Giovanni Bosco, Busto Arsizio</p>
+<h3>Mercoledì 19 aprile</h3>
+<p><strong>9</strong><strong>:00</strong><br> <strong>Made in Italy Scuole</strong><br> <em>Brado</em> (117’ Italia, 2022) di Kim Rossi Stuart<br> Ospite Viola Sofia Betti (attrice)</p>
+<p>Cinema Teatro Manzoni, Busto Arsizio</p>
+<p><strong>15:00</strong><br> <strong>Masterclass</strong><br> <em>Videoclip musicali</em> con Marco Salom</p>
+<p>Villa Calcaterra Istituto Antonioni, Busto Arsizio</p>
+<p><strong>16:30</strong><br> <strong>BaffInCorto</strong><br> Proiezione dei cortometraggi finalisti in concorso</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong><br> <strong>Presentazione del libro</strong><br> <em>E la vita bussò</em> di Luca Pollini<br> Ospiti Luca Pollini (autore) e Mario Lavezzi (compositore)<br> <a href="https://www.eventbrite.it/e/biglietti-e-la-vita-busso-mario-lavezzi-racconta-cinquantanni-di-musica-60?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<p>Campus Reti, Busto Arsizio</p>
+<p><strong>20:30</strong><br> <strong>Anteprima</strong><br> <em>L’innamorato, l’arabo e la passeggiatrice</em> (100’ Francia, 2022) di Alain Guiraudie<br> Ospite Iliès Kadri (attore)</p>
+<p>Sala Ratti, Legnano</p>
+<p><strong>21:15</strong><br> <strong>Effetto cinema – Ritratti</strong><br> <em>Umberto Eco – la biblioteca del mondo</em> (80’ Italia, 2022) di Davide Ferrario<br> Ospite Davide Ferrario (regista)</p>
+<p><strong>Avvistamenti – Istituto Antonioni<br> </strong>Teaser Trailer di <em>Quello che gli altri non vedono</em> di Federica Crippa (Cactus Production)<br> <em>Memoria di un dolore</em> di Ciro Tomaiuoli (Armonia Film)</p>
+<p>Cinema Manzoni, Busto Arsizio</p>
+<h3>Giovedì 20 aprile</h3>
+<p><strong>9</strong><strong>:00</strong><br> <strong>Made in Italy Scuole</strong><br> <em>Piano Piano </em>(84’ Italia, 2022) di Nicola Prosatore<br> Ospiti Nicola Prosatore (regista) e Antonia Truppo (attrice)</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p><strong>16:30</strong><br> <strong>Cortometraggi FICE</strong></p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>18:00</strong><br> <strong>BAFF in libreria</strong><br> <em>Ecco tutto qui</em> di Paolo Jannacci ed Enzo Gentile<br> Ospiti Paolo Jannacci ed Enzo Gentile (autori)</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Made in Italy – Anteprime</strong><br> <em>Le mie ragazze di carta</em> (101’ Italia, 2022) di Luca Lucini<br> Ospiti Luca Lucini (regista), Andrea Pennacchi e Alvise Marascalchi (attori)</p>
+<p>Cinema Fratello Sole, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Effetto cinema – Ritratti</strong><br> <em>Souvenir D’Italie</em> di Giorgio Verdelli<br> Ospiti Giorgio Verdelli (regista), Paolo Jannacci</p>
+<p>Sala Ratti, Legnano</p>
+<h3>Venerdì 21 aprile</h3>
+<p><strong>9</strong><strong>:00</strong><br> <strong>Made in Italy Scuole</strong><br> <em>L’ombra del giorno</em> (129’ Italia, 2022) di Giuseppe Piccioni<br> Ospite Gualtiero Rosella (sceneggiatore)</p>
+<p>Cinema Lux, Busto Arsizio</p>
+<p><strong>15:30</strong><br> <strong>Effetto cinema – Ritratti</strong><br> <em>Pier Paolo Pasolini – Una visione nuova</em> (72’ Italia, 2022) di Giancarlo Scarchilli<br> a seguire<br> <strong>Masterclass</strong><br> Giancarlo Scarchilli (regista e sceneggiatore) e Laura Delli Colli (intervistatrice)</p>
+<p>Villa Calcaterra Istituto Antonioni, Busto Arsizio</p>
+<p><strong>16:00</strong><br> <strong>BaffInCorto</strong><br> Proiezione dei cortometraggi finalisti in concorso</p>
+<p>Spazio Festival, Busto Arsizio</p>
+<p><strong>21:00</strong><br> <strong>Serata di chiusura</strong></p>
+<p><a href="https://www.eventbrite.it/e/biglietti-serata-finale-baff-2023-con-ospiti-e-premiazione-incontro-con-bellocchio-612256875797" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<p>Cinema Lux, Busto Arsizio</p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="i-premiati-del-2023">
         <div class="page-section__container">
             <h2 class="page-section__title">I premiati</h2>
-            <div class="page-section__content">
-                <p>I VINCITORI DEL BAFF 2022 Premio Dino Ceccuzzi all’eccellenza cinematografica Bille August Premio BAFF2022 - Città di Busto Arsizio al Miglior Film va ad Ariaferma di Leonardo di Costanzo Premio BAFF2022 - Miglior Sceneggiatura va ad Ariaferma di Leonardo di Costanzo Premio Baff 2022 Miglior attrice di serie TV a Milena Mancini Premio Baff 2022 Miglior attrice esordiente Lina Siciliano Premio Baff 2022 Miglior opera prima Una Femmina di Francesco Costabile Premio Baff 2022 Miglior attore Giorgio Tirabassi Premio speciale Baff 2022 Miglior documentario La voglia matta di vivere di Ricky Tognazzi Premio speciale Baff 2022 Vittorio Storaro Premio speciale Baff 2022 Anthony La Molinara Premio Speciale Baff 2022 Riccardo Rossi Premio Speciale Baff 2022 Franco Nero Premio Baff 2022 Made in Italy</p>
-            </div>
+            <div class="archivio-testo"><h3>I premiati del BAFF 2023</h3>
+<ul>
+<li>Premio Dino Ceccuzzi all’eccellenza cinematografica a <strong>Marco Bellocchio</strong></li>
+<li>Premio Speciale Baff 2023 ospite internazionale a <strong>Jerzy Skolimowski</strong></li>
+<li>Premio BAFF 2023 – Città di Busto Arsizio – Miglior Film a<strong><em>“</em>Mixed by Erri<em>” </em>di Sydney Sibilia</strong></li>
+<li>Premio Baff 2023 – Carlo Lizzani – Miglior Sceneggiatura a <strong>“L’Ombra del giorno”</strong> scritto da<strong> Annick Emdin, Giuseppe Piccioni </strong>e<strong> Gualtiero Rosella </strong>per la regia diGiuseppe Piccioni</li>
+<li>Premio Baff 2023 Miglior attrice a <strong>Barbara Ronchi</strong></li>
+<li>Premio Baff 2023 Miglior opera prima a<strong> “Romantiche” di Pilar Fogliati </strong></li>
+<li>Premio Baff 2023 – Miglior attore a <strong>Francesco di Leva</strong></li>
+<li>Premio speciale Baff 2023 per il documentario a <strong>“Pier Paolo Pasolini, una visione nuova”</strong> di Giancarlo Scarchilli</li>
+<li>Premio Bianchi Industrial al miglior artista internazionale in Italia a <strong>Jun Ichikawa</strong></li>
+<li>Premio speciale Chimitex Baff 2023 a <strong>Andrea Bosca</strong></li>
+<li>Premio Speciale Baff 2023 dell’Istituto Cinematografico Michelangelo Antonioni al <strong>cast di “Mare Fuori”</strong></li>
+<li>Premio BAFF 2023 – B.A. Film Commission alla <strong>Friuli Venezia Giulia Film Commission</strong>, presieduta da Chiara Valenti Omero</li>
+<li>Premio BAFF 2023 – RETI Innovazione e Sostenibilità è andato a <strong>Diabolik – Ginko all’attacco! </strong>dei Manetti Bros</li>
+<li>Premio Lello Bersani 2023 dei Giornalisti Cinematografici (SNGCI) ad <strong>Anna Praderio</strong></li>
+<li>Premio Speciale BAFF 2023 Per i Costumi di “Chiara” di Susanna Nicchiarelli a <strong>Massimo Cantini Parrini</strong></li>
+<li>Premio BAFF 2023 – Made in Italy Scuole a <strong>“Piano Piano” di Nicola Prosatore</strong></li>
+<li>Premio BAFF in Corto 2023 ex aequo a <strong>“Ballatoio n.5” di Chiara De Angelis</strong> e<strong> “Ieri” di Edoardo Paganelli</strong></li>
+</ul>
+<div class="archivio-foto archivio-foto--strip"><figure><a href="images/archivio/2023/04/ms-00496.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00496-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00473.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00473-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00462.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00462-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00458.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00458-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00537.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00537-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/sm-02859.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/sm-02859-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/sm-02583.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/sm-02583-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/mik01374-post.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/mik01374-post-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/sm-00245.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/sm-00245-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-08161.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-08161-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-08179.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-08179-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-08141.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-08141-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-09784.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-09784-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00484.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00484-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/ms-00510.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ms-00510-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure><figure><a href="images/archivio/2023/04/sm-00102.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/sm-00102-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div></div>
         </div>
     </section>
-
-    <section class="page-section" id="film_in_concorso">
+    <section class="page-section page-section--alt" id="i-film-del-2023">
         <div class="page-section__container">
-            <h2 class="page-section__title">Film in concorso</h2>
-            <div class="page-section__content">
-                <p>I FILM DEL 2022 L’apprendistato di Davide Maldi (84’ Italia, 2019) [fusion_tagline_box backgroundcolor="#ffffff" shadow="no" shadowopacity="0.1" border="0px" bordercolor="#ec1c24" highlightposition="left" content_alignment="left" link="" linktarget="_self" modal="" button_size="" button_shape="" button_type="" buttoncolor="" button="" title="Proiezione:" description=" Lunedì 4 aprile ore 9 presso Teatro Sociale Delia Cajelli " animation_type="0" animation_direction="down" animation_speed="0.1" class="" id=""][/fusion_tagline_box] Regia: Davide Maldi Sceneggiatura: Davide Maldi, Micol Roubini Fotografia: Davide Maldi Montaggio: Enrica Gatto Produzione: Invisibile Film, L'Altauro, Red House Produzioni SINOSSI L'apprendistato, film diretto da Davide Maldi, è un documentario ambientato all'int</p>
-            </div>
+            <h2 class="page-section__title">I film</h2>
+            <details class="archivio-details"><summary>Mostra i film</summary>
+<div class="archivio-testo"><p>La rassegna <strong>Made in Italy – Scuole</strong>, che nella settimana del B.A. Film Festival si rivolge agli studenti delle scuole secondarie di secondo grado con proiezioni ad hoc, commentate da ospiti e critici, propone quattro storie molto diverse tra loro ma ugualmente coinvolgenti:</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/brado.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/03/brado-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>BRADO</h3>
+<p>di Kim Rossi Stuart (117’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Kim Rossi Stuart<br> <strong>Attori</strong>: Saul Nanni, Kim Rossi Stuart, Viola Sofia Betti, Federica Pocaterra, Alma Noce, Barbora Bobulova<br> <strong>Sceneggiatura</strong>: Massimo Gaudioso, Kim Rossi Stuart<br> <strong>Fotografia:</strong> Matteo Cocco<br> <strong>Montaggio</strong>: Alessio Rivellino AIC<br> <strong>Produzione:</strong> CARLO DEGLI ESPOSTI E NICOLA SERRA PER PALOMAR, VISION DISTRIBUTION</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è un film pieno di coraggio, sincero, viscerale. Un cinema vivo che pulsa come il cuore di due uomini che lottano tra di loro nonostante l’amore che provano a reprimere. Un film che racconta del peso di responsabilità dei figli nei confronti dei genitori, dei fardelli da portare sulle spalle per se stessi e per gli altri, della ricerca di un’identità propria, libera da vincoli.</p>
+<p><strong>SINOSSI</strong><br> Da tempo Tommaso non vede suo padre Renato, che vive in un ranch isolato da tutti. In quel ranch Tommaso è cresciuto insieme alla sorella Viola, ma da giovani adulti se ne sono allontanati, mentre il padre è rimasto lì a gestire una rustica scuola di equitazione, sempre più scorbutico e avulso dalla civiltà. La madre di Tommaso ha da tempo lasciato alle spalle la famiglia per circondarsi di fidanzati improbabili, e Renato ha cresciuto i due figli con l’intento di farli diventare “più forti di lui”. Ora Tommaso viene richiamato al ranch per aiutare il padre a domare un “cavallo matto” che Renato considera il suo veicolo di riscatto. Ma per il figlio quel cavallo è solo un’altra delle scommesse perse in partenza da quel genitore burbero e dispotico.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/chiaraok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/chiaraok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Chiara</h3>
+<p>di Susanna Nicchiarelli (106’ Italia Belgio, 2022)</p>
+<p><strong>Martedì 18 aprile<br> ore 20:30</strong><br> <strong>Cinema San Giovanni Bosco, Busto Arsizio</strong></p>
+<p>Attori:Margherita Mazzucco, Andrea Carpenzano, Carlotta Natoli, Paola Tiziana Cruciani, Flaminia Mancin, Valentino Campitelli, Paolo Briguglia, Giulia Testi, Luigi Vestuto, Luigi Lo Cascio<br> Distribuzione:01 Distribution<br> Sceneggiatura:Susanna Nicchiarelli, Chiara Frugoni<br> Fotografia:Crystel Fournier<br> Montaggio:Stefano Cravero<br> Musiche:Anonima Frottolisti<br> Produzione:Vivo Film con Rai Cinema e Tarantula</p>
+<p><strong>Sinossi</strong>:<br> Chiara, film diretto da Susanna Nicchiarelli, è ambientato nell’Assisi del 1211, quando la giovane Chiara (Margherita Mazzucco) a soli diciotto anni scappa di casa nella notte per raggiungere Francesco (Andrea Carpenzano), un suo caro amico. Quella fuga sarà solo l’inizio di un grande cambiamento che interesserà tutta la sua intera vita.<br> Da quel momento in poi Chiara accetta di vivere in povertà in un monastero, nonostante l’opposizione dei suoi famigliari. Determinata a fare carità, la giovane si opporrà alla clausura e perfino al Papa, lottando con tutte le sue forza insieme alle donne che la seguono per ottenere ciò che vuole.<br> Il film racconta la storia di una ragazza con in tasca il sogno della libertà e divenuta santa.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/locandina-aggiornata-linnamorato-larabo-e-la-passeggiatrice-ridotto.webp" class="archivio-zoom" data-caption="LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto"><img src="images/archivio/2023/04/locandina-aggiornata-linnamorato-larabo-e-la-passeggiatrice-ridotto-480.webp" alt="LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto" loading="lazy" decoding="async"></a><figcaption>LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto</figcaption></figure></div>
+<h3>L’innamorato, l’arabo e la passeggiatrice</h3>
+<p>di Alain Guiraudie (100’ Francia, 2022)</p>
+<p><strong>Mercoledì 19 aprile<br> Ore 20:30</strong><br> <strong>Sala Ratti, Legnano</strong></p>
+<p>Attori: Jean-Charles Clichet, Noémie Lvovsky, Iliès Kadri<br> Regia: Alain Guiraudie<br> Sceneggiatura: Alain Guiraudie con Laurent Lunetta<br> Fotografia: Hélène Louvart<br> Montaggio: Jean-Christophe Hym<br> Suono: Philippe Grivel<br> Scenografia: Emmanuelle Duplay<br> Costumi: Khadija Zeggaï<br> Trucco: Natali Tabareau-Vieuille</p>
+<p><strong>Sinossi</strong>:<br> Clemont-Ferrand, Francia Centrale. Il trentacinquenne Médéric si innamora perdutamente di Isadora, una signora di mezza età che fa la prostituta ed è sposata con un marito molto geloso.<br> Mentre Médéric è impegnato a sedurla, come si conviene a un amante e non a un cliente, la tranquilla cittadina viene sconvolta da un inaspettato attacco terroristico di apparente matrice islamica.<br> La sera stessa Selim, un giovane arabo senzatetto, cerca rifugio nel condominio di Médéric, provocando una paranoia collettiva e una generosità diffidente da parte delle stesse famiglie musulmane che abitano nell’immobile: è forse lui il terzo uomo che la polizia sta cercando?<br> Tutto si complica nella vita di Médéric, combattuto a sua volta tra l’ empatia che prova verso il ragazzo e il sospetto nei suoi confronti. I suoi tentativi di districarsi tra i maldestri interessamenti dei vicini finiscono per intrecciarsi con le sue complicate vicende amorose: sempre più pazzo di Isadora, Médéric cerca disperatamente di convincerla a venire via con sé ma l’ imprevisto è sempre dietro l’ angolo…</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/lombra-del-giorno-locandina-2.webp" class="archivio-zoom" data-caption="L’ombra del giorno locandina-2"><img src="images/archivio/2023/03/lombra-del-giorno-locandina-2-480.webp" alt="L’ombra del giorno locandina-2" loading="lazy" decoding="async"></a><figcaption>L’ombra del giorno locandina-2</figcaption></figure></div>
+<h3>L’ombra del giorno</h3>
+<p>da Giuseppe Piccioni (129’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Giuseppe Piccioni<br> <strong>Attori</strong>: Riccardo Scamarcio, Benedetta Porcaroli, Valeria Bilello<br> Lino Musella: Osvaldo Lucchini<br> <strong>Sceneggiatura</strong>: Giuseppe Piccioni, Gualtiero Rosella e Annick Emdin<br> <strong>Fotografia:</strong> Michele D’Attanasio<br> <strong>Montaggio:</strong> Esmeralda Calabria<br> <strong>Produzione:</strong> Lebowski, Rai Cinema</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…Giuseppe Piccioni racconta e descrive uno spaccato dell’Italia fascista. Un Paese in cui il regime ha condizionato le vite, generato simpatie e adesioni ma anche timori e contrapposizioni. Ne viene fuori un quadro credibile della provincia alla vigilia della Seconda guerra mondiale.</p>
+<p><strong>SINOSSI</strong><br> Ascoli Piceno, 1938. Luciano, simpatizzante del fascismo e veterano della prima guerra mondiale, è il proprietario di un ristorante in piazza del Popolo. La sua vita viene stravolta per sempre quando incontra Anna, una giovane ragazza che nasconde un segreto.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/ragazzecartaok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ragazzecartaok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>Le mie ragazze di carta</h3>
+<p>di Luca Lucini (101’ Italia, 2022)</p>
+<p><strong>Giovedì 20 aprile<br> ore 21:00</strong><br> <strong>Cinema Fratello SOle, Busto Arsizio</strong></p>
+<p>Attori: MAYA SANSA, ANDREA PENNACCHI, ALVISE MARASCALCHI, CRISTIANO CACCAMO, RAFFAELLA DI CAPRIO, ALESSANDRO BRESSANELLO, CHRISTIAN MANCIN, MARTA GUERRINI e con GIUSEPPE ZENO e con la partecipazione di NERI MARCORÈ<br> Sceneggiatura MAURO SPINELLI, LUCA LUCINI, ILARIA STORTI, MARTA STORTI<br> Costumi: DIAMANTE CAMILLA CAVALLI<br> Scenografia: SILVIO DI MONACO<br> Suono: ROBERTO SESTITO (A.I.T.S.)<br> Musiche originali: NICOLA PIOVANI<br> Montaggio: CARLOTTA CRISTIANI, MATTEO MOSSI<br> Fotografia: LUAN AMELIO UJKAJ</p>
+<p><strong>SINOSSI</strong></p>
+<p>LE MIE RAGAZZE DI CARTA racconta, attraverso il codice universale della commedia, due momenti decisivi della vita di tre adolescenti: il passaggio dalla pubertà alla preadolescenza vissuto tra primi amori e partite di rugby e quello dal mondo della campagna al mondo della città.<br> Siamo alla fine degli anni 70, nel trevigiano, in un periodo in cui la rapida espansione delle città<br> investe anche la famiglia Bottacin, composta da Primo, Anna e Tiberio. Per loro, e in particolare per il giovane Tiberio, il cambiamento dalla vita contadina a un contesto urbano sarà piuttosto tumultuoso. Il racconto di un periodo storico di grandi trasformazioni sociali ed economiche, in cui anche le sale cinematografiche, luoghi tipici di fruizione comunitaria, dovettero ripiegare verso una programmazione a luci rosse per evitare il fallimento.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/piano-piano.webp" class="archivio-zoom" data-caption="piano piano"><img src="images/archivio/2023/03/piano-piano-480.webp" alt="piano piano" loading="lazy" decoding="async"></a><figcaption>piano piano</figcaption></figure></div>
+<h3>Piano piano</h3>
+<p>di Nicola Prosatore (84’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Nicola Prosatore<br> <strong>Attori</strong>: Dominique Donnarumma, Giuseppe Pirozzi, Antonia Truppo, Giovanni Esposito, Antonio De Matteo, Massimiliano Caiazzo, Lello Arena<br> <strong>Sceneggiatura</strong>: Nicola Prosatore, Antonia Truppo, Francesco Agostini, Davide Serino<br> <strong>Fotografia:</strong> Edoardo Carlo Bolli<br> <strong>Montaggio:</strong> Marco Signoretti<br> <strong>Produzione:</strong> Briciolafilm con Rai Cinema</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è un film di sentimenti, di verità e di esperienze che supera gli stilemi e i topos che sono tipici del cinema teen, mirando ad una sincerità e ad un realismo profondi, quotidiani e sorprendenti. Un racconto di formazione ambientato in un luogo ideale e isolato. Nicola Prosatore segue con una macchina da presa mobile e fluida le traiettorie degli sguardi e dei desideri dei suoi protagonisti; pedina, tratteggia, osa.</p>
+<p><strong>SINOSSI</strong><br> Piano piano, il film diretto da Nicola Prosatore, è ambientato nella Napoli del 1987, anno in cui la squadra partenopea ha vinto lo scudetto, riportando la speranza di riscatto nella città. Racconta la storia di alcune persone, che vivono in una palazzina di periferia, ma sono costretti ad andare via, perché da lì a pochi mesi verrà costruita una sopraelevata, che spazzerà via per sempre il loro piccolo mondo. Tra questi c’è Anna (Dominique Donnarumma), una tredicenne che non vede l’ora di diventare grande, infatti sulla tastiera del piano, che dovrebbe imparare a suonare, sono disseminati i trucchi presi di nascosto a sua madre Susi (Antonia Truppo). Quest’ultima ripone nella figlia tutte le aspettative di quella vita che lei non ha potuto avere.<br> L’incontro di Anna con il coetaneo Peppino (Giuseppe Pirozzi) e con il Mariuolo (Antonio De Matteo) che ha destabilizzato il quartiere, la condurrà ai confini del piccolo ambiente in cui è vissuta, fino a compiere quel passo che separa l’infanzia dal futuro.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/le-voci-sole.webp" class="archivio-zoom" data-caption="le voci sole"><img src="images/archivio/2023/03/le-voci-sole-480.webp" alt="le voci sole" loading="lazy" decoding="async"></a><figcaption>le voci sole</figcaption></figure></div>
+<h3>Le voci sole</h3>
+<p>di Andrea Brusa, Marco Scotuzzi (80’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Andrea Brusa, Marco Scotuzzi<br> <strong>Attori</strong>: Giovanni, Alessandra Faiella, Davide Calgaro<br> <strong>Sceneggiatura: </strong> Andrea Brusa<br> <strong>Fotografia:</strong> Marcello Merletto<br> <strong>Montaggio:</strong> Alessandro Belotti<br> <strong>Produzione:</strong> Andrea Italia per Nieminen Film in collaborazione con Point Nemo e Èliseo Multimedia</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è una storia che vive nel presente a noi più noto e immediato, includendo riferimenti alla situazione contemporanea che il cinema recente, più o meno volontariamente, non tratta. Oltre agli ambienti della fabbrica e della casa, c’è anche lo spazio non visibile del web con i suoi miraggi di ricchezza e le tante voci sole che riversano qui la rabbia repressa, scatenando tempeste di commenti negativi.</p>
+<p><strong>SINOSSI</strong><br> Le voci sole, il film diretto da Andrea Brusa e Marco Cotuzzi, racconta la storia di Giovanni (Giovanni Storti), senza lavoro a causa della pandemia, è costretto a emigrare in Polonia per cercare una nuova occupazione. Giovanni però resta in contatto con la moglie (Alessandra Faiella) e il figlio (Davide Calgaro) grazie a lunghe videochiamate quotidiane in cui la donna gli insegna a cucinare da remoto e poi tutta la famiglia si siede a tavola con il telefono vicino per cenare insieme e cercare di accorciare quella distanza.<br> Quando una di queste telefonate diventa inaspettatamente virale in rete, la coppia raggiunge una popolarità – grazie anche all’aiuto del figlio – che pare la soluzione di tutti i loro problemi economici. Presto però questa botta di fortuna si trasformerà in una trappola…</p></div></details>
         </div>
     </section>
-
-    <section class="page-section page-section--alt" id="baff_in_corto">
+    <section class="page-section" id="anteprime">
         <div class="page-section__container">
-            <h2 class="page-section__title">Baff in Corto</h2>
-            <div class="page-section__content">
-                <p>BAFF IN CORTO 2022 REGOLAMENTO Sono ammessi al concorso cortometraggi selezionati a cura e a giudizio della Direzione Artistica del BA Film Festival. I cortometraggi, di finzione o di animazione, devono essere stati realizzati nel 2021-2022. La durata massima richiesta è 15 minuti (inclusi titoli di coda) . Qualora non in lingua italiana, i cortometraggi devono essere sottotitolati in italiano. Le opere dovranno essere inviate tramite la piattaforma FilmFreeway, complete del materiale richiesto nel presente regolamento, entro e non oltre il 12 marzo 2022 . Una giuria, composta dagli studenti dell'Istituto Cinematografico Michelangelo Antonioni e presieduta da un personaggio scelto tra i grandi nomi del mondo dello spettacolo italiano, decreterà il vincitore del premio: Premio BAFF 2022 – </p>
-            </div>
+            <h2 class="page-section__title">Anteprime</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2023/04/locandina-aggiornata-linnamorato-larabo-e-la-passeggiatrice-ridotto.webp" class="archivio-zoom" data-caption="LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto"><img src="images/archivio/2023/04/locandina-aggiornata-linnamorato-larabo-e-la-passeggiatrice-ridotto-480.webp" alt="LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto" loading="lazy" decoding="async"></a><figcaption>LOCANDINA-AGGIORNATA-l’innamorato-l’arabo-e-la-passeggiatrice-ridotto</figcaption></figure></div>
+<h3><strong>L’innamorato, l’arabo e la passeggiatrice</strong></h3>
+<p>di Alain Guiraudie</p>
+<p><strong>Mercoledì 19 aprile</strong><br> <strong>Ore</strong>: 20:30<br> <strong>Luogo</strong>: Legnano, Sala Ratti</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/ragazzecartaok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/ragazzecartaok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Le mie ragazze di carta</strong></h3>
+<p>di Luca Lucini<br> Ospiti Luca Lucini (regista), Andrea Pennacchi e Alvise Marascalchi (attori)</p>
+<p><strong>Giovedì 20 aprile</strong><br> <strong>Ore</strong>: 20:30<br> <strong>Luogo</strong>: Busto Arsizio, Cinema Fratello Sole</p>
         </div>
     </section>
-
-    <section class="page-section" id="baff_in_libreria">
+    <section class="page-section page-section--alt" id="effetto-cinema-2023">
         <div class="page-section__container">
-            <h2 class="page-section__title">Baff in libreria</h2>
-            <div class="page-section__content">
-                <p>BAFF IN LIBRERIA 2022 Romanzo di vita vera di Liana Orfei Incontro con Liana Orfei [fusion_tagline_box backgroundcolor="#ffffff" shadow="no" shadowopacity="0.1" border="0px" bordercolor="#ec1c24" highlightposition="left" content_alignment="left" link="" linktarget="_self" modal="" button_size="" button_shape="" button_type="" buttoncolor="" button="" title="Incontro:" description=" Domenica 3 aprile ore 12 presso Spazio Festival " animation_type="0" animation_direction="down" animation_speed="0.1" class="" id=""][/fusion_tagline_box] TRAMA Una storia che inizia dalla fine si può raccontare? Una vita bella, ricca, cialtrona, povera, piena di successi e di fallimenti, di grandi passioni e infinite, devastanti delusioni, di impossibili grandi conquiste e cadute degli Dei, insomma «una normale</p>
-            </div>
+            <h2 class="page-section__title">Effetto cinema</h2>
+            <div class="archivio-testo"><h3>EFFETTO CINEMA – RITRATTI 2023</h3>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/pannella.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/pannella-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Marco inedito: dagli ultimi cento giorni di Marco Pannella </strong></h3>
+<p>di Simona Ventura.<br>Ospite Simona Ventura (regista) e Giovanni Terzi (autore)</p>
+<p><strong>Lunedì 17 aprile</strong><br><strong>Ore</strong>: 21:00<br><strong>Luogo</strong>: Busto Arsizio, Cinelandia</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/eco.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/eco-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Umberto Eco – la biblioteca del mondo</strong></h3>
+<p>di Davide Ferrario<br> Ospite Davide Ferrario (regista)</p>
+<p><strong>Mercoledì 19 aprile</strong><br> <strong>Ore</strong>: 21:00<br> <strong>Luogo</strong>: Busto Arsizio, Cinema Manzoni</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/souvenir.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/souvenir-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Souvenir D’Italie</strong></h3>
+<p>di Giorgio Verdelli<br> Ospiti Giorgio Verdelli (regista), Paolo Jannacci</p>
+<p><strong>Giovedì 20 aprile</strong><br> <strong>Ore</strong>: 21:00<br> <strong>Luogo</strong>: Legnano, Sala Ratti</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/scarchillieffetto.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/scarchillieffetto-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Pier Paolo Pasolini – Una visione nuova</strong></h3>
+<p>di Giancarlo Scarchilli</p>
+<p><strong>Venerdì 21 aprile</strong><br> <strong>Ore</strong>: 15:30<br> <strong>Luogo</strong>: Busto Arsizio, Villa Calcaterra Istituto Antonioni</p></div>
+        </div>
+    </section>
+    <section class="page-section" id="mare-fuori">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Mare fuori</h2>
+            <div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2023/04/marefuoricastok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/marefuoricastok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p>Incontro con Lucrezia Guidone, Clara Soccini, Domenico Cuomo e Vincenzo Ferrera, dal cast di “<em><strong>Mare Fuori</strong></em>”</p>
+<p><strong>Domenica 16 aprile</strong><br> <strong>Ore</strong>: 20.30 Red Carpet aperto al pubblico e saluti<br> <strong>Ore</strong>: 21.00 Inizio serata in sala con prenotazione<br> Al termine della serata saluti conclusivi con il pubblico presente nel foyer di Cinelandia</p>
+<p><strong>Dove</strong>: Busto Arsizio, Cinelandia</p>
+<div class="archivio-foto archivio-foto--wide"><figure><a href="images/archivio/2023/04/cinelandia-logo.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/cinelandia-logo-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<p><strong><a href="https://www.eventbrite.it/e/biglietti-incontro-con-il-cast-di-mare-fuori-evento-in-streaming-616485975147" target="_blank" rel="noopener">Prenota la diretta streaming con Eventbrite</a></strong></p>
+<p>Vista la grande richiesta e l’attenzione dimostrata nei confronti dell’incontro con il cast di Mare Fuori, vi informiamo che da domani alle ore 10.00 saranno aperte le prenotazioni sulla piattaforma Eventbrite estese anche alle altre sale del multisala Cinelandia, dalla quale sarà possibile assistere all’evento in streaming.</p>
+<p>Vi ricordiamo che alle 20.30 si svolgerà il red carpet degli attori aperto al pubblico con photocall e saluti iniziali, alle 21.00 inizierà la serata alla quale sarà possibile partecipare anche in streaming nelle altre sale (tramite prenotazione) o nell’atrio (senza prenotazione).<br> Al termine della serata gli attori si sposteranno nel foyer per i saluti conclusivi a tutto il pubblico presente.</p>
+<p>L’ingresso è gratuito, ma sarà possibile riservare un massimo di n.4 posti a prenotazione.</p>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="masterclass-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Masterclass</h2>
+            <div class="archivio-foto"><figure><a href="images/archivio/2023/04/francesco-grisi-light38.webp" class="archivio-zoom" data-caption="Francesco-Grisi-light[38]"><img src="images/archivio/2023/04/francesco-grisi-light38-480.webp" alt="Francesco-Grisi-light[38]" loading="lazy" decoding="async"></a><figcaption>Francesco-Grisi-light[38]</figcaption></figure></div>
+<h3><strong>Francesco Grisi</strong></h3>
+<p>EDI Effetti Digitali Italiani</p>
+<p><strong>Martedì 18 aprile</strong><br> <strong>Ore</strong>: 14.30<br> <strong>Luogo</strong>: Busto Arsizio, Campus Reti</p>
+<p><a href="https://www.eventbrite.it/e/biglietti-masterclass-cinema-ed-effetti-digitali-con-francesco-grisi-604665239007?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/salom.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/salom-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Videoclips musicali</strong></h3>
+<p>con Marco Salom</p>
+<p><strong>Mercoledì 19 aprile</strong><br> <strong>Ore</strong>: 15.00<br> <strong>Luogo</strong>: Busto Arsizio, Villa Calcaterra Istituto Antonioni</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/scarchilli.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/scarchilli-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Pier Paolo Pasolini – Una visione nuova</strong></h3>
+<p>con Giancarlo Scarchilli (regista e sceneggiatore) e Laura Delli Colli (intervistatrice)</p>
+<p><strong>Venerdì 21 aprile</strong><br> <strong>Ore</strong>: 16.30<br> <strong>Luogo</strong>: Busto Arsizio, Villa Calcaterra Istituto Antonioni</p>
+        </div>
+    </section>
+    <section class="page-section" id="made-in-italy-scuole-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Made in Italy Scuole</h2>
+            <details class="archivio-details"><summary>Mostra made in italy scuole</summary>
+<div class="archivio-testo"><p>La rassegna <strong>Made in Italy – Scuole</strong>, che nella settimana del B.A. Film Festival si rivolge agli studenti delle scuole secondarie di secondo grado con proiezioni ad hoc, commentate da ospiti e critici, propone quattro storie molto diverse tra loro ma ugualmente coinvolgenti:</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/brado.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/03/brado-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3>BRADO</h3>
+<p>di Kim Rossi Stuart (117’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Kim Rossi Stuart<br> <strong>Attori</strong>: Saul Nanni, Kim Rossi Stuart, Viola Sofia Betti, Federica Pocaterra, Alma Noce, Barbora Bobulova<br> <strong>Sceneggiatura</strong>: Massimo Gaudioso, Kim Rossi Stuart<br> <strong>Fotografia:</strong> Matteo Cocco<br> <strong>Montaggio</strong>: Alessio Rivellino AIC<br> <strong>Produzione:</strong> CARLO DEGLI ESPOSTI E NICOLA SERRA PER PALOMAR, VISION DISTRIBUTION</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è un film pieno di coraggio, sincero, viscerale. Un cinema vivo che pulsa come il cuore di due uomini che lottano tra di loro nonostante l’amore che provano a reprimere. Un film che racconta del peso di responsabilità dei figli nei confronti dei genitori, dei fardelli da portare sulle spalle per se stessi e per gli altri, della ricerca di un’identità propria, libera da vincoli.</p>
+<p><strong>SINOSSI</strong><br> Da tempo Tommaso non vede suo padre Renato, che vive in un ranch isolato da tutti. In quel ranch Tommaso è cresciuto insieme alla sorella Viola, ma da giovani adulti se ne sono allontanati, mentre il padre è rimasto lì a gestire una rustica scuola di equitazione, sempre più scorbutico e avulso dalla civiltà. La madre di Tommaso ha da tempo lasciato alle spalle la famiglia per circondarsi di fidanzati improbabili, e Renato ha cresciuto i due figli con l’intento di farli diventare “più forti di lui”. Ora Tommaso viene richiamato al ranch per aiutare il padre a domare un “cavallo matto” che Renato considera il suo veicolo di riscatto. Ma per il figlio quel cavallo è solo un’altra delle scommesse perse in partenza da quel genitore burbero e dispotico.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/lombra-del-giorno-locandina-2.webp" class="archivio-zoom" data-caption="L’ombra del giorno locandina-2"><img src="images/archivio/2023/03/lombra-del-giorno-locandina-2-480.webp" alt="L’ombra del giorno locandina-2" loading="lazy" decoding="async"></a><figcaption>L’ombra del giorno locandina-2</figcaption></figure></div>
+<h3>L’ombra del giorno</h3>
+<p>da Giuseppe Piccioni (129’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Giuseppe Piccioni<br> <strong>Attori</strong>: Riccardo Scamarcio, Benedetta Porcaroli, Valeria Bilello<br> Lino Musella: Osvaldo Lucchini<br> <strong>Sceneggiatura</strong>: Giuseppe Piccioni, Gualtiero Rosella e Annick Emdin<br> <strong>Fotografia:</strong> Michele D’Attanasio<br> <strong>Montaggio:</strong> Esmeralda Calabria<br> <strong>Produzione:</strong> Lebowski, Rai Cinema</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…Giuseppe Piccioni racconta e descrive uno spaccato dell’Italia fascista. Un Paese in cui il regime ha condizionato le vite, generato simpatie e adesioni ma anche timori e contrapposizioni. Ne viene fuori un quadro credibile della provincia alla vigilia della Seconda guerra mondiale.</p>
+<p><strong>SINOSSI</strong><br> Ascoli Piceno, 1938. Luciano, simpatizzante del fascismo e veterano della prima guerra mondiale, è il proprietario di un ristorante in piazza del Popolo. La sua vita viene stravolta per sempre quando incontra Anna, una giovane ragazza che nasconde un segreto.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/piano-piano.webp" class="archivio-zoom" data-caption="piano piano"><img src="images/archivio/2023/03/piano-piano-480.webp" alt="piano piano" loading="lazy" decoding="async"></a><figcaption>piano piano</figcaption></figure></div>
+<h3>Piano piano</h3>
+<p>di Nicola Prosatore (84’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Nicola Prosatore<br> <strong>Attori</strong>: Dominique Donnarumma, Giuseppe Pirozzi, Antonia Truppo, Giovanni Esposito, Antonio De Matteo, Massimiliano Caiazzo, Lello Arena<br> <strong>Sceneggiatura</strong>: Nicola Prosatore, Antonia Truppo, Francesco Agostini, Davide Serino<br> <strong>Fotografia:</strong> Edoardo Carlo Bolli<br> <strong>Montaggio:</strong> Marco Signoretti<br> <strong>Produzione:</strong> Briciolafilm con Rai Cinema</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è un film di sentimenti, di verità e di esperienze che supera gli stilemi e i topos che sono tipici del cinema teen, mirando ad una sincerità e ad un realismo profondi, quotidiani e sorprendenti. Un racconto di formazione ambientato in un luogo ideale e isolato. Nicola Prosatore segue con una macchina da presa mobile e fluida le traiettorie degli sguardi e dei desideri dei suoi protagonisti; pedina, tratteggia, osa.</p>
+<p><strong>SINOSSI</strong><br> Piano piano, il film diretto da Nicola Prosatore, è ambientato nella Napoli del 1987, anno in cui la squadra partenopea ha vinto lo scudetto, riportando la speranza di riscatto nella città. Racconta la storia di alcune persone, che vivono in una palazzina di periferia, ma sono costretti ad andare via, perché da lì a pochi mesi verrà costruita una sopraelevata, che spazzerà via per sempre il loro piccolo mondo. Tra questi c’è Anna (Dominique Donnarumma), una tredicenne che non vede l’ora di diventare grande, infatti sulla tastiera del piano, che dovrebbe imparare a suonare, sono disseminati i trucchi presi di nascosto a sua madre Susi (Antonia Truppo). Quest’ultima ripone nella figlia tutte le aspettative di quella vita che lei non ha potuto avere.<br> L’incontro di Anna con il coetaneo Peppino (Giuseppe Pirozzi) e con il Mariuolo (Antonio De Matteo) che ha destabilizzato il quartiere, la condurrà ai confini del piccolo ambiente in cui è vissuta, fino a compiere quel passo che separa l’infanzia dal futuro.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/03/le-voci-sole.webp" class="archivio-zoom" data-caption="le voci sole"><img src="images/archivio/2023/03/le-voci-sole-480.webp" alt="le voci sole" loading="lazy" decoding="async"></a><figcaption>le voci sole</figcaption></figure></div>
+<h3>Le voci sole</h3>
+<p>di Andrea Brusa, Marco Scotuzzi (80’ Italia, 2022)</p>
+<p><strong>Regia:</strong> Andrea Brusa, Marco Scotuzzi<br> <strong>Attori</strong>: Giovanni, Alessandra Faiella, Davide Calgaro<br> <strong>Sceneggiatura: </strong> Andrea Brusa<br> <strong>Fotografia:</strong> Marcello Merletto<br> <strong>Montaggio:</strong> Alessandro Belotti<br> <strong>Produzione:</strong> Andrea Italia per Nieminen Film in collaborazione con Point Nemo e Èliseo Multimedia</p>
+<p><strong>SCELTO PERCHÉ…<br> </strong>…è una storia che vive nel presente a noi più noto e immediato, includendo riferimenti alla situazione contemporanea che il cinema recente, più o meno volontariamente, non tratta. Oltre agli ambienti della fabbrica e della casa, c’è anche lo spazio non visibile del web con i suoi miraggi di ricchezza e le tante voci sole che riversano qui la rabbia repressa, scatenando tempeste di commenti negativi.</p>
+<p><strong>SINOSSI</strong><br> Le voci sole, il film diretto da Andrea Brusa e Marco Cotuzzi, racconta la storia di Giovanni (Giovanni Storti), senza lavoro a causa della pandemia, è costretto a emigrare in Polonia per cercare una nuova occupazione. Giovanni però resta in contatto con la moglie (Alessandra Faiella) e il figlio (Davide Calgaro) grazie a lunghe videochiamate quotidiane in cui la donna gli insegna a cucinare da remoto e poi tutta la famiglia si siede a tavola con il telefono vicino per cenare insieme e cercare di accorciare quella distanza.<br> Quando una di queste telefonate diventa inaspettatamente virale in rete, la coppia raggiunge una popolarità – grazie anche all’aiuto del figlio – che pare la soluzione di tutti i loro problemi economici. Presto però questa botta di fortuna si trasformerà in una trappola…</p></div></details>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="baff-in-corto-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">BAFF in corto</h2>
+            <details class="archivio-details"><summary>Mostra baff in corto</summary>
+<div class="archivio-testo"><h3>10 I CORTOMETRAGGI IN CONCORSO PER LA SEZIONE “BAFF IN CORTO”</h3>
+<p><strong>GIANCARLO SCARCHILLI PRESIDENTE DI GIURIA</strong></p>
+<p>Saranno<strong> 10 i cortometraggi in concorso </strong>per la sezione<strong> BAFF in corto </strong>della XXI edizione del<strong> BAFF B.A. Film Festival. </strong>Le opere, che saranno proiettate all’interno della programmazione del festival, sono un importante tassello di questa edizione 2023 che avrà luogo <strong>dal 15 al 21 aprile 2023</strong>.</p>
+<p>La giuria, composta dagli studenti dell’Istituto Cinematografico <strong>Michelangelo Antonioni</strong> e presieduta dal regista e sceneggiatore <strong>Giancarlo Scarchilli</strong>, decreterà il vincitore, che sarà ospite nella serata conclusiva della manifestazione. A concorrere cortometraggi realizzati nel 2022 della durata massima di 15 minuti. Questi i titoli in concorso:</p>
+<p><strong><em>Me and you</em></strong> di <strong>Valentina De Amicis</strong> vede come protagonisti:Mia, 39 e Rick, 28 anni. I due s’incontrano per caso in una notte romana e passano la serata insieme. Si conoscono a fondo e intrecciano un’intensa relazione, la differenza d’età non sembra essere un problema tra i due all’inizio fino a quando si trovano costretti a prendere una decisione.</p>
+<p><strong><em>Mentre non c’eri</em> </strong>di<strong> Maurizio Rigatti. </strong>Il“Dottor Agordo” presta assistenza domiciliare all’anziana Lorenza. Tra i due nasce, grazie alla musica, un incredibile legame empatico, che risveglia ricordi e rimpianti di una vita intera in un crescendo di emozioni.</p>
+<p><strong><em>Il Grande Méliès</em> </strong>di<strong> Beatrice Campagna </strong>si incentra sul complesso rapporto tra un padre, un illusionista di fama, e la giovane figlia musicista. il palcoscenico, che negli anni li ha profondamente uniti e divisi, è il luogo dove si ritrovano e dove si risolvono i conflitti del loro rapporto.</p>
+<p><strong><em>Mi vedete?</em> </strong>di <strong>Alessandro Riccardi </strong>è la a storia di Dafne, una ragazza di 16 anni affetta da una depressione così forte da assumere le sembianze di una vera e propria presenza fisica: un’ombra.</p>
+<p><strong><em>Tre volte alla settimana</em> </strong>di <strong>Emanuele Vicorito </strong>vede protagonistele sorelle Berrezzella. Tre volte a settimana tentano la fortuna giocando al Lotto ma sempre con la dovuta scaramanzia. Un giorno, nel Vico Scassacocchi, si trovano di fronte alla scena di un tradimento che diventa per loro l’ennesima occasione per sfidare la fortuna nel tentativo di cambiare per sempre la loro vita.</p>
+<p><strong><em>Internet sparito</em></strong> di<strong> Matteo Cirillo, Bonolli bros </strong>ci porta nella vita diAndrea, un ragazzo che sente di aver perso il contatto con le persone che lo circondano, tutte immerse nella realtà dei social da cui Andrea decide di uscire perchè, per lui, niente è più affascinante delle persone in carne e ossa. Immediate sono le conseguenze del suo gesto..</p>
+<p><strong><em>Giovanni e la bicicletta</em></strong> di <strong>Gianpaolo Pupillo </strong>è l’avventura di Tino che ha solo dieci minuti per arrivare al lavoro ed evitare il licenziamento. Non saranno gli imprevisti a ostacolarlo perchè il suo acerrimo nemico, lungo la strada è proprio sé stesso.</p>
+<p><strong><em>Ballatoio n.5</em> </strong>di <strong>Chiara De Angelis</strong> ci porta in una calda giornata di giugno a Roma nel 2010. Sul ballatoio n.5 del quartiere di San Lorenzo. Marilù e suo padre Corrado ricevono l’ultima notifica di sfratto per morosità incolpevole. La ragazza accetta di andarsene. Il padre decide di restare e questa decisione farà emergere la prigione entro cui si sono rinchiusi.</p>
+<p>In<strong> <em>Ieri </em></strong>di <strong>Edoardo Paganelli </strong>entriamo nella vita di Fernando, un’esistenza inesorabilmente travolta dalla malattia. La vita che aveva con la moglie Mariuccia non potrà più tornare come era prima e lei cerca con tutte le sue forze di essere di supporto a Fernando.</p>
+<p><strong><em>La carezza</em> </strong>di<strong> Raffaele Grasso</strong>, ispirato ad una storia vera, ci porta nella vita di Cesare, il granitico guardiano di un cimitero e di Mario, un signore d’altri tempi che sembra ignorare il fatto di non poter entrare a causa del <em>lockdown</em>. Quando Cesare si convince ad aprire il cancello cambia il suo modo di vedere il mondo.</p>
+<h3>REGOLAMENTO</h3>
+<p>Sono ammessi al concorso cortometraggi selezionati a cura e a giudizio della Direzione Artistica del BA Film Festival. I cortometraggi, di finzione o di animazione, devono essere stati realizzati nel 2022. La durata massima richiesta è <strong>15 minuti (inclusi titoli di coda)</strong>.</p>
+<p>Qualora non in lingua italiana, i cortometraggi devono essere sottotitolati in italiano.</p>
+<p>Le opere dovranno essere inviate tramite la piattaforma FilmFreeway, complete del materiale richiesto nel presente regolamento, entro e non oltre il <strong>18 marzo 2023</strong>.</p>
+<p>Una giuria, composta dagli studenti dell’Istituto Cinematografico Michelangelo Antonioni e presieduta da un personaggio scelto tra i grandi nomi del mondo dello spettacolo italiano, decreterà il vincitore del premio:</p>
+<p><strong>Premio BAFF 2023 – Miglior cortometraggio</strong></p>
+<p>Il vincitore avrà la possibilità di usufruire della consulenza di un docente dell’Istituto Cinematografico Michelangelo Antonioni sulla realizzazione di una futura produzione, per una fase a scelta tra:</p>
+<ul>
+<li>Sceneggiatura</li>
+<li>Produzione</li>
+<li>Regia</li>
+<li>Montaggio</li>
+<li>Post-produzione</li>
+</ul>
+<p>Il vincitore sarà invitato (con accompagnatore) alla premiazione – serata finale del Festival e parteciperà all’happening conclusivo della manifestazione.</p>
+<p><strong>Benefits</strong>:</p>
+<ul>
+<li>viaggio per Busto Arsizio (x 2 persone)</li>
+<li>Notte in Hotel (x 2 persone)</li>
+<li>red carpet e photo call</li>
+<li>consegna Premio Miglior Cortometraggio – BAFF in Corto 2023</li>
+<li>cena di gala</li>
+</ul>
+<p>Il vincitore dovrà comunicare all’indirizzo email la fase di progetto per cui richiede la consulenza di un docente dell’Istituto Antonioni.</p>
+<p>L’Istituto e il docente si riservano di indicare le modalità, l’impegno e il numero di incontri utili alla richiesta.<br> L’attività di confronto si potrà svolgere entro la fine del 2023.</p>
+<p>L’ospitalità a Busto Arsizio verrà concordata con la Direzione Organizzativa successivamente alla comunicazione di avvenuta vittoria.</p>
+<h3>ISCRIZIONE AL CONCORSO</h3>
+<ul>
+<li>Il bando di concorso apre il 3 NOVEMBRE 2022 è possibile candidare il proprio cortometraggio unicamente tramite la piattaforma FilmFreeway al seguente link: <strong><a href="https://filmfreeway.com/BAFilmFestival-BAFF" target="_blank" rel="noopener">https://filmfreeway.com/BAFilmFestival-BAFF</a></strong>.</li>
+<li>L’autore e/o produzione delle opere è responsabile delle autorizzazioni riguardanti musiche e immagini non originali.</li>
+<li>Le iscrizioni al concorso termineranno il <strong>18 MARZO 2023</strong>.</li>
+<li>L’autore e/o la produzione autorizzano la pubblicazione dei loro dati sul sito www.baff.it e sul materiale promozionale del Festival per la diffusione agli organi di stampa a fini promozionali.</li>
+<li>Quota di iscrizione pari a € 5,00</li>
+</ul>
+<h3>SELEZIONE FINALISTI</h3>
+<ul>
+<li>Tra tutte le opere pervenute, la Direzione Artistica del BAFF sceglierà le 10 finaliste che parteciperanno al concorso BAFF IN CORTO 2023.</li>
+<li>Gli autori e/o le produzioni riceveranno comunicazione della selezione tramite e-mail dalla Segreteria del Festival.</li>
+<li>Le opere selezionate saranno proiettate nel formato originale di proiezione dichiarato nella scheda di adesione e verranno inserite all’interno della programmazione del Festival.</li>
+</ul>
+<p><strong>* informativa: ai sensi e per gli effetti del DGL 196/2003 sul trattamento dei dati personali si informa che i dati inseriti saranno trattati da esterni nel pieno rispetto della Legge e non verranno diffusi né comunicati a terzi. La comunicazione del suo indirizzo e-mail esprime il consenso al trattamento dei dati da parte di esterni al solo fine di ricevere informazioni relative a BA Film Festival e alle sue iniziative. </strong></p></div></details>
+        </div>
+    </section>
+    <section class="page-section" id="baff-in-libreria-2023">
+        <div class="page-section__container">
+            <h2 class="page-section__title">BAFF in libreria</h2>
+            <div class="archivio-testo"><p>Li abbiamo conosciuti per i loro ruoli davanti e dietro la macchina da presa e ora li riscopriamo come autori letterari che affidano i propri pensieri alla pagina bianca per trovare un modo nuovo di raccontare e raccontarsi, per condividere esperienze e donarci uno sguardo unico non solo sul mondo cinematografico ma anche sui suoi protagonisti. Biografie, autobiografie e studi cinefili scritti da chi il cinema l’ha vissuto in prima linea.</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/stringimiateok.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/stringimiateok-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Stringimi a te</strong></h3>
+<p>di Sarah Maestri</p>
+<p><strong>Laura Delli Colli dialoga con Sarah Maestri</strong></p>
+<p><strong>Domenica 16 aprile<br> Ore</strong>: 17:00<strong><br> Luogo</strong>: Busto Arsizio, Spazio Festival</p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/lavezzilibro.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/lavezzilibro-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>E la vita bussò</strong></h3>
+<p>di Luca Pollini</p>
+<p><strong>Incontro con Luca Pollini (autore) e Mario Lavezzi (compositore)</strong></p>
+<p><strong>Mercoledì 19 aprile<br> Ore</strong>: 18:00<strong><br> Luogo</strong>: Campus Reti, Spazio Festival</p>
+<p><a href="https://www.eventbrite.it/e/biglietti-e-la-vita-busso-mario-lavezzi-racconta-cinquantanni-di-musica-60?aff=erelpanelorg" target="_blank" rel="noopener">Prenota su Eventbrite</a></p>
+<div class="archivio-foto"><figure><a href="images/archivio/2023/04/eccotuttoqui.webp" class="archivio-zoom" data-caption=""><img src="images/archivio/2023/04/eccotuttoqui-480.webp" alt="Immagine dall’archivio BAFF" loading="lazy" decoding="async"></a></figure></div>
+<h3><strong>Ecco tutto qui</strong></h3>
+<p>di Paolo Jannacci ed Enzo Gentile</p>
+<p><strong>Incontro con Paolo Jannacci ed Enzo Gentile (autori)</strong></p>
+<p><strong>Giovedì 20 aprile<br> Ore</strong>: 18:00<strong><br> Luogo</strong>: Busto Arsizio, Spazio Festival</p></div>
+        </div>
+    </section>
+    <section class="page-section page-section--alt" id="immagini">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Immagini</h2>
+            <div class="archivio-foto archivio-foto--strip"><figure><a href="images/archivio/2023/04/sm-07715.webp" class="archivio-zoom" data-caption="14 aprile 2023"><img src="images/archivio/2023/04/sm-07715-480.webp" alt="BAFF 2023 — 14 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/sm-07721.webp" class="archivio-zoom" data-caption="14 aprile 2023"><img src="images/archivio/2023/04/sm-07721-480.webp" alt="BAFF 2023 — 14 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-07794.webp" class="archivio-zoom" data-caption="15 aprile 2023"><img src="images/archivio/2023/04/ms-07794-480.webp" alt="BAFF 2023 — 15 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/sm-08086.webp" class="archivio-zoom" data-caption="15 aprile 2023"><img src="images/archivio/2023/04/sm-08086-480.webp" alt="BAFF 2023 — 15 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09037.webp" class="archivio-zoom" data-caption="16 aprile 2023"><img src="images/archivio/2023/04/ms-09037-480.webp" alt="BAFF 2023 — 16 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09095.webp" class="archivio-zoom" data-caption="16 aprile 2023"><img src="images/archivio/2023/04/ms-09095-480.webp" alt="BAFF 2023 — 16 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09335.webp" class="archivio-zoom" data-caption="17 aprile 2023"><img src="images/archivio/2023/04/ms-09335-480.webp" alt="BAFF 2023 — 17 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09342.webp" class="archivio-zoom" data-caption="17 aprile 2023"><img src="images/archivio/2023/04/ms-09342-480.webp" alt="BAFF 2023 — 17 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09532.webp" class="archivio-zoom" data-caption="18 aprile 2023"><img src="images/archivio/2023/04/ms-09532-480.webp" alt="BAFF 2023 — 18 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09537.webp" class="archivio-zoom" data-caption="18 aprile 2023"><img src="images/archivio/2023/04/ms-09537-480.webp" alt="BAFF 2023 — 18 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09799.webp" class="archivio-zoom" data-caption="19 aprile 2023"><img src="images/archivio/2023/04/ms-09799-480.webp" alt="BAFF 2023 — 19 aprile 2023" loading="lazy"></a></figure><figure><a href="images/archivio/2023/04/ms-09804.webp" class="archivio-zoom" data-caption="19 aprile 2023"><img src="images/archivio/2023/04/ms-09804-480.webp" alt="BAFF 2023 — 19 aprile 2023" loading="lazy"></a></figure></div><p style="margin-top:1rem"><a class="archivio-btn" href="immagini.html#anno-2023">Tutte le 300 foto del 2023</a></p>
+        </div>
+    </section>
+    <section class="page-section" id="altre-edizioni">
+        <div class="page-section__container">
+            <h2 class="page-section__title">Altre edizioni</h2>
+            <div class="archivio-testo"><div class="archivio-nav"><a class="archivio-btn archivio-btn--ghost" href="edizione-2022.html">&larr; Edizione 2022</a><a class="archivio-btn archivio-btn--ghost" href="archivio.html">Tutte le edizioni</a><a class="archivio-btn archivio-btn--ghost" href="edizione-2024.html">Edizione 2024 &rarr;</a></div><p class="archivio-nota" style="margin-top:1.25rem">Contenuti dell’archivio del vecchio sito baff.it, riportati come erano pubblicati.</p></div>
         </div>
     </section>
 
-
-</main></main>
+</main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -234,6 +587,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <a href="festival.html" class="footer__link">Chi siamo</a>
                         <a href="festival.html#storia" class="footer__link">Storia</a>
                         <a href="immagini.html" class="footer__link">Immagini</a>
+                        <a href="archivio.html" class="footer__link">Archivio edizioni</a>
                         <a href="giuria.html" class="footer__link">Giuria</a>
                         <a href="festival.html#trasparenza" class="footer__link">Trasparenza</a>
                     </div>
@@ -290,7 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </div>
     </div>
     <script src="js/main.js"></script>
-    <script src="js/storia.js"></script>
+    <script src="js/archivio.js"></script>
     <!-- Search Overlay -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Cerca">
       <div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div>
