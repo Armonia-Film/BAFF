@@ -26,7 +26,6 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
         <a href="#sezioni" class="festival-subnav__link">Le sezioni</a>
         <a href="#eventi-speciali" class="festival-subnav__link">Eventi Speciali</a>
         <a href="#masterclass" class="festival-subnav__link">Masterclass</a>
-        <a href="#eventi-speciali" class="festival-subnav__link">Eventi Speciali</a>
         <a href="#prima-di-diventare-grandi" class="festival-subnav__link">Prima di diventare grandi</a>
         <a href="#visioni-future-lab" class="festival-subnav__link">Visioni Future Lab</a>
         <a href="#mostre" class="festival-subnav__link">Mostre</a>
@@ -47,7 +46,7 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
                     </div>
                     <h3 class="program-category__title">Concorso Italiano</h3>
-                    <p class="program-category__desc">La competizione dedicata al meglio del cinema italiano contemporaneo. Una selezione rigorosa di opere che rappresentano la vitalità e la diversità del panorama cinematografico nazionale, dai registi emergenti ai talenti più affermati.</p>
+                    <p class="program-category__desc">Il meglio del cinema italiano contemporaneo, dai registi emergenti ai talenti affermati.</p>
                 </a>
 
                 <a href="#concorso-internazionale" class="program-category" style="text-decoration:none;color:inherit;">
@@ -55,7 +54,7 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     </div>
                     <h3 class="program-category__title">Concorso Internazionale</h3>
-                    <p class="program-category__desc">Il concorso internazionale riunisce opere provenienti da tutto il mondo, offrendo uno sguardo sulle cinematografie più innovative e stimolanti del panorama globale. Storie, linguaggi e visioni che attraversano confini e culture.</p>
+                    <p class="program-category__desc">Opere da tutto il mondo: le cinematografie più innovative, oltre confini e culture.</p>
                 </a>
 
                 <a href="#prima-di-diventare-grandi" class="program-category" style="text-decoration:none;color:inherit;">
@@ -63,7 +62,7 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </div>
                     <h3 class="program-category__title">Prima di diventare grandi</h3>
-                    <p class="program-category__desc">Una retrospettiva unica dedicata alle opere prime dei grandi registi. Un viaggio affascinante alle origini del talento, per riscoprire come i maestri del cinema hanno mosso i loro primi passi nel mondo della settima arte.</p>
+                    <p class="program-category__desc">Retrospettiva sulle opere prime dei grandi registi: i primi passi dei maestri del cinema.</p>
                 </a>
 
                 <a href="#eventi-speciali" class="program-category" style="text-decoration:none;color:inherit;">
@@ -71,7 +70,7 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <h3 class="program-category__title">Eventi Speciali</h3>
-                    <p class="program-category__desc">Masterclass con registi e attori di fama internazionale, incontri con gli autori, tavole rotonde sul futuro del cinema e proiezioni speciali. Momenti unici di approfondimento e dialogo tra il pubblico e i protagonisti del grande schermo.</p>
+                    <p class="program-category__desc">Masterclass, incontri con gli autori, tavole rotonde e proiezioni speciali con i protagonisti del cinema.</p>
                 </a>
 
             </div>
@@ -86,25 +85,26 @@ immagine_alt: Locandina della XXIV edizione del B.A. Film Festival, 2026
 
             
     <!-- Filter Bar -->
-    <div style="max-width:var(--max-width,1200px);margin:0 auto;padding:1.5rem 2rem 0;">
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <span style="font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;color:#555;margin-right:0.5rem;">Filtra:</span>
+    <div class="filtri-programma">
+      <p class="filtri-programma__titolo" id="filtra-titolo">Filtra</p>
+      <div class="filtri-programma__elenco" role="group" aria-labelledby="filtra-titolo">
         <button class="filter-tag filter-tag--active" data-filter="all" onclick="filterEvents('all',this)">Tutti</button>
         <button class="filter-tag" data-filter="Evento speciale" onclick="filterEvents('Evento speciale',this)">Evento Speciale</button>
         <button class="filter-tag" data-filter="Concorso" onclick="filterEvents('Concorso',this)">Concorso</button>
         <button class="filter-tag" data-filter="Masterclass" onclick="filterEvents('Masterclass',this)">Masterclass</button>
         <button class="filter-tag" data-filter="Made in Italy Scuole" onclick="filterEvents('Made in Italy Scuole',this)">Made in Italy Scuole</button>
         <button class="filter-tag" data-filter="BAFF in Libreria" onclick="filterEvents('BAFF in Libreria',this)">BAFF in Libreria</button>
-        <button class="filter-tag" data-filter="Evento speciale" onclick="filterEvents('Evento speciale',this)">Evento Speciale</button>
       </div>
     </div>
     <style>
-    .filter-tag {
-      display:inline-block;padding:0.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;
-      border:1px solid #ddd;border-radius:20px;background:#fff;color:#555;cursor:pointer;transition:all 0.2s;
-    }
-    .filter-tag:hover { border-color:#CC0000;color:#CC0000; }
-    .filter-tag--active { background:#CC0000;color:#fff;border-color:#CC0000; }
+    .filtri-programma { margin: 0 0 var(--s-5); }
+    .filtri-programma__titolo { margin: 0 0 var(--s-2) !important; font: 700 var(--fs-etichetta)/1.3 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--notte); }
+    .filtri-programma__elenco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); max-width: 640px; }
+    @media (min-width: 768px) { .filtri-programma__elenco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .filter-tag { width: 100%; justify-content: flex-start !important; padding: 0 var(--s-3); font: 600 0.9375rem/1.2 var(--font-body);
+      border: var(--bordo) solid var(--notte); background: #fff; color: var(--notte); cursor: pointer; text-align: left; }
+    .filter-tag:hover { border-color: var(--rosso); color: var(--rosso); }
+    .filter-tag--active, .filter-tag--active:hover { background: var(--notte); color: #fff; border-color: var(--notte); }
     </style>
     <script>
     function filterEvents(tag, btn) {

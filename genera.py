@@ -332,7 +332,7 @@ def impagina(pag, corpo, esistenti):
         hreflang = ('<link rel="alternate" hreflang="it" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
                     '<link rel="alternate" hreflang="x-default" href="%s">\n') % (u_it, u_en, u_it)
     css = ['css/fonts.css', 'css/style.css'] + ['css/' + c.strip() for c in fm.get('css', '').split(',') if c.strip()] + ['css/sito.css']
-    js = ['js/' + j.strip() for j in fm.get('js', '').split(',') if j.strip()] + ['js/main.js', 'js/search.js']
+    js = ['js/' + j.strip() for j in fm.get('js', '').split(',') if j.strip()] + ['js/main.js', 'js/search.js', 'js/leggi.js']
     b = base_di(rel)
     link_css = ''.join('<link rel="stylesheet" href="%s%s?v=%s">\n' % (b, c, versione(c)) for c in css)
     script_js = ''.join('<script src="%s%s?v=%s" defer></script>\n' % (b, j, versione(j)) for j in js)
@@ -463,39 +463,41 @@ def b_apertura(pag):
     loc = ED_PER_ANNO[ed['anno']]['copertina']
     img = immagine(rel, loc['file480'], None, loc['alt'], 800, 1120, caricamento='eager', priorita=True)
     if lingua == 'it':
-        occhiello = '%s edizione &middot; %s &middot; Busto Arsizio' % (ed['numero'], ed['date_it'])
+        occhiello = '%s edizione &middot; %s' % (ed['numero'], ed['date_it'])
         titolo = 'A Busto il cinema si vede dalla platea'
         if mod == 'dopo':
-            stato = ('<p class="apertura__stato"><strong>La %s edizione si è conclusa.</strong> Grazie a chi c’era. '
-                     'La %s edizione è <em>in arrivo</em>: le date saranno pubblicate qui.</p>') % (ed['numero'], pross['numero'])
-            azioni = [('Rivedi la %s edizione' % ed['numero'], '#xxiv', True), ('Archivio', 'archivio.html', False)]
+            stato = ('<p class="apertura__stato"><strong>%s edizione conclusa.</strong> '
+                     'La %s è <em>in arrivo</em>.</p>') % (ed['numero'], pross['numero'])
+            azioni = [('%s edizione' % ed['numero'], '#xxiv', True), ('Archivio', 'archivio.html', False)]
         elif mod == 'durante':
             stato = '<p class="apertura__stato"><strong>Il festival è in corso.</strong></p>'
             azioni = [('Programma', 'programma.html', True), ('Biglietti', 'biglietteria.html', False)]
         else:
             stato = '<p class="apertura__stato"><strong>Dal %s.</strong></p>' % ed['date_it']
             azioni = [('Programma', 'programma.html', True), ('Biglietti', 'biglietteria.html', False)]
-        didascalia = 'Locandina %d, illustrazione di %s' % (ed['anno'], ed['locandina_credito'])
+        didascalia = 'Locandina %d di %s' % (ed['anno'], ed['locandina_credito'])
     else:
-        occhiello = '%s edition &middot; %s &middot; Busto Arsizio, Italy' % (ed['numero'], ed['date_en'])
+        occhiello = '%s edition &middot; %s' % (ed['numero'], ed['date_en'])
         titolo = 'In Busto Arsizio, cinema is seen from the stalls'
         if mod == 'dopo':
-            stato = ('<p class="apertura__stato"><strong>The %s edition is over.</strong> Thank you for coming. '
-                     'The %s edition is <em>coming soon</em>: dates will be published here.</p>') % (ed['numero'], pross['numero'])
-            azioni = [('Look back at the %s edition' % ed['numero'], '#xxiv', True), ('Archive', 'en/archivio.html', False)]
+            stato = ('<p class="apertura__stato"><strong>The %s edition is over.</strong> '
+                     'The %s is <em>coming soon</em>.</p>') % (ed['numero'], pross['numero'])
+            azioni = [('%s edition' % ed['numero'], '#xxiv', True), ('Archive', 'en/archivio.html', False)]
         else:
             stato = '<p class="apertura__stato"><strong>%s</strong></p>' % ed['date_en']
             azioni = [('Programme', 'en/programma.html', True), ('Tickets', 'en/biglietteria.html', False)]
-        didascalia = '%d poster, illustration by %s' % (ed['anno'], ed['locandina_credito'])
+        didascalia = '%d poster by %s' % (ed['anno'], ed['locandina_credito'])
     puls = ''.join('<a class="pulsante%s" href="%s">%s</a>' % ('' if p else ' pulsante--chiaro', collega(rel, h), esc(t))
                    for t, h, p in azioni)
+    # Sul telefono: titolo a tutta larghezza, poi due colonne uguali (locandina 2:3 | stato e pulsanti)
     return (
         '<section class="apertura" aria-labelledby="apertura-titolo">\n<div class="apertura__dentro">\n'
-        '<figure class="apertura__locandina">%s<figcaption>%s</figcaption></figure>\n'
-        '<div class="apertura__testo"><p class="occhiello">%s</p>'
-        '<h1 class="apertura__titolo" id="apertura-titolo">%s</h1>%s<div class="azioni">%s</div></div>\n'
+        '<div class="apertura__testa"><p class="occhiello">%s</p>'
+        '<h1 class="apertura__titolo" id="apertura-titolo">%s</h1></div>\n'
+        '<figure class="apertura__locandina">%s</figure>\n'
+        '<div class="apertura__lato"><p class="apertura__credito">%s</p>%s<div class="azioni">%s</div></div>\n'
         '</div>\n</section>'
-    ) % (img, didascalia, occhiello, titolo, stato, puls)
+    ) % (occhiello, titolo, img, didascalia, stato, puls)
 
 
 def b_citazioni(pag):
@@ -513,7 +515,13 @@ def b_citazioni(pag):
             '<p class="citazione__link"><a href="%s" target="_blank" rel="noopener">%s<span class="vh"> (PDF, %s)</span></a></p></li>' % (
                 tipo, frase, esc(c['testata']), c['data'], data_lunga(c['data'], lingua), etichetta, href,
                 'Leggi l’articolo' if lingua == 'it' else 'Read the article (Italian)', esc(c['testata'])))
-    return '<ul class="citazioni">%s</ul>' % ''.join(voci)
+    # tre citazioni in vista, le altre dietro un'apertura (testi brevi sul telefono)
+    if len(voci) <= 3:
+        return '<ul class="citazioni">%s</ul>' % ''.join(voci)
+    altre = len(voci) - 3
+    etichetta = ('Altre %d citazioni' % altre) if lingua == 'it' else ('%d more quotes' % altre)
+    return ('<ul class="citazioni">%s</ul><details class="apri"><summary>%s</summary>'
+            '<ul class="citazioni">%s</ul></details>') % (''.join(voci[:3]), etichetta, ''.join(voci[3:]))
 
 
 def scheda_edizione(rel, e, lingua, classe='scheda-ed'):
