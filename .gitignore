@@ -12,3 +12,5 @@ Thumbs.db
 
 # Vercel
 .vercel/
+_site/
+__pycache__/

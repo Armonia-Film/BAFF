@@ -1,4 +1,3 @@
-document.documentElement.classList.add('js');
 /* ============================================
    B.A. Film Festival — Main JavaScript
    ============================================ */
@@ -19,49 +18,36 @@ document.addEventListener('DOMContentLoaded', () => {
         lastScroll = currentScroll;
     });
 
-    // --- Mobile menu ---
+    // --- Menu (6 voci, uguale su telefono e computer) ---
     const burgerBtn = document.getElementById('burgerBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    const mobileMenuClose = document.getElementById('mobileMenuClose');
-
-    function openMobileMenu() {
-        mobileMenu.classList.add('is-open');
-        burgerBtn.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        document.body.classList.add('menu-open');
-    }
-
-    function closeMobileMenu() {
-        mobileMenu.classList.remove('is-open');
-        burgerBtn.classList.remove('active');
-        document.body.style.overflow = '';
-        document.body.classList.remove('menu-open');
-    }
-
-    if (burgerBtn && mobileMenu) {
-        burgerBtn.addEventListener('click', () => {
-            if (mobileMenu.classList.contains('is-open')) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
-            }
-        });
-
-        if (mobileMenuClose) {
-            mobileMenuClose.addEventListener('click', closeMobileMenu);
-        }
-
-        // Close on backdrop click (outside content)
-        mobileMenu.addEventListener('click', (e) => {
-            if (e.target === mobileMenu) {
-                closeMobileMenu();
-            }
-        });
-
-        // Close on Escape key
+    const menu = document.getElementById('menu');
+    if (burgerBtn && menu) {
+        const testo = burgerBtn.querySelector('.testata__menu-testo');
+        const apri = (si) => {
+            document.body.classList.toggle('menu-aperto', si);
+            burgerBtn.setAttribute('aria-expanded', si ? 'true' : 'false');
+            if (testo) testo.textContent = si ? burgerBtn.dataset.chiudi : burgerBtn.dataset.apri;
+        };
+        burgerBtn.addEventListener('click', () => apri(!document.body.classList.contains('menu-aperto')));
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
-                closeMobileMenu();
+            if (e.key === 'Escape') {
+                if (document.body.classList.contains('menu-aperto')) { apri(false); burgerBtn.focus(); }
+                menu.querySelectorAll('.menu__apri[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+            }
+        });
+        window.matchMedia('(min-width: 1024px)').addEventListener('change', () => apri(false));
+        menu.querySelectorAll('.menu__apri').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const aperto = btn.getAttribute('aria-expanded') === 'true';
+                if (window.matchMedia('(min-width: 1024px)').matches) {
+                    menu.querySelectorAll('.menu__apri').forEach(b => b.setAttribute('aria-expanded', 'false'));
+                }
+                btn.setAttribute('aria-expanded', aperto ? 'false' : 'true');
+            });
+        });
+        document.addEventListener('click', (e) => {
+            if (window.matchMedia('(min-width: 1024px)').matches && !menu.contains(e.target)) {
+                menu.querySelectorAll('.menu__apri').forEach(b => b.setAttribute('aria-expanded', 'false'));
             }
         });
     }

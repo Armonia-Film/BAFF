@@ -1,0 +1,974 @@
+#!/usr/bin/env python3
+"""Generatore del sito baff.it.
+
+Uso:  python3 genera.py            -> costruisce il sito in _site/
+      python3 genera.py --servi    -> costruisce e lo serve su http://127.0.0.1:8080
+
+Solo libreria standard di Python (3.9 o successivo): niente da installare, né in
+locale né su Vercel. Le regole sono in CLAUDE.md; in breve:
+- i contenuti delle pagine stanno in sorgente/pagine/ (stesso percorso dell'URL);
+- i dati (edizioni, rassegna stampa, citazioni, menu, sito) in sorgente/dati/;
+- intestazione, menu, piè di pagina, <head>, sitemap, robots e indice della ricerca
+  li scrive questo file: non si correggono mai a mano in _site/.
+"""
+import datetime
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import sys
+
+RADICE = os.path.dirname(os.path.abspath(__file__))
+SORGENTE = os.path.join(RADICE, 'sorgente')
+PAGINE = os.path.join(SORGENTE, 'pagine')
+DATI = os.path.join(SORGENTE, 'dati')
+USCITA = os.path.join(RADICE, '_site')
+
+# Cartelle e file copiati così come sono nel sito pubblicato.
+STATICI = ['css', 'js', 'fonts', 'images', 'docs', 'documenti',
+           'favicon.ico', 'apple-touch-icon.png', 'BAFF_Statuto.pdf']
+ESCLUSI = {'REGISTRO.csv'}
+# Pagine fuori dall'indice della ricerca: le notizie non verificate (vedi DA-VERIFICARE-ORGANIZZAZIONE.md).
+FUORI_RICERCA = {'news.html', 'en/news.html'}
+
+# Coppie di pagine con nome diverso fra italiano e inglese.
+COPPIE_SPECIALI = {'note-legali.html': 'en/legal.html', 'stampa.html': 'en/press.html'}
+
+# Voce di menu accesa per ogni pagina (nome del file senza cartella).
+MENU_PAGINA = {
+    'programma': 'programma', 'news': 'programma',
+    'selezione': 'film', 'giuria': 'film', 'ospiti': 'film', 'iscrivi-il-tuo-film': 'film',
+    'biglietteria': 'biglietti', 'shop': 'biglietti',
+    'archivio': 'archivio', 'immagini': 'archivio', 'rassegna-stampa': 'archivio', 'storia': 'archivio',
+    'luoghi': 'vieni', 'contatti': 'vieni', 'scuole': 'vieni',
+    'stampa': 'stampa', 'press': 'stampa', 'accreditamenti': 'stampa', 'comunicati': 'stampa',
+    'sponsor': 'stampa', 'sostieni': 'stampa',
+}
+
+OGGI = datetime.date.today()
+MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto',
+        'settembre', 'ottobre', 'novembre', 'dicembre']
+MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+          'September', 'October', 'November', 'December']
+
+
+def carica(nome):
+    with open(os.path.join(DATI, nome), encoding='utf-8') as f:
+        return json.load(f)
+
+
+SITO = carica('sito.json')
+MENU = carica('menu.json')
+EDIZIONI = carica('edizioni.json')
+RASSEGNA = carica('rassegna.json')
+CITAZIONI = carica('citazioni.json')
+ED_PER_ANNO = {e['anno']: e for e in EDIZIONI}
+ERRORI = []
+
+
+def esc(s):
+    return html.escape(s or '', quote=True)
+
+
+def data_lunga(iso, lingua='it'):
+    if not iso:
+        return ''
+    a, m, g = [int(x) for x in iso.split('-')]
+    if lingua == 'en':
+        return '%d %s %d' % (g, MONTHS[m - 1], a)
+    return '%d %s %d' % (g, MESI[m - 1], a)
+
+
+def migliaia(n):
+    return '{:,}'.format(n).replace(',', '.')
+
+
+def versione(percorso):
+    """Impronta del file, per forzare il rinnovo della cache quando cambia."""
+    p = os.path.join(RADICE, percorso)
+    with open(p, 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+def modalita():
+    ed = SITO['edizione_corrente']
+    inizio = datetime.date.fromisoformat(ed['inizio'])
+    fine = datetime.date.fromisoformat(ed['fine'])
+    if OGGI < inizio:
+        return 'prima'
+    if OGGI <= fine:
+        return 'durante'
+    return 'dopo'
+
+
+# --------------------------------------------------------------------------
+# Lettura delle pagine
+# --------------------------------------------------------------------------
+
+def leggi_pagina(rel):
+    with open(os.path.join(PAGINE, rel), encoding='utf-8') as f:
+        t = f.read()
+    fm = {}
+    if t.startswith('---\n'):
+        fine = t.index('\n---\n', 4)
+        for riga in t[4:fine].split('\n'):
+            if ':' in riga:
+                k, v = riga.split(':', 1)
+                fm[k.strip()] = v.strip()
+        t = t[fine + 5:]
+    testa = ''
+    m = re.search(r'<!-- @testa -->\n(.*?)\n<!-- @fine-testa -->\n', t, re.S)
+    if m:
+        testa = m.group(1)
+        t = t[:m.start()] + t[m.end():]
+    script = ''
+    m = re.search(r'<!-- @script -->\n(.*?)\n<!-- @fine-script -->\n?', t, re.S)
+    if m:
+        script = m.group(1)
+        t = t[:m.start()] + t[m.end():]
+    lingua = 'en' if rel.startswith('en/') else 'it'
+    return {'rel': rel, 'fm': fm, 'testa': testa, 'corpo': t, 'script': script, 'lingua': lingua}
+
+
+def tutte_le_pagine():
+    out = []
+    for cartella, _, files in os.walk(PAGINE):
+        for f in files:
+            if f.endswith('.html'):
+                out.append(os.path.relpath(os.path.join(cartella, f), PAGINE).replace(os.sep, '/'))
+    return sorted(out)
+
+
+# --------------------------------------------------------------------------
+# Collegamenti e lingua
+# --------------------------------------------------------------------------
+
+def base_di(rel):
+    return '../' * rel.count('/')
+
+
+def assoluto(href):
+    return bool(re.match(r'^(https?:|mailto:|tel:|#|data:|javascript:)', href))
+
+
+def collega(rel, radice_href):
+    """Da un percorso dalla radice del sito a un collegamento relativo alla pagina."""
+    if assoluto(radice_href):
+        return radice_href
+    return base_di(rel) + radice_href
+
+
+def corrispondente(rel, esistenti):
+    if rel.startswith('en/'):
+        for it, en in COPPIE_SPECIALI.items():
+            if en == rel:
+                return it if it in esistenti else None
+        it = rel[3:]
+        return it if it in esistenti else None
+    en = COPPIE_SPECIALI.get(rel, 'en/' + rel)
+    return en if en in esistenti else None
+
+
+# --------------------------------------------------------------------------
+# Intestazione, menu, piè di pagina
+# --------------------------------------------------------------------------
+
+FRECCIA = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+           'stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>')
+LENTE = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+         'stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>')
+
+
+def voci_menu(lingua):
+    voci = []
+    for v in MENU[lingua]:
+        def r(h):
+            if assoluto(h):
+                return h
+            if lingua == 'en':
+                return h[3:] if h.startswith('../') else 'en/' + h
+            return h
+        voci.append(dict(v, href=r(v['href']), sotto=[(e, r(h)) for e, h in v.get('sotto', [])]))
+    return voci
+
+
+def testata(pag, esistenti):
+    rel, lingua = pag['rel'], pag['lingua']
+    nome = os.path.basename(rel)[:-5]
+    attiva = pag['fm'].get('menu') or MENU_PAGINA.get(nome, '')
+    home = 'en/index.html' if lingua == 'en' else 'index.html'
+    altra = corrispondente(rel, esistenti)
+    if lingua == 'it':
+        lingua_href = altra or 'en/index.html'
+        lingua_txt, lingua_cod, lingua_nome = 'EN', 'en', 'English'
+    else:
+        lingua_href = altra or 'index.html'
+        lingua_txt, lingua_cod, lingua_nome = 'IT', 'it', 'Italiano'
+    t = {'it': ('Menu', 'Chiudi', 'Cerca nel sito', 'Menu principale', 'Apri il sottomenu di'),
+         'en': ('Menu', 'Close', 'Search the site', 'Main menu', 'Open the submenu of')}[lingua]
+    righe = []
+    for v in voci_menu(lingua):
+        corrente = v['chiave'] == attiva
+        cls = 'menu__voce' + (' menu__voce--attiva' if corrente else '') + (' menu__voce--pulsante' if v.get('pulsante') else '')
+        aria = ' aria-current="page"' if collega(rel, v['href']) == collega(rel, rel) else ''
+        link = '<a class="menu__link" href="%s"%s>%s</a>' % (collega(rel, v['href']), aria, esc(v['etichetta']))
+        if v['sotto']:
+            idm = 'sotto-' + v['chiave']
+            bott = ('<button class="menu__apri" type="button" aria-expanded="false" aria-controls="%s">'
+                    '<span class="vh">%s %s</span>%s</button>' % (idm, t[4], esc(v['etichetta']), FRECCIA))
+            sotto = ''.join('<li><a href="%s">%s</a></li>' % (collega(rel, h), esc(e)) for e, h in v['sotto'])
+            righe.append('<li class="%s">%s%s<ul class="menu__sotto" id="%s">%s</ul></li>' % (cls, link, bott, idm, sotto))
+        else:
+            righe.append('<li class="%s">%s</li>' % (cls, link))
+    biglietti = [v for v in voci_menu(lingua) if v.get('pulsante')][0]
+    return (
+        '<header class="testata" id="header">\n'
+        '  <div class="testata__barra">\n'
+        '    <a class="testata__logo" href="%(home)s"><img src="%(logo)s" alt="B.A. Film Festival, %(home_txt)s" width="410" height="280"></a>\n'
+        '    <nav class="menu" id="menu" aria-label="%(aria_menu)s"><ul class="menu__lista">%(voci)s</ul></nav>\n'
+        '    <div class="testata__azioni">\n'
+        '      <a class="testata__biglietti" href="%(big_href)s">%(big_txt)s</a>\n'
+        '      <button class="search-trigger testata__icona" type="button" aria-label="%(cerca)s">%(lente)s</button>\n'
+        '      <a class="testata__lingua" href="%(lingua_href)s" hreflang="%(lingua_cod)s" lang="%(lingua_cod)s" title="%(lingua_nome)s">%(lingua_txt)s</a>\n'
+        '      <button class="testata__menu" id="burgerBtn" type="button" aria-expanded="false" aria-controls="menu" data-apri="%(apri)s" data-chiudi="%(chiudi)s"><span class="testata__menu-segno" aria-hidden="true"></span><span class="testata__menu-testo">%(apri)s</span></button>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</header>\n'
+    ) % {
+        'home': collega(rel, home), 'logo': collega(rel, 'images/logo-baff-header.png'),
+        'home_txt': 'home' if lingua == 'it' else 'home page',
+        'aria_menu': t[3], 'voci': ''.join(righe), 'cerca': t[2], 'lente': LENTE,
+        'big_href': collega(rel, biglietti['href']), 'big_txt': esc(biglietti['etichetta']),
+        'lingua_href': collega(rel, lingua_href), 'lingua_cod': lingua_cod, 'lingua_txt': lingua_txt,
+        'lingua_nome': lingua_nome, 'apri': t[0], 'chiudi': t[1],
+    }
+
+
+def piede(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    colonne = MENU['piede_' + lingua]
+    blocchi = []
+    for titolo, voci in colonne:
+        link = ''.join('<li><a href="%s">%s</a></li>' % (
+            collega(rel, h if lingua == 'it' else 'en/' + h), esc(e)) for e, h in voci)
+        blocchi.append('<div class="piede__col"><h2 class="piede__titolo">%s</h2><ul>%s</ul></div>' % (esc(titolo), link))
+    social = ''.join('<li><a href="%s" rel="noopener noreferrer" target="_blank">%s</a></li>' % (esc(u), esc(n))
+                     for n, u in SITO['social'].items())
+    social += '<li><a href="%s" rel="noopener noreferrer" target="_blank">Istituto Antonioni</a></li>' % SITO['istituto_antonioni']
+    blocchi.append('<div class="piede__col"><h2 class="piede__titolo">%s</h2><ul>%s</ul></div>' % (
+        'Seguici' if lingua == 'it' else 'Follow us', social))
+    if lingua == 'it':
+        legale = [('Privacy', 'privacy.html'), ('Cookie', 'cookie.html'), ('Note legali', 'note-legali.html')]
+        motto = 'Il cinema a Busto Arsizio, dal 2003.'
+        diritti = '&copy; %d Associazione B.A. Film Festival, Busto Arsizio' % OGGI.year
+    else:
+        legale = [('Privacy', 'en/privacy.html'), ('Cookies', 'en/cookie.html'), ('Legal notes', 'en/legal.html')]
+        motto = 'Cinema in Busto Arsizio, since 2003.'
+        diritti = '&copy; %d B.A. Film Festival, Busto Arsizio (Italy)' % OGGI.year
+    return (
+        '<footer class="piede">\n<div class="piede__dentro">\n'
+        '<div class="piede__marchio"><img src="%s" alt="B.A. Film Festival" width="600" height="409" loading="lazy">'
+        '<p>%s</p><p><a href="mailto:%s">%s</a></p></div>\n'
+        '<div class="piede__colonne">%s</div>\n'
+        '<div class="piede__fondo"><p>%s</p><ul>%s</ul></div>\n'
+        '</div>\n</footer>\n'
+    ) % (collega(rel, 'images/logo-baff.png'), motto, SITO['email'], SITO['email'], ''.join(blocchi), diritti,
+         ''.join('<li><a href="%s">%s</a></li>' % (collega(rel, h), e) for e, h in legale))
+
+
+def cookie_e_ricerca(lingua):
+    if lingua == 'it':
+        testo = ('Questo sito usa solo cookie tecnici. I video di YouTube si caricano solo se li avvii tu. '
+                 '<a href="%s">Privacy</a> e <a href="%s">Cookie</a>.')
+        ok, no, cerca, chiudi, aiuto = 'Accetta', 'Rifiuta', 'Cerca nel sito…', 'Chiudi la ricerca', 'Scrivi per cercare: pagine, edizioni, ospiti, film.'
+    else:
+        testo = ('This site only uses technical cookies. YouTube videos load only if you start them. '
+                 '<a href="%s">Privacy</a> and <a href="%s">Cookies</a>.')
+        ok, no, cerca, chiudi, aiuto = 'Accept', 'Decline', 'Search the site…', 'Close search', 'Type to search pages, editions, guests and films.'
+    return testo, ok, no, cerca, chiudi, aiuto
+
+
+def json_ld_sito(pag):
+    if pag['rel'] not in ('index.html', 'en/index.html'):
+        return ''
+    ed = SITO['edizione_corrente']
+    dati = [
+        {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'B.A. Film Festival',
+         'alternateName': 'BAFF', 'url': SITO['dominio'] + '/',
+         'logo': SITO['dominio'] + '/images/icona-baff-512.png', 'email': SITO['email'],
+         'sameAs': list(SITO['social'].values())},
+        {'@context': 'https://schema.org', '@type': 'Festival',
+         'name': 'B.A. Film Festival, %s edizione' % ed['numero'],
+         'startDate': ed['inizio'], 'endDate': ed['fine'],
+         'eventStatus': 'https://schema.org/EventScheduled',
+         'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+         'location': {'@type': 'Place', 'name': 'Busto Arsizio',
+                      'address': {'@type': 'PostalAddress', 'addressLocality': 'Busto Arsizio',
+                                  'addressRegion': 'VA', 'addressCountry': 'IT'}},
+         'image': SITO['dominio'] + '/images/og-baff-2026.jpg',
+         'organizer': {'@type': 'Organization', 'name': 'B.A. Film Festival', 'url': SITO['dominio'] + '/'},
+         'url': SITO['dominio'] + '/'},
+    ]
+    return '\n'.join('<script type="application/ld+json">%s</script>' % json.dumps(d, ensure_ascii=False) for d in dati)
+
+
+def impagina(pag, corpo, esistenti):
+    rel, lingua, fm = pag['rel'], pag['lingua'], pag['fm']
+    url = SITO['dominio'] + '/' + rel
+    if rel == 'index.html':
+        url = SITO['dominio'] + '/'
+    titolo = fm.get('titolo', 'B.A. Film Festival')
+    descr = fm.get('descrizione', '')
+    img = fm.get('immagine') or 'images/og-baff-2026.jpg'
+    img_alt = fm.get('immagine_alt') or 'Locandina della XXIV edizione del B.A. Film Festival, 2026'
+    altra = corrispondente(rel, esistenti)
+    hreflang = ''
+    if altra:
+        it, en = (rel, altra) if lingua == 'it' else (altra, rel)
+        u_it = SITO['dominio'] + ('/' if it == 'index.html' else '/' + it)
+        u_en = SITO['dominio'] + '/' + en
+        hreflang = ('<link rel="alternate" hreflang="it" href="%s">\n<link rel="alternate" hreflang="en" href="%s">\n'
+                    '<link rel="alternate" hreflang="x-default" href="%s">\n') % (u_it, u_en, u_it)
+    css = ['css/fonts.css', 'css/style.css'] + ['css/' + c.strip() for c in fm.get('css', '').split(',') if c.strip()] + ['css/sito.css']
+    js = ['js/' + j.strip() for j in fm.get('js', '').split(',') if j.strip()] + ['js/main.js', 'js/search.js']
+    b = base_di(rel)
+    link_css = ''.join('<link rel="stylesheet" href="%s%s?v=%s">\n' % (b, c, versione(c)) for c in css)
+    script_js = ''.join('<script src="%s%s?v=%s" defer></script>\n' % (b, j, versione(j)) for j in js)
+    robots = '<meta name="robots" content="%s">\n' % esc(fm['robots']) if fm.get('robots') else ''
+    testo_cookie, ok, no, cerca, chiudi, aiuto = cookie_e_ricerca(lingua)
+    if lingua == 'it':
+        privacy, cookie_p = 'privacy.html', 'cookie.html'
+    else:
+        privacy, cookie_p = 'en/privacy.html', 'en/cookie.html'
+    salta = 'Vai al contenuto' if lingua == 'it' else 'Skip to content'
+    corpo_classe = ' class="%s"' % esc(fm['classe']) if fm.get('classe') else ''
+    return (
+        '<!DOCTYPE html>\n<html lang="%(lingua)s">\n<head>\n'
+        '<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        '<title>%(titolo)s</title>\n<meta name="description" content="%(descr)s">\n%(robots)s'
+        '<link rel="canonical" href="%(url)s">\n%(hreflang)s'
+        '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+        '<meta name="theme-color" content="#132c49">\n'
+        '<meta property="og:type" content="website">\n<meta property="og:site_name" content="B.A. Film Festival">\n'
+        '<meta property="og:title" content="%(titolo)s">\n<meta property="og:description" content="%(descr)s">\n'
+        '<meta property="og:url" content="%(url)s">\n<meta property="og:image" content="%(dominio)s/%(img)s">\n'
+        '<meta property="og:image:alt" content="%(img_alt)s">\n<meta property="og:locale" content="%(locale)s">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="%(titolo)s">\n'
+        '<meta name="twitter:description" content="%(descr)s">\n<meta name="twitter:image" content="%(dominio)s/%(img)s">\n'
+        '<link rel="preload" href="%(b)sfonts/montserrat-latin-530fdd.woff2" as="font" type="font/woff2" crossorigin>\n'
+        '%(css)s<script>document.documentElement.classList.add(\'js\')</script>\n%(ld)s%(testa)s'
+        '</head>\n<body%(corpo_classe)s>\n'
+        '<a href="#main-content" class="skip-link">%(salta)s</a>\n'
+        '%(testata)s'
+        '<main id="main-content">\n%(corpo)s\n</main>\n'
+        '%(piede)s'
+        '<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie">'
+        '<div class="cookie-banner__container"><p class="cookie-banner__text">%(cookie)s</p>'
+        '<div class="cookie-banner__actions"><button class="cookie-banner__btn cookie-banner__btn--accept" id="cookieAccept" type="button">%(ok)s</button>'
+        '<button class="cookie-banner__btn cookie-banner__btn--reject" id="cookieReject" type="button">%(no)s</button></div></div></div>\n'
+        '<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="%(cerca_t)s">'
+        '<div id="searchOverlayBackdrop" class="search-overlay__backdrop"></div><div class="search-overlay__panel">'
+        '<div class="search-overlay__header"><div class="search-overlay__input-wrap">%(lente)s'
+        '<input type="search" id="searchInput" class="search-overlay__input" placeholder="%(cerca_t)s" autocomplete="off" spellcheck="false" aria-label="%(cerca_t)s"></div>'
+        '<button class="search-overlay__close" id="searchClose" type="button" aria-label="%(chiudi)s">'
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>'
+        '<div class="search-overlay__body" id="searchResults" data-indice="%(b)sjs/indice-ricerca.js?v=%(v_indice)s" data-base="%(b)s"><p class="search-overlay__hint">%(aiuto)s</p></div></div></div>\n'
+        '%(js)s%(script)s</body>\n</html>\n'
+    ) % {
+        'lingua': lingua, 'titolo': esc(titolo), 'descr': esc(descr), 'robots': robots, 'url': url,
+        'hreflang': hreflang, 'dominio': SITO['dominio'], 'img': esc(img), 'img_alt': esc(img_alt),
+        'locale': 'it_IT' if lingua == 'it' else 'en_GB', 'b': b, 'css': link_css,
+        'ld': json_ld_sito(pag) + ('\n' if json_ld_sito(pag) else ''),
+        'testa': (pag['testa'] + '\n') if pag['testa'] else '', 'corpo_classe': corpo_classe, 'salta': salta,
+        'testata': testata(pag, esistenti), 'corpo': corpo, 'piede': piede(pag),
+        'cookie': testo_cookie % (collega(rel, privacy), collega(rel, cookie_p)), 'ok': ok, 'no': no,
+        'cerca_t': cerca, 'chiudi': chiudi, 'aiuto': aiuto, 'lente': LENTE, 'v_indice': INDICE_VERSIONE[0],
+        'js': script_js, 'script': (pag['script'] + '\n') if pag['script'] else '',
+    }
+
+
+INDICE_VERSIONE = ['0']
+
+
+# --------------------------------------------------------------------------
+# Blocchi generati dai dati (si inseriscono con <!-- @inserisci nome -->)
+# --------------------------------------------------------------------------
+
+def dimensioni(percorso):
+    """Larghezza e altezza di un file WebP, PNG o JPEG letti dall'intestazione (senza librerie)."""
+    with open(os.path.join(RADICE, percorso), 'rb') as f:
+        d = f.read(65536)
+    if d[:4] == b'RIFF' and d[8:12] == b'WEBP':
+        tipo = d[12:16]
+        if tipo == b'VP8 ':
+            return (int.from_bytes(d[26:28], 'little') & 0x3fff, int.from_bytes(d[28:30], 'little') & 0x3fff)
+        if tipo == b'VP8L':
+            b = int.from_bytes(d[21:25], 'little')
+            return ((b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1)
+        if tipo == b'VP8X':
+            return (int.from_bytes(d[24:27], 'little') + 1, int.from_bytes(d[27:30], 'little') + 1)
+    if d[:8] == b'\x89PNG\r\n\x1a\n':
+        return (int.from_bytes(d[16:20], 'big'), int.from_bytes(d[20:24], 'big'))
+    if d[:2] == b'\xff\xd8':
+        i = 2
+        while i < len(d) - 9:
+            if d[i] != 0xff:
+                i += 1
+                continue
+            m = d[i + 1]
+            if m in (0xc0, 0xc1, 0xc2):
+                return (int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big'))
+            i += 2 + int.from_bytes(d[i + 2:i + 4], 'big')
+    raise ValueError('dimensioni non lette: ' + percorso)
+
+
+def immagine(rel, src, src480, alt, larg=None, alt_=None, classe='', caricamento='lazy', sizes='100vw', priorita=False):
+    """<img> con versione ridotta (-480) e grande; dimensioni lette dal file e dichiarate."""
+    b = base_di(rel)
+    larg, alt_ = dimensioni(src)
+    srcset = ''
+    if src480 and src480 != src:
+        srcset = ' srcset="%s%s 480w, %s%s %dw" sizes="%s"' % (b, src480, b, src, larg, sizes)
+    attr = ' fetchpriority="high"' if priorita else ''
+    return '<img src="%s%s"%s width="%d" height="%d" alt="%s" loading="%s" decoding="async"%s%s>' % (
+        b, src, srcset, larg, alt_, esc(alt), caricamento, attr, (' class="%s"' % classe) if classe else '')
+
+
+def conta_foto():
+    return sum(e.get('foto_galleria') or 0 for e in EDIZIONI)
+
+
+def articoli():
+    return [v for v in RASSEGNA if v['tipo'] == 'articolo']
+
+
+def b_numeri(pag):
+    lingua = pag['lingua']
+    n_ed = len(EDIZIONI)
+    voci = [('2003', 'il primo anno del festival' if lingua == 'it' else 'the first edition'),
+            (str(n_ed), 'edizioni' if lingua == 'it' else 'editions'),
+            (migliaia(conta_foto()), 'foto d’archivio' if lingua == 'it' else 'archive photos'),
+            (str(len(articoli())), 'articoli di stampa raccolti' if lingua == 'it' else 'press articles collected')]
+    return '<ul class="numeri">%s</ul>' % ''.join(
+        '<li><strong>%s</strong><span>%s</span></li>' % (n, esc(t)) for n, t in voci)
+
+
+def b_apertura(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    ed = SITO['edizione_corrente']
+    pross = SITO['prossima_edizione']
+    mod = modalita()
+    loc = ED_PER_ANNO[ed['anno']]['copertina']
+    img = immagine(rel, loc['file480'], None, loc['alt'], 800, 1120, caricamento='eager', priorita=True)
+    if lingua == 'it':
+        occhiello = '%s edizione &middot; %s &middot; Busto Arsizio' % (ed['numero'], ed['date_it'])
+        titolo = 'A Busto il cinema si vede dalla platea'
+        if mod == 'dopo':
+            stato = ('<p class="apertura__stato"><strong>La %s edizione si è conclusa.</strong> Grazie a chi c’era. '
+                     'La %s edizione è <em>in arrivo</em>: le date saranno pubblicate qui.</p>') % (ed['numero'], pross['numero'])
+            azioni = [('Rivedi la %s edizione' % ed['numero'], '#xxiv', True), ('Archivio', 'archivio.html', False)]
+        elif mod == 'durante':
+            stato = '<p class="apertura__stato"><strong>Il festival è in corso.</strong></p>'
+            azioni = [('Programma', 'programma.html', True), ('Biglietti', 'biglietteria.html', False)]
+        else:
+            stato = '<p class="apertura__stato"><strong>Dal %s.</strong></p>' % ed['date_it']
+            azioni = [('Programma', 'programma.html', True), ('Biglietti', 'biglietteria.html', False)]
+        didascalia = 'Locandina %d, illustrazione di %s' % (ed['anno'], ed['locandina_credito'])
+    else:
+        occhiello = '%s edition &middot; %s &middot; Busto Arsizio, Italy' % (ed['numero'], ed['date_en'])
+        titolo = 'In Busto Arsizio, cinema is seen from the stalls'
+        if mod == 'dopo':
+            stato = ('<p class="apertura__stato"><strong>The %s edition is over.</strong> Thank you for coming. '
+                     'The %s edition is <em>coming soon</em>: dates will be published here.</p>') % (ed['numero'], pross['numero'])
+            azioni = [('Look back at the %s edition' % ed['numero'], '#xxiv', True), ('Archive', 'en/archivio.html', False)]
+        else:
+            stato = '<p class="apertura__stato"><strong>%s</strong></p>' % ed['date_en']
+            azioni = [('Programme', 'en/programma.html', True), ('Tickets', 'en/biglietteria.html', False)]
+        didascalia = '%d poster, illustration by %s' % (ed['anno'], ed['locandina_credito'])
+    puls = ''.join('<a class="pulsante%s" href="%s">%s</a>' % ('' if p else ' pulsante--chiaro', collega(rel, h), esc(t))
+                   for t, h, p in azioni)
+    return (
+        '<section class="apertura" aria-labelledby="apertura-titolo">\n<div class="apertura__dentro">\n'
+        '<figure class="apertura__locandina">%s<figcaption>%s</figcaption></figure>\n'
+        '<div class="apertura__testo"><p class="occhiello">%s</p>'
+        '<h1 class="apertura__titolo" id="apertura-titolo">%s</h1>%s<div class="azioni">%s</div></div>\n'
+        '</div>\n</section>'
+    ) % (img, didascalia, occhiello, titolo, stato, puls)
+
+
+def b_citazioni(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    voci = []
+    for c in CITAZIONI:
+        href = collega(rel, c['file']) if c.get('file') else collega(rel, 'rassegna-stampa.html')
+        tipo = c['tipo']
+        frase = esc(c['testo'])
+        etichetta = ({'estratto': 'dall’articolo', 'titolo': 'titolo'} if lingua == 'it'
+                     else {'estratto': 'from the article', 'titolo': 'headline'})[tipo]
+        voci.append(
+            '<li class="citazione citazione--%s"><blockquote><p>«%s»</p></blockquote>'
+            '<p class="citazione__fonte"><cite>%s</cite>, <time datetime="%s">%s</time> &middot; %s</p>'
+            '<p class="citazione__link"><a href="%s" target="_blank" rel="noopener">%s<span class="vh"> (PDF, %s)</span></a></p></li>' % (
+                tipo, frase, esc(c['testata']), c['data'], data_lunga(c['data'], lingua), etichetta, href,
+                'Leggi l’articolo' if lingua == 'it' else 'Read the article (Italian)', esc(c['testata'])))
+    return '<ul class="citazioni">%s</ul>' % ''.join(voci)
+
+
+def scheda_edizione(rel, e, lingua, classe='scheda-ed'):
+    c = e.get('copertina')
+    pagina = e['pagina'] if lingua == 'it' else e['pagina']
+    if e['anno'] == SITO['edizione_corrente']['anno'] and lingua == 'en':
+        pagina = 'en/programma.html'
+    if c:
+        img = immagine(rel, c['file480'], None, c['alt'], 480,
+                       int(round(480 * c['altezza'] / c['larghezza'])) if c['file480'].endswith('-480.webp') else (1120 if 'xxiv' in c['file480'] else 480))
+        img = img.replace('<img ', '<img class="scheda-ed__img scheda-ed__img--%s" ' % c['tipo'], 1)
+    else:
+        img = '<span class="scheda-ed__vuoto">%d</span>' % e['anno']
+    etichetta = ''
+    if c and c['tipo'] == 'locandina':
+        etichetta = '<span class="scheda-ed__tipo">%s</span>' % ('Locandina' if lingua == 'it' else 'Poster')
+    ed_txt = '%s edizione' % e['numero'] if lingua == 'it' else '%s edition' % e['numero']
+    date = e.get('date') or ''
+    return ('<li class="%s"><a href="%s"><span class="scheda-ed__figura">%s%s</span>'
+            '<span class="scheda-ed__anno">%d</span><span class="scheda-ed__num">%s</span>'
+            '%s%s</a></li>') % (
+        classe, collega(rel, pagina), img, etichetta, e['anno'], ed_txt,
+        '<span class="scheda-ed__date">%s</span>' % esc(date) if date and lingua == 'it' else '',
+        '<span class="scheda-ed__riga">%s</span>' % esc(e['riga']) if lingua == 'it' and e.get('riga') else '')
+
+
+def b_locandine(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    schede = ''.join(scheda_edizione(rel, e, lingua) for e in sorted(EDIZIONI, key=lambda x: -x['anno']))
+    return '<ul class="striscia-ed" tabindex="0" aria-label="%s">%s</ul>' % (
+        'Edizioni dal 2026 al 2003, scorri' if lingua == 'it' else 'Editions from 2026 to 2003, scroll', schede)
+
+
+def b_archivio_edizioni(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    gruppi = [('2020-2026', 2020, 2026), ('2010-2019', 2010, 2019), ('2003-2009', 2003, 2009)]
+    out = []
+    for nome, da, a in gruppi:
+        eds = [e for e in sorted(EDIZIONI, key=lambda x: -x['anno']) if da <= e['anno'] <= a]
+        out.append('<h3 class="decennio" id="anni-%s">%s</h3><ul class="griglia-ed">%s</ul>' % (
+            nome, nome, ''.join(scheda_edizione(rel, e, lingua) for e in eds)))
+    return '\n'.join(out)
+
+
+def b_albo(pag):
+    lingua = pag['lingua']
+    righe = []
+    for e in sorted(EDIZIONI, key=lambda x: -x['anno']):
+        a = e.get('albo')
+        if not a:
+            continue
+        film = a['miglior_film']
+        plat = esc(a['platinum']) if a['platinum'] else '<span class="nd">%s</span>' % ('non indicato' if lingua == 'it' else 'not recorded')
+        fonte = {'it': {'stampa': 'pagine dell’edizione e stampa', 'sito': 'pagine dell’edizione'},
+                 'en': {'stampa': 'edition pages and press', 'sito': 'edition pages'}}[lingua][a['fonte']]
+        righe.append('<tr><th scope="row"><a href="%s">%d</a><span class="albo__num">%s</span></th><td>%s</td><td>%s</td><td class="albo__fonte">%s</td></tr>' % (
+            collega(pag['rel'], e['pagina']), e['anno'], e['numero'], film, plat, fonte))
+    if lingua == 'it':
+        testa = '<tr><th scope="col">Anno</th><th scope="col">Miglior film (Premio Città di Busto Arsizio)</th><th scope="col">Premio Platinum Dino Ceccuzzi</th><th scope="col">Fonte</th></tr>'
+    else:
+        testa = '<tr><th scope="col">Year</th><th scope="col">Best film (City of Busto Arsizio award)</th><th scope="col">Platinum Dino Ceccuzzi award</th><th scope="col">Source</th></tr>'
+    return '<div class="tabella-scorre" tabindex="0"><table class="albo"><thead>%s</thead><tbody>%s</tbody></table></div>' % (testa, ''.join(righe))
+
+
+def voce_rassegna(rel, v, lingua, completa=True):
+    data = '<time datetime="%s">%s</time>' % (v['data'], data_lunga(v['data'], lingua)) if v.get('data') else ''
+    autore = '<span class="rs__autore">%s %s</span>' % ('di' if lingua == 'it' else 'by', esc(v['autore'])) if v.get('autore') else ''
+    estratto = '<p class="rs__estratto">«%s»</p>' % esc(v['estratto']) if v.get('estratto') else ''
+    if v.get('file'):
+        txt = ('Apri la raccolta' if v['tipo'] == 'raccolta' else 'Leggi l’articolo') if lingua == 'it' else ('Open the collection' if v['tipo'] == 'raccolta' else 'Read the article')
+        az = '<a class="rs__pdf" href="%s" target="_blank" rel="noopener">%s <span>PDF%s</span></a>' % (
+            collega(rel, v['file']), txt, (' &middot; ' + esc(v['peso'])) if v.get('peso') else '')
+    else:
+        az = '<span class="rs__nopdf">%s</span>' % ('Solo scheda' if lingua == 'it' else 'Record only')
+    testo_ricerca = ' '.join([v['testata'], v['titolo'], v.get('autore', ''), v.get('estratto', '')]).lower()
+    return ('<li class="rs" data-anno="%d" data-testata="%s" data-tipo="%s" data-testo="%s">'
+            '<p class="rs__meta"><span class="rs__testata">%s</span>%s</p>'
+            '<h3 class="rs__titolo">%s</h3>%s%s<p class="rs__azioni">%s</p></li>') % (
+        v['edizione'], esc(v['testata']), v['tipo'], esc(testo_ricerca), esc(v['testata']), data,
+        esc(v['titolo']), autore and '<p class="rs__autore-p">%s</p>' % autore, estratto, az)
+
+
+def b_rassegna(pag):
+    """Pagina della rassegna: numeri, grafico per anno, filtri (anno, testata, ricerca), elenco."""
+    rel, lingua = pag['rel'], pag['lingua']
+    art = articoli()
+    anni = sorted({v['edizione'] for v in RASSEGNA}, reverse=True)
+    testate = {}
+    for v in art:
+        testate[v['testata']] = testate.get(v['testata'], 0) + 1
+    per_anno = {a: sum(1 for v in art if v['edizione'] == a) for a in anni}
+    massimo = max(per_anno.values())
+    it = lingua == 'it'
+    numeri = ('<ul class="numeri numeri--piccoli"><li><strong>%d</strong><span>%s</span></li>'
+              '<li><strong>%d</strong><span>%s</span></li><li><strong>%d</strong><span>%s</span></li>'
+              '<li><strong>%d</strong><span>%s</span></li></ul>') % (
+        len(art), 'articoli' if it else 'articles', len(testate), 'testate' if it else 'publications',
+        len(anni), 'edizioni raccontate' if it else 'editions covered',
+        sum(1 for v in RASSEGNA if v['tipo'] == 'raccolta'), 'raccolte complete' if it else 'full collections')
+    barre = ''.join(
+        '<li><a href="#anno-%d" data-filtro-anno="%d"><span class="barre__anno">%d</span>'
+        '<span class="barre__barra" style="--q:%.3f"></span><span class="barre__n">%d</span></a></li>' % (
+            a, a, a, per_anno[a] / massimo, per_anno[a]) for a in anni)
+    grafico = '<figure class="barre"><figcaption>%s</figcaption><ul>%s</ul></figure>' % (
+        'Articoli per edizione' if it else 'Articles per edition', barre)
+    principali = sorted(testate.items(), key=lambda x: (-x[1], x[0]))
+    opz_anni = ''.join('<option value="%d">%d</option>' % (a, a) for a in anni)
+    opz_testate = ''.join('<option value="%s">%s (%d)</option>' % (esc(t), esc(t), n) for t, n in sorted(testate.items()))
+    filtri = (
+        '<form class="filtri" id="filtriRassegna" role="search" onsubmit="return false">'
+        '<label>%s<select id="rsAnno"><option value="">%s</option>%s</select></label>'
+        '<label>%s<select id="rsTestata"><option value="">%s</option>%s</select></label>'
+        '<label class="filtri__cerca">%s<input type="search" id="rsCerca" placeholder="%s"></label>'
+        '<button type="button" class="pulsante pulsante--chiaro" id="rsAzzera">%s</button>'
+        '<p class="filtri__esito" id="rsEsito" role="status" aria-live="polite"></p></form>') % (
+        'Anno' if it else 'Year', 'Tutti' if it else 'All', opz_anni,
+        'Testata' if it else 'Publication', 'Tutte' if it else 'All', opz_testate,
+        'Cerca' if it else 'Search', 'titolo, testata, autore' if it else 'title, publication, author',
+        'Azzera' if it else 'Reset')
+    blocchi = []
+    for a in anni:
+        voci = [v for v in RASSEGNA if v['edizione'] == a]
+        voci.sort(key=lambda v: (v['tipo'] != 'articolo', v.get('data') or ''), reverse=False)
+        voci = sorted(voci, key=lambda v: v.get('data') or '', reverse=True)
+        e = ED_PER_ANNO.get(a)
+        sotto = (' <span>%s edizione</span>' % e['numero'] if it else ' <span>%s edition</span>' % e['numero']) if e else ''
+        link_ed = ''
+        if e and it:
+            link_ed = '<a class="rs-anno__ed" href="%s">Pagina dell’edizione %d</a>' % (collega(rel, e['pagina']), a)
+        blocchi.append('<section class="rs-anno" id="anno-%d" data-anno="%d"><div class="rs-anno__testa"><h2>%d%s</h2><p>%d %s</p>%s</div><ul class="rs-elenco">%s</ul></section>' % (
+            a, a, a, sotto, len(voci), 'voci' if it else 'items', link_ed, ''.join(voce_rassegna(rel, v, lingua) for v in voci)))
+    vuoto = '<p class="rs-vuoto" id="rsVuoto" hidden>%s</p>' % ('Nessun articolo corrisponde ai filtri.' if it else 'No article matches the filters.')
+    principali_txt = ', '.join('%s (%d)' % (t, n) for t, n in principali[:8])
+    return ('<div class="rassegna-numeri">%s%s<p class="rassegna-principali">%s %s.</p></div>%s'
+            '<div class="rassegna-elenco">%s%s</div>') % (
+        numeri, grafico, 'Le testate più presenti:' if it else 'Most frequent publications:', esc(principali_txt), filtri,
+        ''.join(blocchi), vuoto)
+
+
+def b_ospiti_2026(pag):
+    rel, lingua = pag['rel'], pag['lingua']
+    ospiti = [
+        ('Abel Ferrara', 'ospite-abel-ferrara.html', 'images/ospiti/abel-ferrara-600.webp', 1200, 800, '21 marzo, Teatro Sociale', '21 March, Teatro Sociale'),
+        ('Elisabetta Sgarbi', 'ospite-elisabetta-sgarbi.html', 'images/ospiti/elisabetta-sgarbi-600.webp', 1200, 800, '23 marzo, Varese', '23 March, Varese'),
+        ('Kevin B. Lee', 'ospite-kevin-b-lee.html', 'images/ospiti/kevin-lee-600.webp', 800, 1200, '26 marzo, Cinema Fratello Sole', '26 March, Cinema Fratello Sole'),
+        ('Mauro Ermanno Giovanardi', 'ospite-mauro-ermanno-giovanardi.html', 'images/ospiti/mauro-giovanardi-600.webp', 1200, 912, '20 marzo, San Giovanni Bosco', '20 March, San Giovanni Bosco'),
+    ]
+    voci = ''.join(
+        '<li class="ospite"><a href="%s">%s<span class="ospite__nome">%s</span><span class="ospite__quando">%s</span></a></li>' % (
+            collega(rel, h), immagine(rel, img, None, n, w, hh, classe='ospite__img'), esc(n), esc(qi if lingua == 'it' else qe))
+        for n, h, img, w, hh, qi, qe in ospiti)
+    return '<ul class="ospiti-riga">%s</ul>' % voci
+
+
+def b_foto(pag, chiave):
+    rel, lingua = pag['rel'], pag['lingua']
+    FOTO = {
+        'sala': ('images/archivio/2021/11/made-in-italy-scuole-il-talento-del-calabrone-18.webp',
+                 'images/archivio/2021/11/made-in-italy-scuole-il-talento-del-calabrone-18-480.webp', 1200, 800,
+                 'Sala buia vista dalle ultime file: ragazzi seduti di spalle davanti allo schermo con il marchio del festival',
+                 'Made in Italy Scuole, 12 novembre 2021. Foto di Matteo Scazzosi',
+                 'Made in Italy Scuole, 12 November 2021. Photo by Matteo Scazzosi'),
+        'musica': ('images/archivio/2018/05/giogara295355-rinvio-a-giudizio.webp',
+                   'images/archivio/2018/05/giogara295355-rinvio-a-giudizio-480.webp', 1350, 899,
+                   'Un chitarrista canta al microfono in una luce blu, con il leggio davanti',
+                   'Concerto dei Rinvio a Giudizio, 6 maggio 2018. Foto di Giovanni Garavaglia',
+                   'Rinvio a Giudizio in concert, 6 May 2018. Photo by Giovanni Garavaglia'),
+        'ventennale': ('images/archivio/2022/04/ms-02986.webp', 'images/archivio/2022/04/ms-02986-480.webp', 1334, 889,
+                       'Anita Caprioli accanto alla locandina della XX edizione e a una sedia da regista con la scritta Antonioni',
+                       'Anita Caprioli alla XX edizione, 2 aprile 2022. Foto di Matteo Scazzosi',
+                       'Anita Caprioli at the 20th edition, 2 April 2022. Photo by Matteo Scazzosi'),
+    }
+    src, s480, w, h, alt, did_it, did_en = FOTO[chiave]
+    return '<figure class="foto-grande">%s<figcaption>%s</figcaption></figure>' % (
+        immagine(rel, src, s480, alt, w, h, sizes='(min-width: 1024px) 60vw, 100vw'), esc(did_it if lingua == 'it' else did_en))
+
+
+def b_rassegna_anno(pag, anno):
+    """Blocco «Cosa si è scritto» di una pagina edizione."""
+    rel = pag['rel']
+    voci = [v for v in RASSEGNA if v['edizione'] == anno and v['tipo'] == 'articolo']
+    raccolte = [v for v in RASSEGNA if v['edizione'] == anno and v['tipo'] == 'raccolta']
+    if not voci and not raccolte:
+        return ''
+    con_estratto = [v for v in voci if v.get('estratto')]
+    scelti = (con_estratto + [v for v in voci if not v.get('estratto')])[:4]
+    scelti.sort(key=lambda v: v.get('data') or '')
+    testate = len({v['testata'] for v in voci})
+    righe = ''.join(voce_rassegna(rel, v, 'it') for v in scelti)
+    if not righe and raccolte:
+        righe = ''.join(voce_rassegna(rel, v, 'it') for v in raccolte[:3])
+    riepilogo = '%d articoli di %d testate' % (len(voci), testate) if voci else '%d raccolte complete' % len(raccolte)
+    return ('<section class="blocco blocco--chiaro" id="stampa-%d"><div class="contenitore">'
+            '<h2 class="titolo-sezione">Cosa si è scritto</h2><p class="sottotitolo">%s nella rassegna stampa del %d.</p>'
+            '<ul class="rs-elenco rs-elenco--breve">%s</ul>'
+            '<p><a class="pulsante pulsante--chiaro" href="%s">Tutta la rassegna %d</a></p></div></section>') % (
+        anno, riepilogo, anno, righe, collega(rel, 'rassegna-stampa.html#anno-%d' % anno), anno)
+
+
+INSERTI = {
+    'apertura': b_apertura, 'numeri': b_numeri, 'citazioni': b_citazioni, 'locandine': b_locandine,
+    'archivio-edizioni': b_archivio_edizioni, 'albo': b_albo, 'rassegna': b_rassegna,
+    'ospiti-2026': b_ospiti_2026,
+    'foto-sala': lambda p: b_foto(p, 'sala'), 'foto-musica': lambda p: b_foto(p, 'musica'),
+    'foto-ventennale': lambda p: b_foto(p, 'ventennale'),
+    'conteggio-articoli': lambda p: str(len(articoli())),
+    'conteggio-testate': lambda p: str(len({v['testata'] for v in articoli()})),
+    'conteggio-foto': lambda p: migliaia(conta_foto()),
+}
+
+
+def inserisci(pag, corpo):
+    def sost(m):
+        nome = m.group(1)
+        if nome not in INSERTI:
+            ERRORI.append('%s: inserto sconosciuto «%s»' % (pag['rel'], nome))
+            return ''
+        return INSERTI[nome](pag)
+    return re.sub(r'<!-- @inserisci ([a-z0-9-]+) -->', sost, corpo)
+
+
+# --------------------------------------------------------------------------
+# Pagine edizione
+# --------------------------------------------------------------------------
+
+def pagina_edizione(pag):
+    anno = int(pag['fm']['anno'])
+    e = ED_PER_ANNO[anno]
+    rel = pag['rel']
+    corpo = pag['corpo']
+    # 1. via il vecchio «page-hero» e la scheda introduttiva: li sostituisce la testata generata
+    corpo = re.sub(r'\s*<section class="page-hero".*?</section>\n', '\n', corpo, count=1, flags=re.S)
+    m = re.search(r'\s*<section class="page-section">\s*<div class="page-section__container">\s*<div class="archivio-intro">.*?</section>\n', corpo, re.S)
+    sintesi = ''
+    if m:
+        dettagli = re.search(r'<div class="storia-entry__body".*?</div></div>', m.group(0), re.S)
+        if dettagli:
+            sintesi = dettagli.group(0)
+        corpo = corpo[:m.start()] + '\n' + corpo[m.end():]
+    # 2. il sottomenu dell'edizione resta; aggiunge «Cosa si è scritto» se ci sono articoli
+    blocco_stampa = b_rassegna_anno(pag, anno)
+    if blocco_stampa:
+        corpo = corpo.replace('<a href="rassegna-stampa.html#anno-%d" class="festival-subnav__link">Rassegna stampa</a>' % anno,
+                              '<a href="#stampa-%d" class="festival-subnav__link">Cosa si è scritto</a>' % anno)
+    # 3. sezioni lunghe a fisarmonica: ogni <section> con titolo h2 diventa <details>
+    def fisarmonica(m):
+        sezione = m.group(0)
+        if 'archivio-details' in sezione:
+            sezione = re.sub(r'<details class="archivio-details"><summary>[^<]*</summary>', '', sezione, count=1)
+            sezione = re.sub(r'</details>(\s*</div>\s*</section>)$', r'\1', sezione)
+        sezione = re.sub(r'^<section class="page-section', '<section class="page-section page-section--fisa', sezione)
+        sezione = re.sub(r'<h2 class="page-section__title"([^>]*)>(.*?)</h2>',
+                         r'<details class="fisarmonica"><summary><h2 class="page-section__title"\1>\2</h2></summary><div class="fisarmonica__corpo">',
+                         sezione, count=1, flags=re.S)
+        sezione = re.sub(r'(\s*</div>\s*</section>)$', r'</div></details>\1', sezione)
+        return sezione
+    corpo = re.sub(r'<section class="page-section[^"]*" id="[^"]+">.*?\n    </section>', fisarmonica, corpo, flags=re.S)
+    # la prima fisarmonica («L'edizione») resta aperta
+    corpo = corpo.replace('<details class="fisarmonica">', '<details class="fisarmonica" open>', 1)
+    # 4. testata generata
+    c = e['copertina']
+    if c and c['tipo'] == 'locandina':
+        figura = '<figure class="ed-testa__locandina">%s<figcaption>Locandina %d</figcaption></figure>' % (
+            immagine(rel, c['file480'], None, c['alt'], 480, int(round(480 * c['altezza'] / c['larghezza'])) if c['file480'].endswith('-480.webp') else 1120, caricamento='eager', priorita=True), anno)
+    elif c:
+        striscia = ' ed-testa__foto--striscia' if c['altezza'] / c['larghezza'] < 0.5 else ''
+        figura = '<figure class="ed-testa__foto%s">%s<figcaption>BAFF %d</figcaption></figure>' % (striscia,
+            immagine(rel, c['file'], c['file480'], c['alt'], c['larghezza'], c['altezza'], caricamento='eager', priorita=True,
+                     sizes='(min-width: 1024px) 50vw, 100vw'), anno)
+    else:
+        figura = ''
+    prec = ED_PER_ANNO.get(anno - 1)
+    succ = ED_PER_ANNO.get(anno + 1)
+    link = []
+    if e.get('foto_galleria'):
+        link.append(('Le %d foto del %d' % (e['foto_galleria'], anno), 'immagini.html#anno-%d' % anno))
+    if any(v['edizione'] == anno for v in RASSEGNA):
+        link.append(('Rassegna stampa %d' % anno, 'rassegna-stampa.html#anno-%d' % anno))
+    link.append(('Albo d’oro', 'archivio.html#albo-doro'))
+    azioni = ''.join('<a class="pulsante%s" href="%s">%s</a>' % ('' if i == 0 else ' pulsante--chiaro', collega(rel, h), esc(t))
+                     for i, (t, h) in enumerate(link))
+    albo = ''
+    if e.get('albo'):
+        a = e['albo']
+        albo = '<dl class="ed-testa__premi"><dt>Miglior film</dt><dd>%s</dd>%s</dl>' % (
+            a['miglior_film'], '<dt>Premio Platinum Dino Ceccuzzi</dt><dd>%s</dd>' % esc(a['platinum']) if a['platinum'] else '')
+    naviga = '<nav class="ed-naviga" aria-label="Altre edizioni">%s<a href="%s">Tutte le edizioni</a>%s</nav>' % (
+        '<a href="%s" rel="prev">&larr; %d</a>' % (collega(rel, prec['pagina']), prec['anno']) if prec else '<span></span>',
+        collega(rel, 'archivio.html'),
+        '<a href="%s" rel="next">%d &rarr;</a>' % (collega(rel, succ['pagina']), succ['anno']) if succ else '<span></span>')
+    testa = (
+        '<section class="ed-testa">\n<div class="contenitore ed-testa__dentro">\n'
+        '<nav class="briciole" aria-label="Percorso"><a href="%s">Home</a> / <a href="%s">Archivio</a> / <span aria-current="page">%d</span></nav>\n'
+        '<div class="ed-testa__griglia">%s<div class="ed-testa__testo"><p class="occhiello">%s edizione</p>'
+        '<h1 class="ed-testa__titolo">BAFF %d</h1><p class="ed-testa__date">%s</p>'
+        '%s%s%s<div class="azioni">%s</div></div></div>\n'
+        '</div>\n</section>\n') % (
+        collega(rel, 'index.html'), collega(rel, 'archivio.html'), anno, figura, e['numero'], anno,
+        esc(((e.get('date') + ' · ') if e.get('date') else '') + 'Busto Arsizio'),
+        '' if sintesi else '<p class="ed-testa__riga">%s</p>' % esc(e.get('riga', '')),
+        sintesi, albo, azioni)
+    corpo = testa + corpo + '\n' + blocco_stampa + '\n<div class="contenitore">%s</div>\n' % naviga
+    return corpo
+
+
+# --------------------------------------------------------------------------
+# Controlli, sitemap, robots, indice della ricerca
+# --------------------------------------------------------------------------
+
+def testo_semplice(h):
+    h = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', h, flags=re.S)
+    h = re.sub(r'<[^>]+>', ' ', h)
+    return re.sub(r'\s+', ' ', html.unescape(h)).strip()
+
+
+def controlla_collegamenti(generate):
+    """Ogni collegamento locale (href, src, srcset) deve portare a un file esistente in _site/,
+    e ogni ancora #id deve esistere nella pagina di arrivo."""
+    rotti = []
+    ids = {}
+    for rel, contenuto in generate.items():
+        ids[rel] = set(re.findall(r'\sid="([^"]+)"', contenuto))
+    for rel, contenuto in generate.items():
+        cartella = os.path.dirname(rel)
+        attr = re.findall(r'\s(?:href|src)="([^"]+)"', contenuto)
+        for s in re.findall(r'\ssrcset="([^"]+)"', contenuto):
+            attr += [x.strip().split(' ')[0] for x in s.split(',')]
+        for a in attr:
+            a = html.unescape(a)
+            if assoluto(a) and not a.startswith('#'):
+                continue
+            percorso, _, ancora = a.partition('#')
+            percorso = percorso.split('?')[0]
+            if percorso.startswith('/'):
+                dest = percorso.lstrip('/')
+            elif percorso == '':
+                dest = rel
+            else:
+                dest = os.path.normpath(os.path.join(cartella, percorso)).replace(os.sep, '/')
+            if dest == '' or dest == '.':
+                dest = 'index.html'
+            if not os.path.exists(os.path.join(USCITA, dest)):
+                rotti.append('%s -> %s' % (rel, a))
+                continue
+            if ancora and dest.endswith('.html') and dest in ids and ancora not in ids[dest]:
+                rotti.append('%s -> %s (ancora mancante)' % (rel, a))
+    return rotti
+
+
+def scrivi_sitemap(generate, esistenti):
+    righe = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for rel in sorted(generate):
+        if 'noindex' in generate[rel][:3000]:
+            continue
+        u = SITO['dominio'] + ('/' if rel == 'index.html' else '/' + rel)
+        righe.append('  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>' % (u, OGGI.isoformat()))
+        altra = corrispondente(rel, esistenti)
+        if altra:
+            it, en = (rel, altra) if not rel.startswith('en/') else (altra, rel)
+            righe.append('    <xhtml:link rel="alternate" hreflang="it" href="%s"/>' % (SITO['dominio'] + ('/' if it == 'index.html' else '/' + it)))
+            righe.append('    <xhtml:link rel="alternate" hreflang="en" href="%s"/>' % (SITO['dominio'] + '/' + en))
+        prio = '1.0' if rel in ('index.html',) else ('0.8' if rel.count('/') == 0 else '0.5')
+        righe.append('    <priority>%s</priority>\n  </url>' % prio)
+    righe.append('</urlset>')
+    with open(os.path.join(USCITA, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('\n'.join(righe) + '\n')
+    with open(os.path.join(USCITA, 'robots.txt'), 'w', encoding='utf-8') as f:
+        f.write('# baff.it - file generato da genera.py\n'
+                '# I PDF della rassegna stampa hanno X-Robots-Tag: noindex (vercel.json)\n'
+                'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITO['dominio'])
+
+
+def scrivi_indice_ricerca(generate):
+    voci = []
+    for rel, contenuto in sorted(generate.items()):
+        if rel in FUORI_RICERCA:
+            continue
+        m = re.search(r'<title>(.*?)</title>', contenuto)
+        titolo = html.unescape(m.group(1)).split(' — ')[0].split(' - B.A.')[0] if m else rel
+        corpo = contenuto[contenuto.find('<main'):contenuto.find('</main>')]
+        titoli = ' '.join(testo_semplice(x) for x in re.findall(r'<h[1-3][^>]*>(.*?)</h[1-3]>', corpo, re.S))
+        testo = testo_semplice(corpo)
+        voci.append({'t': titolo, 'u': rel, 'l': 'en' if rel.startswith('en/') else 'it',
+                     's': 'English' if rel.startswith('en/') else ('Edizioni' if rel.startswith('edizione-') else 'BAFF'),
+                     'b': (titoli + ' ' + testo)[:6000]})
+    js = 'window.BAFF_INDICE=' + json.dumps(voci, ensure_ascii=False, separators=(',', ':')) + ';\n'
+    with open(os.path.join(USCITA, 'js', 'indice-ricerca.js'), 'w', encoding='utf-8') as f:
+        f.write(js)
+    return hashlib.sha1(js.encode('utf-8')).hexdigest()[:8]
+
+
+def copia_statici():
+    if os.path.exists(USCITA):
+        shutil.rmtree(USCITA)
+    os.makedirs(USCITA)
+    for voce in STATICI:
+        src = os.path.join(RADICE, voce)
+        dst = os.path.join(USCITA, voce)
+        if os.path.isdir(src):
+            shutil.copytree(src, dst, ignore=shutil.ignore_patterns(*ESCLUSI), copy_function=collega_o_copia)
+        elif os.path.exists(src):
+            collega_o_copia(src, dst)
+
+
+def collega_o_copia(src, dst):
+    """Collegamento fisico quando si può (veloce, nessuno spazio in più), altrimenti copia."""
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+
+
+def costruisci():
+    copia_statici()
+    elenco = tutte_le_pagine()
+    esistenti = set(elenco)
+    pagine = [leggi_pagina(r) for r in elenco]
+    # prima passata: corpo delle pagine (serve per l'indice della ricerca)
+    corpi = {}
+    for p in pagine:
+        corpo = p['corpo']
+        if p['fm'].get('modello') == 'edizione':
+            corpo = pagina_edizione(p)
+        corpi[p['rel']] = inserisci(p, corpo)
+    bozza = {p['rel']: '<title>%s</title><main>%s</main>' % (esc(p['fm'].get('titolo', '')), corpi[p['rel']]) for p in pagine}
+    INDICE_VERSIONE[0] = scrivi_indice_ricerca(bozza)
+    generate = {}
+    for p in pagine:
+        out = impagina(p, corpi[p['rel']], esistenti)
+        dest = os.path.join(USCITA, p['rel'])
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'w', encoding='utf-8') as f:
+            f.write(out)
+        generate[p['rel']] = out
+    scrivi_sitemap(generate, esistenti)
+    rotti = controlla_collegamenti(generate)
+    print('Pagine generate: %d (modalità home: %s)' % (len(generate), modalita()))
+    if ERRORI:
+        print('\n'.join(ERRORI))
+    if rotti:
+        print('Collegamenti locali rotti: %d' % len(rotti))
+        for r in rotti[:80]:
+            print('  ' + r)
+        return 1
+    print('Collegamenti locali rotti: 0')
+    return 1 if ERRORI else 0
+
+
+if __name__ == '__main__':
+    esito = costruisci()
+    if '--servi' in sys.argv and esito == 0:
+        import http.server
+        import functools
+        gestore = functools.partial(http.server.SimpleHTTPRequestHandler, directory=USCITA)
+        print('http://127.0.0.1:8080/')
+        http.server.ThreadingHTTPServer(('127.0.0.1', 8080), gestore).serve_forever()
+    sys.exit(esito)

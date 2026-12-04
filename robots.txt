@@ -1,6 +1,0 @@
-# baff.it
-# I PDF della rassegna stampa hanno X-Robots-Tag: noindex (vercel.json)
-User-agent: *
-Allow: /
-
-Sitemap: https://baff.it/sitemap.xml
