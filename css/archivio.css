@@ -343,3 +343,7 @@
     padding: 0.45rem 0.9rem;
 }
 .page-section .archivio-testo p > a:only-child:not([target]):hover { background: var(--color-accent); color: #fff; }
+
+/* Elenco ospiti e premi nelle pagine edizione */
+.archivio-elenco { list-style: none; padding: 0; margin: 1.25rem 0 0; max-width: 68ch; }
+.archivio-elenco li { padding: 0.6rem 0 0.6rem 1rem; border-left: 3px solid var(--color-accent, #cc0000); margin-bottom: 0.5rem; line-height: 1.5; }

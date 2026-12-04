@@ -17,8 +17,8 @@
         if (select) select.value = year;
     }
 
-    // Default: most recent year (2024)
-    showYear('2024');
+    // Predefinito: l'edizione più recente
+    showYear(buttons[0].getAttribute('data-year'));
 
     // Desktop buttons
     buttons.forEach(function (btn) {

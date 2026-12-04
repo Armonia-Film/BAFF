@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="page-hero__overlay"></div>
         <div class="page-hero__content">
             <h1 class="page-hero__title">La Storia del Festival</h1>
-            <p class="page-hero__subtitle">Vent'anni di cinema a Busto Arsizio</p>
+            <p class="page-hero__subtitle">Oltre vent'anni di cinema a Busto Arsizio</p>
         </div>
     </section>
 
@@ -158,6 +158,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <!-- Mobile: dropdown -->
             <div class="storia-select-wrap">
                 <select class="storia-select" id="storiaSelect" aria-label="Seleziona anno">
+                    <option value="2026">2026 — XXIV edizione</option>
+                    <option value="2025">2025 — XXIII edizione</option>
                     <option value="2024">2024 — XXII edizione</option>
                     <option value="2023">2023 — XXI edizione</option>
                     <option value="2022">2022 — XX edizione</option>
@@ -186,6 +188,8 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="storia-layout">
                 <!-- Lista anni desktop -->
                 <nav class="storia-years" aria-label="Seleziona edizione">
+                    <button class="storia-years__btn" data-year="2026">2026</button>
+                    <button class="storia-years__btn" data-year="2025">2025</button>
                     <button class="storia-years__btn" data-year="2024">2024</button>
                     <button class="storia-years__btn" data-year="2023">2023</button>
                     <button class="storia-years__btn" data-year="2022">2022</button>
@@ -213,12 +217,40 @@ document.addEventListener('DOMContentLoaded', function() {
                 <!-- Contenuto edizioni -->
                 <div class="storia-content">
 
+                    <article class="storia-entry" data-year="2026">
+                        <h3 class="storia-entry__year">2026 <span class="storia-entry__edition">XXIV edizione</span></h3>
+                        <div class="storia-entry__body">
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#128197;</span> <strong>21-28 marzo 2026</strong>, Busto Arsizio</div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospiti: <strong>Abel Ferrara, Elisabetta Sgarbi, Kevin B. Lee, Mauro Ermanno Giovanardi</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127917;</span> Direzione artistica: <strong>Giulio Sangiorgio</strong></div>
+                        </div>
+                        <div class="storia-locandine">
+                            <div class="storia-locandina" data-storia-src="images/baff-2026-locandina-xxiv-1600.webp" data-storia-alt="Locandina 2026, illustrazione di Paolo Bacilieri">
+                                <img src="images/baff-2026-locandina-xxiv-800.webp" alt="Locandina 2026, illustrazione di Paolo Bacilieri" width="800" height="1120" loading="lazy">
+                                <span class="storia-locandina__label">Locandina 2026</span>
+                            </div>
+                        </div>
+                        <p class="storia-entry__more"><a class="archivio-btn archivio-btn--ghost" href="programma.html">Il programma 2026 &rarr;</a></p>
+                    </article>
+
+                    <article class="storia-entry" data-year="2025">
+                        <h3 class="storia-entry__year">2025 <span class="storia-entry__edition">XXIII edizione</span></h3>
+                        <div class="storia-entry__body">
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Dino Ceccuzzi a <strong>David Cronenberg</strong> (anteprima italiana di <em>The Shrouds</em>)</div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospiti: <strong>Nanni Moretti, Giuseppe Tornatore, Nino Frassica</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> Miglior opera prima internazionale: <strong>"Fogo do vento"</strong> di Marta Mateus; italiana: <strong>"Ciao bambino"</strong> di Edgardo Pistone</div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> Giuria giovani: <strong>"Diciannove"</strong> di Giovanni Tortorici</div>
+                        </div>
+                        <p class="storia-entry__more"><a class="archivio-btn archivio-btn--ghost" href="edizione-2025.html">Scopri l&rsquo;edizione 2025 &rarr;</a></p>
+                    </article>
+
                     <article class="storia-entry" data-year="2024">
                         <h3 class="storia-entry__year">2024 <span class="storia-entry__edition">XXII edizione</span></h3>
                         <div class="storia-entry__body">
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio regista dell'anno a <strong>Bertrand Bonello</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> Miglior Opera Prima: <strong>"Gli oceani sono i veri continenti"</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospite: <strong>Maurizio Nichetti</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Dino Ceccuzzi a <strong>Dante Spinotti</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127917;</span> Direzione artistica: <strong>Giulio Sangiorgio</strong></div>
                         </div>
                         <div class="storia-locandine">
@@ -236,7 +268,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <div class="storia-entry__body">
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Dino Ceccuzzi a <strong>Marco Bellocchio</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospite internazionale: <strong>Jerzy Skolimowski</strong></div>
-                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127917;</span> Nuovo direttore artistico: <strong>Giulio Sangiorgio</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127917;</span> Direzione artistica: <strong>Steve Della Casa e Paola Poli</strong></div>
                         </div>
                         <div class="storia-locandine">
                             <div class="storia-locandina" data-storia-src="images/archivio/2024/06/storia2023.webp" data-storia-alt="Locandina 2023">
@@ -370,7 +402,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <h3 class="storia-entry__year">2016 <span class="storia-entry__edition">XIV edizione</span></h3>
                         <div class="storia-entry__body">
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Premio Platinum a <strong>Laura Morante</strong></div>
-                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Miglior Film: <strong>"Veloce come il vento"</strong> di Stefano Mordini</div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#127942;</span> Miglior film e regia: <strong>"Perfetti sconosciuti"</strong> di Paolo Genovese</div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 9 pellicole Made in Italy</div>
                         </div>
                         <div class="storia-locandine">
@@ -451,7 +483,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <article class="storia-entry" data-year="2011">
                         <h3 class="storia-entry__year">2011 <span class="storia-entry__edition">IX edizione</span></h3>
                         <div class="storia-entry__body">
-                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospiti: <strong>Dino De Laurentiis</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Omaggio a <strong>Dino De Laurentiis</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 10 pellicole in concorso</div>
                         </div>
                         <div class="storia-locandine">
@@ -483,7 +515,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     <article class="storia-entry" data-year="2009">
                         <h3 class="storia-entry__year">2009 <span class="storia-entry__edition">VII edizione</span></h3>
                         <div class="storia-entry__body">
-                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Ospiti: <strong>Florestano Vancini</strong></div>
+                            <div class="storia-entry__detail"><span class="storia-entry__icon">&#11088;</span> Omaggio a <strong>Florestano Vancini</strong></div>
                             <div class="storia-entry__detail"><span class="storia-entry__icon">&#127916;</span> 9 pellicole in concorso</div>
                         </div>
                         <div class="storia-locandine">
