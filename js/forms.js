@@ -48,7 +48,7 @@
     function mailtoOf(form) {
         var lines = [];
         Array.prototype.forEach.call(form.elements, function (el) {
-            if (!el.name || el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.name === 'botcheck') return;
+            if (!el.name || el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.name === 'botcheck' || el.name === 'privacy') return;
             if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
             if (!el.value) return;
             lines.push(fieldLabel(form, el) + ': ' + el.value);
@@ -91,7 +91,16 @@
         forms().forEach(function (form) {
             var k = form.querySelector('[name="access_key"]');
             if (k) k.value = key;
-            if (!key) showOff(form, T.off);
+            if (!key) {
+                showOff(form, T.off);
+                // l'email già compilata segue ciò che il visitatore scrive
+                var refresh = function () {
+                    var m = form.parentNode.querySelector('.form-notice[data-for="' + (form.id || 'f') + '"] .form-notice__mail');
+                    if (m) m.href = mailtoOf(form);
+                };
+                form.addEventListener('input', refresh);
+                form.addEventListener('change', refresh);
+            }
         });
     }
 
