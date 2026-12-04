@@ -58,6 +58,16 @@ a mano (è fuori da git e Vercel lo ricostruisce a ogni pubblicazione).
   `DA-VERIFICARE-ORGANIZZAZIONE.md`); è esclusa dall'indice della ricerca.
 - Dove manca un dato si scrive «in arrivo» e si annota in `DA-VERIFICARE-ORGANIZZAZIONE.md`.
 
+- **Rifinitura geometrica (dicembre 2026, ramo `rifinitura-mobile`)**, in fondo a `css/sito.css`:
+  margine laterale 20/32/48 px, colonne 4/8/12 con spazio 16/24; spazi 8/16/24/32/48/64 (96 solo da
+  computer); angoli vivi ovunque (la locandina è squadrata) e niente ombre; un solo bordo da 2 px, fasce
+  colorate da 8 px; immagini 16:9 (foto di testata e di sezione), 2:3 (locandine e ritratti), 4:3
+  (gallerie); pulsanti alti 48 px; icone 24 px; tutto allineato a sinistra; niente comparse a scorrimento.
+- **Testi lunghi sul telefono**: `js/leggi.js` (su tutte le pagine) mostra al massimo circa 60 parole di
+  seguito e mette il resto dietro «Leggi tutto»; il testo resta intero nella pagina. Gli estratti della
+  rassegna stanno su 3 righe. In home 3 citazioni in vista, le altre dietro «Altre citazioni».
+  I testi introduttivi si scrivono brevi alla sorgente.
+
 ## Prove prima di pubblicare
 `python3 genera.py` (0 collegamenti rotti) e la sweep con Playwright a 390/768/1440 px
 (errori JS, sforamenti, bersagli ≥ 44 px, contrasti AA). Gli script di prova usati nella
