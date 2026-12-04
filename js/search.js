@@ -37,7 +37,7 @@
     },
     {
       title: "Fuori Orario",
-      url: "programma.html#fuori-orario",
+      url: "programma.html#eventi-speciali",
       section: "Programma",
       body: "Fuori Orario Rai 3 Brebbia Ferri sperimentale avanguardia underground Il Damo cinema sperimentale cortometraggi ricerca visiva"
     },
