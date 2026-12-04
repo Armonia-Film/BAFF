@@ -1,0 +1,10 @@
+{
+  "headers": [
+    {
+      "source": "/docs/rassegna-stampa/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    }
+  ]
+}

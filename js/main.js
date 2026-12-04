@@ -380,7 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* Festival subnav — highlight active link on scroll */
 const festivalLinks = document.querySelectorAll('.festival-subnav__link');
 if (festivalLinks.length) {
-  const sections = Array.from(festivalLinks).map(l => document.querySelector(l.getAttribute('href')));
+  const sections = Array.from(festivalLinks).map(l => { const h = l.getAttribute('href'); return h && h.charAt(0) === '#' ? document.querySelector(h) : null; });
   window.addEventListener('scroll', () => {
     let current = '';
     sections.forEach(s => { if (s && window.scrollY >= s.offsetTop - 200) current = '#' + s.id; });

@@ -216,6 +216,12 @@
       body: 'La Storia del Festival vent anni di cinema a Busto Arsizio B.A. Film Festival nasce nel 2003 passione gruppo appassionati cinema oltre vent anni centinaia di film masterclass omaggi grandi maestri cinema italiano e internazionale punto di riferimento cinema d autore nord Italia edizioni 2024 XXII 2023 XXI 2022 XX 2021 XIX 2020 XVIII 2019 XVII 2018 XVI 2017 XV 2016 XIV 2015 XIII 2014 XII 2013 XI 2012 X 2011 IX 2010 VIII 2009 VII 2008 VI 2007 V 2006 IV 2005 III 2004 II 2003 I edizione locandine'
     },
     {
+      title: 'Rassegna stampa',
+      url: 'rassegna-stampa.html',
+      section: 'Rassegna stampa',
+      body: 'Rassegna stampa articoli giornali siti TV radio dal 2015 al 2024 La Prealpina La Provincia di Varese Il Giorno VareseNews Informazione Online Cinemaitaliano Ciak Il Giornale articoli PDF per anno e per testata edizioni BAFF'
+    },
+    {
       title: 'Comunicati Stampa',
       url: 'comunicati.html',
       section: 'Stampa',
