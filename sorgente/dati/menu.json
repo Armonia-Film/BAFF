@@ -1,48 +1,394 @@
 {
  "it": [
-  {"chiave": "programma", "etichetta": "Programma", "href": "programma.html", "sotto": [
-    ["Calendario e sezioni", "programma.html"], ["Eventi speciali", "programma.html#eventi-speciali"],
-    ["Masterclass", "programma.html#masterclass"], ["Mostre", "programma.html#mostre"], ["Notizie", "news.html"]]},
-  {"chiave": "film", "etichetta": "Film", "href": "selezione.html", "sotto": [
-    ["Selezione ufficiale", "selezione.html"], ["Concorso italiano", "selezione.html#concorso-italiano"],
-    ["Concorso internazionale", "selezione.html#concorso-internazionale"], ["Giuria", "giuria.html"],
-    ["Ospiti", "ospiti.html"], ["Iscrivi il tuo film", "iscrivi-il-tuo-film.html"]]},
-  {"chiave": "biglietti", "etichetta": "Biglietti", "href": "biglietteria.html", "pulsante": true},
-  {"chiave": "archivio", "etichetta": "Archivio", "href": "archivio.html", "sotto": [
-    ["Edizioni 2003-2026", "archivio.html"], ["Albo d'oro", "archivio.html#albo-doro"], ["Immagini", "immagini.html"],
-    ["Rassegna stampa", "rassegna-stampa.html"], ["Storia del festival", "storia.html"]]},
-  {"chiave": "vieni", "etichetta": "Vieni al festival", "href": "luoghi.html", "sotto": [
-    ["Luoghi", "luoghi.html"], ["Come arrivare", "luoghi.html#come-raggiungerci"], ["Scuole", "scuole.html"],
-    ["Contatti", "contatti.html"]]},
-  {"chiave": "stampa", "etichetta": "Stampa e sponsor", "href": "stampa.html", "sotto": [
-    ["Area stampa", "stampa.html"], ["Accrediti", "accreditamenti.html"], ["Comunicati", "comunicati.html"],
-    ["Sponsor", "sponsor.html"], ["Sostieni il BAFF", "sostieni.html"]]}
+  {
+   "chiave": "programma",
+   "etichetta": "Programma",
+   "href": "programma.html",
+   "sotto": [
+    [
+     "Calendario e sezioni",
+     "programma.html"
+    ],
+    [
+     "Eventi speciali",
+     "programma.html#eventi-speciali"
+    ],
+    [
+     "Masterclass",
+     "programma.html#masterclass"
+    ],
+    [
+     "Mostre",
+     "programma.html#mostre"
+    ],
+    [
+     "Notizie",
+     "news.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "film",
+   "etichetta": "Film",
+   "href": "selezione.html",
+   "sotto": [
+    [
+     "Selezione ufficiale",
+     "selezione.html"
+    ],
+    [
+     "Concorso italiano",
+     "selezione.html#concorso-italiano"
+    ],
+    [
+     "Concorso internazionale",
+     "selezione.html#concorso-internazionale"
+    ],
+    [
+     "Giuria",
+     "giuria.html"
+    ],
+    [
+     "Ospiti",
+     "ospiti.html"
+    ],
+    [
+     "Iscrivi il tuo film",
+     "iscrivi-il-tuo-film.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "biglietti",
+   "etichetta": "Biglietti",
+   "href": "biglietteria.html",
+   "pulsante": true
+  },
+  {
+   "chiave": "archivio",
+   "etichetta": "Archivio",
+   "href": "archivio.html",
+   "sotto": [
+    [
+     "Edizioni 2003-2026",
+     "archivio.html"
+    ],
+    [
+     "Albo d'oro",
+     "premi.html"
+    ],
+    [
+     "Immagini",
+     "immagini.html"
+    ],
+    [
+     "Rassegna stampa",
+     "rassegna-stampa.html"
+    ],
+    [
+     "Storia del festival",
+     "storia.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "vieni",
+   "etichetta": "Vieni al festival",
+   "href": "luoghi.html",
+   "sotto": [
+    [
+     "Luoghi",
+     "luoghi.html"
+    ],
+    [
+     "Come arrivare",
+     "luoghi.html#come-raggiungerci"
+    ],
+    [
+     "Scuole",
+     "scuole.html"
+    ],
+    [
+     "Contatti",
+     "contatti.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "stampa",
+   "etichetta": "Stampa e sponsor",
+   "href": "stampa.html",
+   "sotto": [
+    [
+     "Area stampa",
+     "stampa.html"
+    ],
+    [
+     "Accrediti",
+     "accreditamenti.html"
+    ],
+    [
+     "Comunicati",
+     "comunicati.html"
+    ],
+    [
+     "Sponsor",
+     "sponsor.html"
+    ],
+    [
+     "Sostieni il BAFF",
+     "sostieni.html"
+    ]
+   ]
+  }
  ],
  "en": [
-  {"chiave": "programma", "etichetta": "Programme", "href": "programma.html", "sotto": [
-    ["Calendar and sections", "programma.html"], ["Special events", "programma.html#eventi-speciali"],
-    ["Masterclasses", "programma.html#masterclass"], ["News", "news.html"]]},
-  {"chiave": "film", "etichetta": "Films", "href": "selezione.html", "sotto": [
-    ["Official selection", "selezione.html"], ["Jury", "giuria.html"], ["Guests", "ospiti.html"],
-    ["Submit your film", "iscrivi-il-tuo-film.html"]]},
-  {"chiave": "biglietti", "etichetta": "Tickets", "href": "biglietteria.html", "pulsante": true},
-  {"chiave": "archivio", "etichetta": "Archive", "href": "archivio.html", "sotto": [
-    ["Editions 2003-2026", "archivio.html"], ["Roll of honour", "archivio.html#albo-doro"], ["Photos", "../immagini.html"],
-    ["Press review", "rassegna-stampa.html"]]},
-  {"chiave": "vieni", "etichetta": "Visit", "href": "luoghi.html", "sotto": [
-    ["Venues", "luoghi.html"], ["Schools", "scuole.html"], ["Contacts", "contatti.html"]]},
-  {"chiave": "stampa", "etichetta": "Press & sponsors", "href": "press.html", "sotto": [
-    ["Press area", "press.html"], ["Accreditation", "accreditamenti.html"], ["Sponsors", "sponsor.html"],
-    ["Support BAFF", "sostieni.html"]]}
+  {
+   "chiave": "programma",
+   "etichetta": "Programme",
+   "href": "programma.html",
+   "sotto": [
+    [
+     "Calendar and sections",
+     "programma.html"
+    ],
+    [
+     "Special events",
+     "programma.html#eventi-speciali"
+    ],
+    [
+     "Masterclasses",
+     "programma.html#masterclass"
+    ],
+    [
+     "News",
+     "news.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "film",
+   "etichetta": "Films",
+   "href": "selezione.html",
+   "sotto": [
+    [
+     "Official selection",
+     "selezione.html"
+    ],
+    [
+     "Jury",
+     "giuria.html"
+    ],
+    [
+     "Guests",
+     "ospiti.html"
+    ],
+    [
+     "Submit your film",
+     "iscrivi-il-tuo-film.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "biglietti",
+   "etichetta": "Tickets",
+   "href": "biglietteria.html",
+   "pulsante": true
+  },
+  {
+   "chiave": "archivio",
+   "etichetta": "Archive",
+   "href": "archivio.html",
+   "sotto": [
+    [
+     "Editions 2003-2026",
+     "archivio.html"
+    ],
+    [
+     "Roll of honour",
+     "premi.html"
+    ],
+    [
+     "Photos",
+     "../immagini.html"
+    ],
+    [
+     "Press review",
+     "rassegna-stampa.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "vieni",
+   "etichetta": "Visit",
+   "href": "luoghi.html",
+   "sotto": [
+    [
+     "Venues",
+     "luoghi.html"
+    ],
+    [
+     "Schools",
+     "scuole.html"
+    ],
+    [
+     "Contacts",
+     "contatti.html"
+    ]
+   ]
+  },
+  {
+   "chiave": "stampa",
+   "etichetta": "Press & sponsors",
+   "href": "press.html",
+   "sotto": [
+    [
+     "Press area",
+     "press.html"
+    ],
+    [
+     "Accreditation",
+     "accreditamenti.html"
+    ],
+    [
+     "Sponsors",
+     "sponsor.html"
+    ],
+    [
+     "Support BAFF",
+     "sostieni.html"
+    ]
+   ]
+  }
  ],
  "piede_it": [
-  ["Il festival", [["Chi siamo", "festival.html"], ["Storia", "storia.html"], ["Istituzionale", "istituzionale.html"], ["Trasparenza", "trasparenza.html"], ["Statuto", "statuto.html"]]],
-  ["Partecipa", [["Biglietti", "biglietteria.html"], ["Iscrivi il tuo film", "iscrivi-il-tuo-film.html"], ["Scuole", "scuole.html"], ["Sostieni il BAFF", "sostieni.html"], ["Negozio", "shop.html"]]],
-  ["Stampa", [["Area stampa", "stampa.html"], ["Rassegna stampa", "rassegna-stampa.html"], ["Comunicati", "comunicati.html"], ["Notizie", "news.html"], ["Contatti", "contatti.html"]]]
+  [
+   "Il festival",
+   [
+    [
+     "Chi siamo",
+     "festival.html"
+    ],
+    [
+     "Storia",
+     "storia.html"
+    ],
+    [
+     "Istituzionale",
+     "istituzionale.html"
+    ],
+    [
+     "Trasparenza",
+     "trasparenza.html"
+    ],
+    [
+     "Statuto",
+     "statuto.html"
+    ]
+   ]
+  ],
+  [
+   "Partecipa",
+   [
+    [
+     "Biglietti",
+     "biglietteria.html"
+    ],
+    [
+     "Iscrivi il tuo film",
+     "iscrivi-il-tuo-film.html"
+    ],
+    [
+     "Scuole",
+     "scuole.html"
+    ],
+    [
+     "Sostieni il BAFF",
+     "sostieni.html"
+    ]
+   ]
+  ],
+  [
+   "Stampa",
+   [
+    [
+     "Area stampa",
+     "stampa.html"
+    ],
+    [
+     "Rassegna stampa",
+     "rassegna-stampa.html"
+    ],
+    [
+     "Comunicati",
+     "comunicati.html"
+    ],
+    [
+     "Notizie",
+     "news.html"
+    ],
+    [
+     "Contatti",
+     "contatti.html"
+    ]
+   ]
+  ]
  ],
  "piede_en": [
-  ["The festival", [["About", "festival.html"], ["Legal notes", "legal.html"]]],
-  ["Take part", [["Tickets", "biglietteria.html"], ["Submit your film", "iscrivi-il-tuo-film.html"], ["Schools", "scuole.html"], ["Support BAFF", "sostieni.html"], ["Shop", "shop.html"]]],
-  ["Press", [["Press area", "press.html"], ["Press review", "rassegna-stampa.html"], ["News", "news.html"], ["Contacts", "contatti.html"]]]
+  [
+   "The festival",
+   [
+    [
+     "About",
+     "festival.html"
+    ],
+    [
+     "Legal notes",
+     "legal.html"
+    ]
+   ]
+  ],
+  [
+   "Take part",
+   [
+    [
+     "Tickets",
+     "biglietteria.html"
+    ],
+    [
+     "Submit your film",
+     "iscrivi-il-tuo-film.html"
+    ],
+    [
+     "Schools",
+     "scuole.html"
+    ],
+    [
+     "Support BAFF",
+     "sostieni.html"
+    ]
+   ]
+  ],
+  [
+   "Press",
+   [
+    [
+     "Press area",
+     "press.html"
+    ],
+    [
+     "Press review",
+     "rassegna-stampa.html"
+    ],
+    [
+     "News",
+     "news.html"
+    ],
+    [
+     "Contacts",
+     "contatti.html"
+    ]
+   ]
+  ]
  ]
 }

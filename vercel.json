@@ -93,13 +93,23 @@
       "permanent": true
     },
     {
+      "source": "/shop.html",
+      "destination": "/biglietteria.html",
+      "permanent": true
+    },
+    {
+      "source": "/en/shop.html",
+      "destination": "/en/biglietteria.html",
+      "permanent": true
+    },
+    {
       "source": "/shop-success.html",
-      "destination": "/shop.html",
+      "destination": "/biglietteria.html",
       "permanent": true
     },
     {
       "source": "/en/shop-success.html",
-      "destination": "/en/shop.html",
+      "destination": "/en/biglietteria.html",
       "permanent": true
     },
     {

@@ -1,0 +1,537 @@
+[
+ {
+  "anno": 2026,
+  "dettagli": [
+   {
+    "tipo": "data",
+    "testo": "<strong>21-28 marzo 2026</strong>, Busto Arsizio"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Abel Ferrara, Elisabetta Sgarbi, Kevin B. Lee, Mauro Ermanno Giovanardi</strong>"
+   },
+   {
+    "tipo": "sala",
+    "testo": "Direzione artistica: <strong>Giulio Sangiorgio</strong>"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/baff-2026-locandina-xxiv-1600.webp",
+    "alt": "Locandina 2026, illustrazione di Paolo Bacilieri"
+   }
+  ]
+ },
+ {
+  "anno": 2025,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Premio Dino Ceccuzzi a <strong>David Cronenberg</strong> (anteprima italiana di <em>The Shrouds</em>)"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Nanni Moretti, Giuseppe Tornatore, Nino Frassica</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "Miglior opera prima internazionale: <strong>\"Fogo do vento\"</strong> di Marta Mateus; italiana: <strong>\"Ciao bambino\"</strong> di Edgardo Pistone"
+   },
+   {
+    "tipo": "film",
+    "testo": "Giuria giovani: <strong>\"Diciannove\"</strong> di Giovanni Tortorici"
+   }
+  ],
+  "immagini": []
+ },
+ {
+  "anno": 2024,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Premio regista dell'anno a <strong>Bertrand Bonello</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "Miglior Opera Prima: <strong>\"Gli oceani sono i veri continenti\"</strong>"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospite: <strong>Maurizio Nichetti</strong>"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Premio Dino Ceccuzzi a <strong>Dante Spinotti</strong>"
+   },
+   {
+    "tipo": "sala",
+    "testo": "Direzione artistica: <strong>Giulio Sangiorgio</strong>"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2024/10/baff-2024-1.webp",
+    "alt": "Locandina 2024"
+   }
+  ]
+ },
+ {
+  "anno": 2023,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Premio Dino Ceccuzzi a <strong>Marco Bellocchio</strong>"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospite internazionale: <strong>Jerzy Skolimowski</strong>"
+   },
+   {
+    "tipo": "sala",
+    "testo": "Direzione artistica: <strong>Steve Della Casa e Paola Poli</strong>"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2024/06/storia2023.webp",
+    "alt": "Locandina 2023"
+   },
+   {
+    "src": "images/archivio/2024/06/storia2023retro.webp",
+    "alt": "Locandina 2023 — retro"
+   }
+  ]
+ },
+ {
+  "anno": 2022,
+  "dettagli": [
+   {
+    "tipo": "evento",
+    "testo": "<strong>Ventennale del festival</strong>"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospite internazionale: <strong>Bille August</strong> (premio Oscar)"
+   },
+   {
+    "tipo": "film",
+    "testo": "5 film Made in Italy in concorso"
+   },
+   {
+    "tipo": "sala",
+    "testo": "5 sale cinematografiche"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2024/01/storia2022.webp",
+    "alt": "Locandina 2022"
+   },
+   {
+    "src": "images/archivio/2024/01/storia2022august.webp",
+    "alt": "Locandina 2022 — retro"
+   }
+  ]
+ },
+ {
+  "anno": 2021,
+  "dettagli": [
+   {
+    "tipo": "film",
+    "testo": "Omaggio a <strong>Roberto Rossellini</strong>"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Massimo Ghini</strong>, <strong>Nada</strong>"
+   },
+   {
+    "tipo": "sala",
+    "testo": "2 Masterclass. 4 sale"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2023/01/retro2021.webp",
+    "alt": "Locandina 2021"
+   },
+   {
+    "src": "images/archivio/2023/01/ghini2021-1.webp",
+    "alt": "Locandina 2021 — retro"
+   }
+  ]
+ },
+ {
+  "anno": 2020,
+  "dettagli": [
+   {
+    "tipo": "avviso",
+    "testo": "Edizione ridotta per <strong>Covid-19</strong>"
+   },
+   {
+    "tipo": "sala",
+    "testo": "3 serate evento. 2 sale cinematografiche"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2021/09/storia2020.webp",
+    "alt": "Locandina 2020"
+   },
+   {
+    "src": "images/archivio/2021/09/storia2020retro.webp",
+    "alt": "Locandina 2020 — retro"
+   }
+  ]
+ },
+ {
+  "anno": 2019,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Miglior Film: <strong>\"Il Primo Re\"</strong> di Matteo Rovere"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Premio Stracult a <strong>Luc Merenda</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "6 pellicole Made in Italy"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2021/09/fronte2019.webp",
+    "alt": "Locandina 2019"
+   }
+  ]
+ },
+ {
+  "anno": 2018,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Premio Platinum a <strong>Luciano Ligabue</strong>"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Miglior Film: <strong>\"Come un gatto in tangenziale\"</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole Made in Italy"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/ligabuestoria.webp",
+    "alt": "Locandina 2018"
+   }
+  ]
+ },
+ {
+  "anno": 2017,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Miglior Film: <strong>\"Indivisibili\"</strong> di Edoardo De Angelis"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Premio Lello Bersani a <strong>Valerio Caprara</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "9 pellicole Made in Italy"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2017.webp",
+    "alt": "Locandina 2017"
+   }
+  ]
+ },
+ {
+  "anno": 2016,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Premio Platinum a <strong>Laura Morante</strong>"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Miglior film e regia: <strong>\"Perfetti sconosciuti\"</strong> di Paolo Genovese"
+   },
+   {
+    "tipo": "film",
+    "testo": "9 pellicole Made in Italy"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2017/02/2016.webp",
+    "alt": "Locandina 2016"
+   }
+  ]
+ },
+ {
+  "anno": 2015,
+  "dettagli": [
+   {
+    "tipo": "premio",
+    "testo": "Miglior Film: <strong>\"Il nome del figlio\"</strong> di Francesca Archibugi"
+   },
+   {
+    "tipo": "premio",
+    "testo": "Premio Platinum Dino Ceccuzzi"
+   },
+   {
+    "tipo": "film",
+    "testo": "7 pellicole Made in Italy"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2015.webp",
+    "alt": "Locandina 2015"
+   }
+  ]
+ },
+ {
+  "anno": 2014,
+  "dettagli": [
+   {
+    "tipo": "sala",
+    "testo": "Nuovo direttore artistico: <strong>Steve della Casa</strong>"
+   },
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Vittoria Puccini</strong>, <strong>Geppi Cucciari</strong>, <strong>Ferzan Ozpetek</strong>, <strong>Francesco De Gregori</strong>, <strong>Claudio Amendola</strong>, <strong>Marco Giallini</strong>, <strong>Francesca Neri</strong>, <strong>Sydney Sibilia</strong>"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/03/2014.webp",
+    "alt": "Locandina 2014"
+   }
+  ]
+ },
+ {
+  "anno": 2013,
+  "dettagli": [
+   {
+    "tipo": "film",
+    "testo": "Omaggio a <strong>Federico Fellini</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "7 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/03/2013.webp",
+    "alt": "Locandina 2013"
+   }
+  ]
+ },
+ {
+  "anno": 2012,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Omaggio: <strong>Erica Blanc</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "9 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/03/2012.webp",
+    "alt": "Locandina 2012"
+   }
+  ]
+ },
+ {
+  "anno": 2011,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Omaggio a <strong>Dino De Laurentiis</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/03/2011.webp",
+    "alt": "Locandina 2011"
+   }
+  ]
+ },
+ {
+  "anno": 2010,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Luciano Vincenzoni</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2010.webp",
+    "alt": "Locandina 2010"
+   }
+  ]
+ },
+ {
+  "anno": 2009,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Omaggio a <strong>Florestano Vancini</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "9 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2009.webp",
+    "alt": "Locandina 2009"
+   }
+  ]
+ },
+ {
+  "anno": 2008,
+  "dettagli": [
+   {
+    "tipo": "film",
+    "testo": "Omaggio a <strong>Michelangelo Antonioni</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole in concorso"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2008.webp",
+    "alt": "Locandina 2008"
+   }
+  ]
+ },
+ {
+  "anno": 2007,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Bruno Bozzetto</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole in concorso"
+   },
+   {
+    "tipo": "sala",
+    "testo": "11 pellicole per le scuole"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2007.webp",
+    "alt": "Locandina 2007"
+   }
+  ]
+ },
+ {
+  "anno": 2006,
+  "dettagli": [
+   {
+    "tipo": "film",
+    "testo": "8 pellicole in anteprima in concorso"
+   },
+   {
+    "tipo": "sala",
+    "testo": "7 pellicole per le scuole"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2006.webp",
+    "alt": "Locandina 2006"
+   }
+  ]
+ },
+ {
+  "anno": 2005,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Omaggio a <strong>Francis Ford Coppola</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "8 pellicole in anteprima"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2005.webp",
+    "alt": "Locandina 2005"
+   }
+  ]
+ },
+ {
+  "anno": 2004,
+  "dettagli": [
+   {
+    "tipo": "ospite",
+    "testo": "Ospiti: <strong>Pupi Avati</strong>, <strong>Maurizio Costanzo</strong>, <strong>Ennio Morricone</strong>"
+   },
+   {
+    "tipo": "film",
+    "testo": "10 pellicole in concorso"
+   },
+   {
+    "tipo": "premio",
+    "testo": "17 premi assegnati"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2004.webp",
+    "alt": "Locandina 2004"
+   }
+  ]
+ },
+ {
+  "anno": 2003,
+  "dettagli": [
+   {
+    "tipo": "evento",
+    "testo": "<strong>Prima edizione</strong> del B.A. Film Festival"
+   },
+   {
+    "tipo": "sala",
+    "testo": "Direttore artistico: <strong>Vittorio Giacci</strong>"
+   }
+  ],
+  "immagini": [
+   {
+    "src": "images/archivio/2015/02/2003.webp",
+    "alt": "Locandina 2003"
+   }
+  ]
+ }
+]

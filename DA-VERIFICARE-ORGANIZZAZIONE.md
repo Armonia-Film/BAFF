@@ -53,16 +53,14 @@ OSP = ospiti; SEL = selezione; IMM = immagini.
 |---|---|---|---|
 | 24 | Biglietti | Tutti i pulsanti «Biglietti» portano alla ricerca generica «Busto Arsizio» su oooh.events: nel sito non esiste un collegamento alla pagina dell'evento BAFF | Indirizzo della pagina evento su oooh.events per la XXV edizione |
 | 25 | Moduli | Contatti, stampa e accreditamenti mostrano l'indirizzo info@bafilmfestival.it: la chiave Web3Forms non è ancora impostata | Chiave Web3Forms collegata alla casella giusta (va in `js/config.js`) |
-| 26 | Negozio | Prezzi 2026 in vetrina, «Disponibile al festival / scrivici per acquistare» | Decidere se il negozio online serve; Stripe non è attivo |
+| 26 | Negozio | RISOLTO l'8/12/2026 (decisione del titolare: «news e shop costruiscili come meglio ritieni»): la pagina conteneva solo biglietti e abbonamenti, nessun oggetto di merchandising. Prezzi e informazioni sono in biglietteria.html; shop.html e en/shop.html reindirizzano lì (vercel.json) e la voce «Negozio» è tolta dal menu. Nelle schede della biglietteria «Under 26 / Over 65» è diventato «Under 18 / Over 65 / studenti», come nella sezione Riduzioni, nelle domande frequenti e nell'ex negozio | Se un giorno ci saranno magliette, cataloghi o borse in vendita: foto, nome e prezzo; e conferma delle fasce di riduzione (Under 18 o Under 26?) |
 | 27 | Banner cookie | Testo semplificato («solo cookie tecnici»; YouTube al clic) | Conferma del consulente privacy; aggiornare di conseguenza privacy.html e cookie.html |
 
-## Notizie della pagina news.html (verifica del 4/12/2026)
+## Notizie della pagina news.html (verifica del 4/12/2026; pagina ricostruita l'8/12/2026)
 
 Regola indicata dal titolare: una notizia resta solo se confermata dal vecchio sito, dalla
 rassegna stampa o da articoli di giornale. La verifica è stata fatta (vecchio sito, REGISTRO.csv
-e ricerca web): **1 notizia su 8 è confermata**. Nella fase 2 la pagina **non è stata modificata**:
-la rimozione delle notizie è stata bloccata dal controllo automatico dei permessi, perché le
-istruzioni iniziali dicevano di non toccare news.html. Decide Riccardo. Testo originale ed esito:
+e ricerca web): **1 notizia su 8 è confermata**. L'8/12/2026 il titolare ha deciso («news e shop costruiscili come meglio ritieni») e la pagina è stata ricostruita: **le 7 notizie non confermate sono state tolte**; la pagina mostra solo notizie con fonte (dati in `sorgente/dati/notizie.json`). Qui sotto restano il testo originale delle 8 notizie e l'esito. Nota: la notizia confermata «Hundreds of Beavers» ora porta la data della stampa (13 marzo, non 14) e la citazione di Sangiorgio nella forma delle fonti. Il vecchio sito aveva anche un post «Biglietti BAFF 2026 online» (ultima modifica 11/3/2026) non riportato perché LegnanoNews (13/3/2026) dà i biglietti in vendita dal 16 marzo. Testo originale ed esito:
 
 | Data | Titolo | Testo originale | Esito della verifica |
 |---|---|---|---|
@@ -89,3 +87,16 @@ istruzioni iniziali dicevano di non toccare news.html. Decide Riccardo. Testo or
 | 35 | Serata finale 2026 | Il sito indica il Gran Concerto Finale del 28 marzo; Il Giorno e ilBustese (20/2/2026) annunciavano la chiusura con Sergio Rubini | Conferma di com'è andata la serata finale (vedi anche punto 11) |
 | 36 | Date 2003-2014 | Le pagine edizione di quegli anni mostrano solo «Busto Arsizio» senza date | Vedi punto 9 |
 | 37 | Albo d'oro | Costruito solo con i dati delle pagine edizione (confermati dalla stampa per 2016, 2018, 2020, 2022-2025); Platinum 2004 non indicato | Conferma dell'elenco e del Platinum 2004 |
+
+## Design completo (dicembre 2026): dati messi nei componenti
+
+| # | Pagina | Cosa | Cosa serve |
+|---|---|---|---|
+| 38 | Trasparenza, Istituzionale | Le due serie di contributi pubblici non coincidono per il 2023: la vecchia pagina Trasparenza (B.A. Film Factory) riporta Regione Lombardia € 5.040 (1/1/2023) e € 10.000 (3/2/2023, «DG Cinema saldo 2022»); la pagina Istituzionale riporta Regione € 15.000 (tre incassi) e Ministero € 10.500 il 3/2/2023. Il grafico usa la serie di Istituzionale (2023-2025); le righe vecchie restano in tabella come «pubblicati in precedenza» | Quale serie è giusta, e i dati 2022 e precedenti (`sorgente/dati/contributi.json`) |
+| 39 | E-2017 | Numeri del festival e ospiti della pagina 2017 sono identici a quelli del 2016 (stessi 12.000 spettatori, stessa lista di ospiti): probabile copia nel vecchio sito | Numeri e ospiti veri del 2017 (`sorgente/dati/numeri-edizioni.json`) |
+| 40 | Storia, Festival | Il numero di spettatori è pubblicato dal 2003 al 2020; dal 2021 manca | Spettatori 2021-2026, se rilevati |
+| 41 | Sponsor | Livelli e nomi dalla pagina Sponsor del sito e dalla home del vecchio sito (marzo 2025). Gli anni 2026 sono quelli della pagina attuale; LTA Studio compare solo nel 2025. La vecchia pagina inglese usava una foto (non un logo) per Dino Ceccuzzi: tolta | Conferma dell'elenco 2026 e dei livelli; indirizzi dei siti degli sponsor (campo `url` in `sorgente/dati/sponsor.json`) |
+| 42 | Sponsor | 2025 dal vecchio sito: main sponsor Progetto e Posa, official partner Tavolo Unico, e poi Dino Ceccuzzi, Panatronics, Sentieri Selvaggi, Cineforum, EOS, Forever Unique, Circolo Gagarin, ArmaSocial, Spazio Kreativo, Grafiche Casbot: non hanno un logo nel sito | Loghi (anche solo per la pagina dell'edizione 2025) |
+| 43 | en/festival | Tolti i numeri senza fonte («500+ films», «200+ guests», «50,000+ spectators») e le frasi «BAFF surpasses 5,000 spectators» (2016, i dati dicono 12.000) e «A record-breaking edition» (2025): al loro posto i numeri dei dati | Nessuna, salvo nuovi dati |
+| 44 | Comunicati | Il comunicato «Annuncio edizione 2025» aveva un pulsante «Scarica PDF» senza file: resta il titolo, il file è «in arrivo» | Il PDF del comunicato, e i comunicati 2026 |
+| 45 | Albo d'oro (premi.html) | 361 premi tolti dai paragrafi delle pagine edizione e messi in `sorgente/dati/premi.json` (categoria data dal nome del premio). Nomi in maiuscolo del 2017 riportati in lettere normali; motivazioni solo per il 2019 (le uniche sul sito) | Conferma o correzione dei premi; motivazioni degli altri anni, se esistono |
