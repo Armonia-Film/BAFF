@@ -41,7 +41,7 @@ MENU_PAGINA = {
     'programma': 'programma', 'news': 'programma',
     'selezione': 'film', 'giuria': 'film', 'ospiti': 'film', 'iscrivi-il-tuo-film': 'film',
     'biglietteria': 'biglietti',
-    'archivio': 'archivio', 'immagini': 'archivio', 'rassegna-stampa': 'archivio', 'storia': 'archivio',
+    'archivio': 'archivio', 'premi': 'archivio', 'immagini': 'archivio', 'rassegna-stampa': 'archivio', 'storia': 'archivio',
     'luoghi': 'vieni', 'contatti': 'vieni', 'scuole': 'vieni',
     'stampa': 'stampa', 'press': 'stampa', 'accreditamenti': 'stampa', 'comunicati': 'stampa',
     'sponsor': 'stampa', 'sostieni': 'stampa',
@@ -268,7 +268,7 @@ def piede(pag):
         legale = [('Privacy', 'en/privacy.html'), ('Cookies', 'en/cookie.html'), ('Legal notes', 'en/legal.html')]
         motto = 'Cinema in Busto Arsizio, since 2003.'
         diritti = '&copy; %d B.A. Film Festival, Busto Arsizio (Italy)' % OGGI.year
-    return (
+    return piede_partner(pag) + (
         '<footer class="piede">\n<div class="piede__dentro">\n'
         '<div class="piede__marchio"><img src="%s" alt="B.A. Film Festival" width="600" height="409" loading="lazy">'
         '<p>%s</p><p><a href="mailto:%s">%s</a></p></div>\n'
@@ -840,6 +840,553 @@ def b_rassegna_anno(pag, anno):
         anno, riepilogo, anno, righe, collega(rel, 'rassegna-stampa.html#anno-%d' % anno), anno)
 
 
+# --------------------------------------------------------------------------
+# COMPONENTI COMUNI (dicembre 2026, ramo design-completo)
+# Regola: ogni dato ripetuto o numerico va in un componente, mai in un paragrafo.
+#   c_cifre       riquadri con cifra grande ed etichetta
+#   c_barre       barre orizzontali dai dati, con la tabella dei dati sotto
+#   c_ripartizione barre a segmenti (per anno e per voce), legenda e tabella
+#   c_premi       albo d'oro / premi: vincitori in evidenza, poi schede; filtri
+#   c_persone     persone con ritratto 2:3 o iniziali
+#   c_documenti   documenti scaricabili (titolo, data, peso, pulsante)
+#   c_domande     domande frequenti a fisarmonica
+#   c_loghi       loghi in celle 3:2, per livello
+#   c_cronologia  cronologia delle edizioni
+# --------------------------------------------------------------------------
+
+PREMI = carica('premi.json')
+NUMERI_ED = {int(k): v for k, v in carica('numeri-edizioni.json').items()}
+CONTRIBUTI = carica('contributi.json')
+SPONSOR = carica('sponsor.json')
+STORIA = carica('storia.json')
+PERSONE = carica('persone.json')
+
+CATEGORIE_PREMI = [
+    ('film', 'Miglior film', 'Best film'), ('platinum', 'Alla carriera (Platinum)', 'Career award (Platinum)'),
+    ('regia', 'Regia', 'Direction'), ('interpreti', 'Attrici e attori', 'Actors'),
+    ('opera-prima', 'Opera prima', 'First feature'), ('mestieri', 'Sceneggiatura e mestieri', 'Writing and crafts'),
+    ('documentari', 'Documentari', 'Documentaries'), ('animazione', 'Animazione', 'Animation'),
+    ('corti', 'Cortometraggi', 'Short films'), ('scuole', 'Scuole e pubblico', 'Schools and audience'),
+    ('speciali', 'Premi speciali', 'Special awards'),
+]
+NOME_CAT = {c: (i, e) for c, i, e in CATEGORIE_PREMI}
+
+
+def euro(n):
+    return '€ ' + migliaia(n)
+
+
+def iniziali(nome):
+    parti = [p for p in re.split(r'[\s\-]+', re.sub(r'\(.*?\)|\b(Avv|Dott|s\.n\.c)\.?', '', nome)) if p and p[0].isalpha()]
+    if not parti:
+        return '·'
+    if len(parti) == 1:
+        return parti[0][:2].upper()
+    return (parti[0][0] + parti[-1][0]).upper()
+
+
+def c_cifre(voci, piccole=False, classe=''):
+    """voci: [(cifra, etichetta)] -> riquadri con cifra grande."""
+    return '<ul class="numeri%s%s">%s</ul>' % (' numeri--piccoli' if piccole else '', (' ' + classe) if classe else '', ''.join(
+        '<li><strong>%s</strong><span>%s</span></li>' % (n, t) for n, t in voci))
+
+
+def tabella_dati(intestazioni, righe, didascalia):
+    """Tabella dei dati di un grafico (sempre presente, anche per chi non vede il grafico)."""
+    th = ''.join('<th scope="col">%s</th>' % h for h in intestazioni)
+    tr = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (r[0], ''.join('<td>%s</td>' % c for c in r[1:])) for r in righe)
+    return '<table class="tabella-dati"><caption class="vh">%s</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (didascalia, th, tr)
+
+
+def c_barre(titolo, righe, lingua, intestazioni, nota='', id_=''):
+    """righe: [(etichetta, valore numerico, testo del valore)]. Barre in HTML/CSS, tabella sotto."""
+    mx = max(v for _, v, _ in righe) or 1
+    barre = ''.join('<li><span class="grafico__et">%s</span><span class="grafico__barra" style="--q:%.3f"></span>'
+                    '<span class="grafico__val">%s</span></li>' % (e, v / mx, t) for e, v, t in righe)
+    dati = tabella_dati(intestazioni, [(e, t) for e, v, t in righe], titolo)
+    return ('<figure class="grafico"%s><figcaption class="grafico__titolo">%s</figcaption>'
+            '<ul class="grafico__barre" aria-hidden="true">%s</ul>%s'
+            '<details class="grafico__dati"><summary>%s</summary>%s</details></figure>') % (
+        (' id="%s"' % id_) if id_ else '', titolo, barre,
+        '<p class="grafico__nota">%s</p>' % nota if nota else '',
+        'Dati del grafico in tabella' if lingua == 'it' else 'Chart data as a table', dati)
+
+
+def c_ripartizione(titolo, gruppi, voci, valori, lingua, formato=str, nota=''):
+    """gruppi: righe (es. anni); voci: segmenti (es. enti, nell'ordine della legenda);
+    valori[(gruppo, voce)] = numero. Barre a segmenti proporzionali al totale più alto."""
+    tot = {g: sum(valori.get((g, v), 0) for v in voci) for g in gruppi}
+    mx = max(tot.values()) or 1
+    righe = []
+    for g in gruppi:
+        seg = ''.join('<span class="ripart__seg ripart__seg--%d" style="--q:%.4f" title="%s: %s"></span>' % (
+            i, valori.get((g, v), 0) / mx, esc(v), formato(valori.get((g, v), 0))) for i, v in enumerate(voci) if valori.get((g, v)))
+        righe.append('<li><span class="grafico__et">%s</span><span class="ripart__barra">%s</span><span class="grafico__val">%s</span></li>' % (
+            g, seg, formato(tot[g])))
+    legenda = ''.join('<li><span class="ripart__seg ripart__seg--%d" aria-hidden="true"></span>%s</li>' % (i, esc(v)) for i, v in enumerate(voci))
+    intest = ['Anno' if lingua == 'it' else 'Year'] + [esc(v) for v in voci] + ['Totale' if lingua == 'it' else 'Total']
+    dati = tabella_dati(intest, [[str(g)] + [formato(valori.get((g, v), 0)) if valori.get((g, v)) else '–' for v in voci] + [formato(tot[g])] for g in gruppi], titolo)
+    return ('<figure class="grafico grafico--ripart"><figcaption class="grafico__titolo">%s</figcaption>'
+            '<ul class="ripart__legenda">%s</ul><ul class="grafico__barre" aria-hidden="true">%s</ul>%s'
+            '<details class="grafico__dati"><summary>%s</summary>%s</details></figure>') % (
+        titolo, legenda, ''.join(righe), '<p class="grafico__nota">%s</p>' % nota if nota else '',
+        'Dati del grafico in tabella' if lingua == 'it' else 'Chart data as a table', dati)
+
+
+def scheda_premio(p, lingua, con_anno=False):
+    nome = esc(p['premio'])
+    anno = '<span class="premio__anno">%d</span>' % p['anno'] if con_anno else ''
+    mot = '<p class="premio__motivazione">«%s»</p>' % esc(p['motivazione']) if p.get('motivazione') else ''
+    vinc = p['vincitore'] or '<span class="nd">%s</span>' % ('non indicato' if lingua == 'it' else 'not recorded')
+    return '<li class="premio%s" data-categoria="%s" data-anno="%d">%s<p class="premio__nome">%s</p><p class="premio__vincitore">%s</p>%s</li>' % (
+        ' premio--evidenza' if p.get('evidenza') else '', p['categoria'], p['anno'], anno, nome, vinc, mot)
+
+
+def c_premi(lista, lingua, titolo_id='', apri=True):
+    """apri=False: le schede oltre ai vincitori in evidenza stanno dietro un'apertura (pagina dell'albo)."""
+    """Premi di un'edizione: prima i vincitori in evidenza (miglior film, carriera), poi le schede per categoria."""
+    if not lista:
+        return ''
+    ev = [p for p in lista if p.get('evidenza')]
+    altri = [p for p in lista if not p.get('evidenza')]
+    ordine = {c: i for i, (c, _, _) in enumerate(CATEGORIE_PREMI)}
+    altri.sort(key=lambda p: ordine.get(p['categoria'], 99))
+    out = '<div class="premi">'
+    if ev:
+        out += '<ul class="premi__evidenza">%s</ul>' % ''.join(scheda_premio(p, lingua) for p in ev)
+    if altri:
+        elenco = '<ul class="premi__elenco">%s</ul>' % ''.join(scheda_premio(p, lingua) for p in altri)
+        if not apri and ev:
+            n = len(altri)
+            elenco = '<details class="apri premi__altri"><summary>%s</summary>%s</details>' % (
+                (('Altri %d premi' % n) if n > 1 else 'Un altro premio') if lingua == 'it' else (('%d more awards' % n) if n > 1 else 'One more award'), elenco)
+        out += elenco
+    return out + '</div>'
+
+
+def c_persone(lista, lingua='it', piccole=False):
+    """lista: [{nome, ruolo, img?, href?}] -> ritratto 2:3 se c'è, altrimenti le iniziali."""
+    voci = []
+    for p in lista:
+        if p.get('img'):
+            fig = '<span class="persona__ritratto">%s</span>' % p['img']
+        else:
+            fig = '<span class="persona__ritratto persona__ritratto--iniziali" aria-hidden="true">%s</span>' % iniziali(p['nome'])
+        nome = esc(p['nome'])
+        if p.get('href'):
+            nome = '<a href="%s">%s</a>' % (p['href'], nome)
+        ruolo = '<span class="persona__ruolo">%s</span>' % p['ruolo'] if p.get('ruolo') else ''
+        voci.append('<li class="persona">%s<span class="persona__testo"><span class="persona__nome">%s</span>%s</span></li>' % (fig, nome, ruolo))
+    return '<ul class="persone%s">%s</ul>' % (' persone--piccole' if piccole else '', ''.join(voci))
+
+
+def peso_file(percorso):
+    n = os.path.getsize(os.path.join(RADICE, percorso))
+    if n >= 1024 * 1024:
+        return ('%.1f MB' % (n / 1024 / 1024)).replace('.', ',')
+    return '%d KB' % max(1, round(n / 1024))
+
+
+def c_documenti(lista, rel, lingua):
+    """lista: [{titolo, file, data?, nota?, pagina?}] -> elenco con tipo, data, peso e pulsante."""
+    voci = []
+    for d in lista:
+        est = d['file'].rsplit('.', 1)[-1].upper()
+        meta = [x for x in [data_lunga(d['data'], lingua) if d.get('data') else '', '%s · %s' % (est, peso_file(d['file']))] if x]
+        extra = '<a class="link-freccia" href="%s">%s</a>' % (collega(rel, d['pagina']), 'Leggi online' if lingua == 'it' else 'Read online') if d.get('pagina') else ''
+        voci.append('<li class="documento"><span class="documento__tipo" aria-hidden="true">%s</span>'
+                    '<div class="documento__testo"><h3 class="documento__titolo">%s</h3><p class="documento__meta">%s</p>%s</div>'
+                    '<div class="documento__azioni"><a class="pulsante pulsante--chiaro" href="%s" download>%s<span class="vh"> %s (%s)</span></a>%s</div></li>' % (
+                        est, esc(d['titolo']), ' &middot; '.join(meta), '<p class="documento__nota">%s</p>' % d['nota'] if d.get('nota') else '',
+                        collega(rel, d['file']), 'Scarica' if lingua == 'it' else 'Download', esc(d['titolo']), est, extra))
+    return '<ul class="documenti">%s</ul>' % ''.join(voci)
+
+
+def c_domande(lista):
+    """lista: [(domanda, risposta html)] -> fisarmonica."""
+    return '<div class="domande">%s</div>' % ''.join(
+        '<details class="domanda"><summary>%s</summary><div class="domanda__risposta">%s</div></details>' % (d, r) for d, r in lista)
+
+
+def logo_html(rel, s, lingua):
+    nome = s.get('nome_en') if lingua == 'en' and s.get('nome_en') else s['nome']
+    w, h = dimensioni(s['logo'])
+    # stessa altezza ottica: area uguale per tutti i marchi (larghezza = 50% x radice del rapporto, al massimo 100%)
+    larg = min(100, 50 * (w / h) ** 0.5)
+    img = '<img src="%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async" style="--w:%d%%">' % (collega(rel, s['logo']), esc(nome), w, h, larg)
+    if s.get('url'):
+        return '<li class="logo"><a href="%s" target="_blank" rel="noopener noreferrer">%s<span class="vh"> (%s)</span></a></li>' % (
+            esc(s['url']), img, 'sito esterno' if lingua == 'it' else 'external website')
+    return '<li class="logo">%s</li>' % img
+
+
+def sponsor_di(livelli=None, anno=None):
+    out = []
+    for l in SPONSOR['livelli']:
+        if livelli and l['chiave'] not in livelli:
+            continue
+        voci = [s for s in SPONSOR['sponsor'] if s['livello'] == l['chiave'] and (anno is None or anno in s['anni'])]
+        if voci:
+            out.append((l, voci))
+    return out
+
+
+def c_loghi(rel, lingua, livelli=None, anno=None, titoli=True, misura='', intestazione='h3'):
+    """Loghi per livello in celle 3:2; i livelli principali hanno celle più grandi."""
+    blocchi = []
+    for l, voci in sponsor_di(livelli, anno):
+        cls = 'loghi loghi--%s%s' % (l['chiave'], (' loghi--' + misura) if misura else '')
+        tit = '<%s class="loghi__titolo">%s</%s>' % (intestazione, l[lingua], intestazione) if titoli else ''
+        blocchi.append('<div class="loghi-livello">%s<ul class="%s">%s</ul></div>' % (tit, cls, ''.join(logo_html(rel, s, lingua) for s in voci)))
+    return ''.join(blocchi)
+
+
+def c_cronologia(rel, lingua):
+    """Cronologia delle edizioni: anno, numero, date, fatti principali (storia.json), copertina e numeri."""
+    voci = []
+    for s in STORIA:
+        a = s['anno']
+        e = ED_PER_ANNO.get(a, {})
+        c = e.get('copertina')
+        fig = ''
+        if c:
+            src = c['file480']
+            fig = '<span class="crono__img crono__img--%s">%s</span>' % (c['tipo'], immagine(rel, src, None, c['alt'], None, None))
+        det = ''.join('<li class="crono__fatto crono__fatto--%s">%s</li>' % (d['tipo'], d['testo']) for d in s['dettagli'])
+        sp = ''
+        n = NUMERI_ED.get(a)
+        if n:
+            spv = [v for v in n['voci'] if v['t'].startswith('spettatori')]
+            if spv:
+                sp = '<li class="crono__fatto crono__fatto--numero"><strong>%s</strong> spettatori</li>' % spv[0]['n']
+        pagina = 'programma.html' if a == SITO['edizione_corrente']['anno'] else e.get('pagina', 'archivio.html')
+        voci.append('<li class="crono__voce" id="anno-%d"><div class="crono__segno"><span class="crono__anno">%d</span>'
+                    '<span class="crono__num">%s</span></div><div class="crono__corpo">%s<div class="crono__testo">'
+                    '<ul class="crono__fatti">%s%s</ul><a class="link-freccia" href="%s">%s %d</a></div></div></li>' % (
+                        a, a, '%s edizione' % e.get('numero', '') if lingua == 'it' else '%s edition' % e.get('numero', ''),
+                        fig, det, sp, collega(rel, pagina),
+                        ('Il programma' if a == SITO['edizione_corrente']['anno'] else 'L’edizione') if lingua == 'it' else 'Edition', a))
+    return '<ol class="crono">%s</ol>' % ''.join(voci)
+
+
+# ---------- inserti che usano i componenti ----------
+
+def anno_pagina(pag):
+    return int(pag['fm'].get('anno') or SITO['edizione_corrente']['anno'])
+
+
+def b_numeri_edizione(pag):
+    n = NUMERI_ED.get(anno_pagina(pag))
+    if not n:
+        return ''
+    voci = []
+    for v in n['voci']:
+        t, _, det = v['t'].partition(':')
+        voci.append((v['n'], esc(t.strip()) + ('<small>%s</small>' % det.strip() if det.strip() else '')))
+    altro = ''
+    if n['altro']:
+        altro = '<p class="numeri__altro"><strong>E inoltre:</strong> %s.</p>' % esc('; '.join(n['altro']))
+    return '<h3 class="titolo-piccolo" id="numeri-%d">I numeri del festival</h3>%s%s' % (
+        anno_pagina(pag), c_cifre(voci, piccole=True, classe='numeri--edizione'), altro)
+
+
+def b_ospiti_edizione(pag):
+    n = NUMERI_ED.get(anno_pagina(pag))
+    if not n or not n['ospiti']:
+        return ''
+    visti, voci = set(), []
+    for o in n['ospiti']:
+        if o.lower() in visti:
+            continue
+        visti.add(o.lower())
+        voci.append({'nome': o})
+    return '<h3 class="titolo-piccolo" id="ospiti-%d">Ospiti <span class="conta">%d</span></h3>%s' % (
+        anno_pagina(pag), len(voci), c_persone(voci, piccole=True))
+
+
+def b_premi_edizione(pag):
+    anno = anno_pagina(pag)
+    lista = [p for p in PREMI if p['anno'] == anno]
+    if not lista:
+        return ''
+    return ('<h3 class="titolo-piccolo" id="premi-%d">I premiati <span class="conta">%d</span></h3>%s'
+            '<p><a class="link-freccia" href="%s">Albo d’oro di tutte le edizioni</a></p>') % (
+        anno, len(lista), c_premi(lista, 'it'), collega(pag['rel'], 'premi.html#anno-%d' % anno))
+
+
+def b_albo_schede(pag):
+    """Archivio: una scheda per anno con il miglior film e il premio alla carriera in evidenza."""
+    rel, lingua = pag['rel'], pag['lingua']
+    it = lingua == 'it'
+    voci = []
+    for e in sorted(EDIZIONI, key=lambda x: -x['anno']):
+        a = e.get('albo')
+        if not a:
+            continue
+        plat = esc(a['platinum']) if a['platinum'] else '<span class="nd">%s</span>' % ('non indicato' if it else 'not recorded')
+        voci.append('<li class="albo-anno"><a href="%s"><span class="albo-anno__testa"><span class="albo-anno__anno">%d</span>'
+                    '<span class="albo-anno__num">%s</span></span><span class="albo-anno__et">%s</span>'
+                    '<span class="albo-anno__film">%s</span><span class="albo-anno__et">%s</span><span class="albo-anno__plat">%s</span></a></li>' % (
+                        collega(rel, 'premi.html' if it else 'en/premi.html') + '#anno-%d' % e['anno'], e['anno'],
+                        '%s edizione' % e['numero'] if it else '%s edition' % e['numero'],
+                        'Miglior film' if it else 'Best film', a['miglior_film'],
+                        'Premio alla carriera' if it else 'Career award', plat))
+    return '<ul class="albo-anni">%s</ul>' % ''.join(voci)
+
+
+def b_premi_tutti(pag):
+    """Pagina dell'albo d'oro: numeri, grafico, filtri, premi per anno."""
+    rel, lingua = pag['rel'], pag['lingua']
+    it = lingua == 'it'
+    anni = sorted({p['anno'] for p in PREMI}, reverse=True)
+    per_anno = {a: sum(1 for p in PREMI if p['anno'] == a) for a in anni}
+    vinc_carriera = [p for p in PREMI if p['categoria'] == 'platinum']
+    cifre = c_cifre([(str(len(PREMI)), 'premi documentati' if it else 'awards recorded'),
+                     (str(len(anni)), 'edizioni con i premiati' if it else 'editions with winners'),
+                     (str(len({p['anno'] for p in vinc_carriera})), 'premi alla carriera' if it else 'career awards'),
+                     (str(len({p['premio'].split('–')[0].strip() for p in PREMI})), 'nomi di premio diversi' if it else 'different award names')], piccole=True)
+    grafico = c_barre('Premi documentati per edizione' if it else 'Awards recorded per edition',
+                      [(str(a), per_anno[a], str(per_anno[a])) for a in sorted(anni)], lingua,
+                      ['Edizione' if it else 'Edition', 'Premi' if it else 'Awards'],
+                      nota=('Conteggio dei premi riportati nelle pagine delle edizioni; per alcuni anni l’elenco originale è incompleto.' if it else
+                            'Count of the awards listed on the edition pages; for some years the original list is incomplete.'))
+    opz_a = ''.join('<option value="%d">%d</option>' % (a, a) for a in anni)
+    opz_c = ''.join('<option value="%s">%s</option>' % (c, i if it else e) for c, i, e in CATEGORIE_PREMI)
+    filtri = ('<form class="filtri filtri--premi" id="filtriPremi" role="search" onsubmit="return false">'
+              '<label>%s<select id="prAnno"><option value="">%s</option>%s</select></label>'
+              '<label>%s<select id="prCat"><option value="">%s</option>%s</select></label>'
+              '<label class="filtri__cerca">%s<input type="search" id="prCerca" placeholder="%s"></label>'
+              '<button type="button" class="pulsante pulsante--chiaro" id="prAzzera">%s</button>'
+              '<p class="filtri__esito" id="prEsito" role="status" aria-live="polite"></p></form>') % (
+        'Anno' if it else 'Year', 'Tutti' if it else 'All', opz_a, 'Categoria' if it else 'Category', 'Tutte' if it else 'All', opz_c,
+        'Cerca' if it else 'Search', 'film, attore, premio' if it else 'film, actor, award', 'Azzera' if it else 'Reset')
+    blocchi = []
+    for a in anni:
+        e = ED_PER_ANNO.get(a)
+        lista = [p for p in PREMI if p['anno'] == a]
+        link = '<a class="link-freccia" href="%s">%s</a>' % (collega(rel, e['pagina']), 'Pagina dell’edizione' if it else 'Edition page (Italian)') if e else ''
+        blocchi.append('<section class="premi-anno" id="anno-%d" data-anno="%d"><div class="premi-anno__testa"><h2>%d <span>%s</span></h2>'
+                       '<p>%d %s</p>%s</div>%s</section>' % (
+                           a, a, a, ('%s edizione' % e['numero'] if it else '%s edition' % e['numero']) if e else '',
+                           len(lista), 'premi' if it else 'awards', link, c_premi(lista, lingua, apri=False)))
+    vuoto = '<p class="rs-vuoto" id="prVuoto" hidden>%s</p>' % ('Nessun premio corrisponde ai filtri.' if it else 'No award matches the filters.')
+    nota = ('<p class="nota-arrivo">%s</p>' % ('I nomi dei premi e dei premiati sono quelli delle pagine delle edizioni, senza correzioni di merito.' if it else
+                                               'Award and winner names are given in Italian, as on the edition pages.'))
+    return ('<div class="contenitore">%s%s%s</div><div class="contenitore premi-tutti">%s%s</div>') % (
+        cifre, grafico, filtri + nota, ''.join(blocchi), vuoto)
+
+
+def b_spettatori(pag):
+    it = pag['lingua'] == 'it'
+    righe = []
+    for a in sorted(NUMERI_ED):
+        for v in NUMERI_ED[a]['voci']:
+            if v['t'].startswith('spettatori'):
+                righe.append((str(a), int(v['n'].replace('.', '')), v['n']))
+    return c_barre('Spettatori per edizione' if it else 'Audience per edition', righe, pag['lingua'],
+                   ['Edizione' if it else 'Edition', 'Spettatori' if it else 'Audience'],
+                   nota=('Dati delle pagine delle edizioni; dal 2021 il numero di spettatori non è stato pubblicato.' if it else
+                         'Figures from the edition pages; audience figures have not been published since 2021.'))
+
+
+ENTI_ORDINE = ['Comune di Busto Arsizio', 'Regione Lombardia', 'Ministero della Cultura']
+
+
+def contributi_valori():
+    val = {}
+    for c in CONTRIBUTI['elenco']:
+        val[(c['anno'], c['ente'])] = val.get((c['anno'], c['ente']), 0) + c['importo']
+    anni = sorted({c['anno'] for c in CONTRIBUTI['elenco']}, reverse=True)
+    return anni, val
+
+
+def b_contributi_cifre(pag):
+    it = pag['lingua'] == 'it'
+    anni, val = contributi_valori()
+    tot = {a: sum(v for (aa, _), v in val.items() if aa == a) for a in anni}
+    return c_cifre([(euro(tot[a]), ('contributi pubblici incassati nel %d' if it else 'public funding received in %d') % a) for a in anni] +
+                   [(str(len(ENTI_ORDINE)), 'enti pubblici: Comune, Regione, Ministero' if it else 'public bodies: city, region, ministry')], piccole=True)
+
+
+def b_contributi_grafico(pag):
+    it = pag['lingua'] == 'it'
+    anni, val = contributi_valori()
+    voci = ENTI_ORDINE if it else ENTI_ORDINE
+    return c_ripartizione('Contributi pubblici per anno di incasso e per ente' if it else 'Public funding by year received and by body',
+                          anni, voci, val, pag['lingua'], formato=euro,
+                          nota=('Importi incassati nell’anno (aiuti di Stato, L. 124/2017). Fonte: dati pubblicati dall’associazione.' if it else
+                                'Amounts received in the year (State aid, Italian Law 124/2017).'))
+
+
+def b_contributi_tabelle(pag):
+    """Tabelle per anno (sul telefono ogni riga diventa una scheda)."""
+    it = pag['lingua'] == 'it'
+    out = []
+    anni, _ = contributi_valori()
+    for a in anni:
+        righe = [c for c in CONTRIBUTI['elenco'] if c['anno'] == a]
+        tr = ''.join('<tr><td>%s</td><td class="trasparenza-table__amount">%s</td><td>%s</td><td>%s</td></tr>' % (
+            esc(c['ente']), euro(c['importo']), '; '.join('%s il %s' % (euro(i['importo']), data_lunga(i['data'], pag['lingua'])) for i in c['incassi']),
+            esc(c['causale']) + ' (' + esc(c['natura']) + ')') for c in righe)
+        out.append('<h3 class="titolo-piccolo" id="contributi-%d">%d <span class="conta">%s</span></h3>'
+                   '<div class="trasparenza-table-wrap"><table class="trasparenza-table"><thead><tr><th>%s</th><th>%s</th><th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table></div>' % (
+                       a, a, euro(sum(c['importo'] for c in righe)), 'Ente' if it else 'Body', 'Importo' if it else 'Amount',
+                       'Incassi' if it else 'Payments', 'Causale' if it else 'Purpose', tr))
+    prima = CONTRIBUTI.get('pubblicati_prima') or []
+    if prima:
+        tr = ''.join('<tr><td>%s</td><td class="trasparenza-table__amount">%s</td><td>%s</td><td>%s</td></tr>' % (
+            esc(c['ente']), euro(c['importo']), data_lunga(c['data'], pag['lingua']), esc(c['causale'])) for c in prima)
+        out.append('<h3 class="titolo-piccolo" id="contributi-precedenti">%s</h3><p class="sottotitolo">%s</p>'
+                   '<div class="trasparenza-table-wrap"><table class="trasparenza-table"><thead><tr><th>Ente</th><th>Importo</th><th>Data</th><th>Causale</th></tr></thead><tbody>%s</tbody></table></div>' % (
+                       'Pubblicati in precedenza (B.A. Film Factory, 2022-2023)', 'Righe della precedente pagina Trasparenza, riportate come erano.', tr))
+    return ''.join(out)
+
+
+def b_cronologia(pag):
+    return c_cronologia(pag['rel'], pag['lingua'])
+
+
+def b_consiglio(pag):
+    return c_persone([{'nome': n, 'ruolo': r} for n, r in PERSONE['consiglio']])
+
+
+def b_staff(pag):
+    out = []
+    for g in PERSONE['staff']:
+        out.append('<h3 class="titolo-piccolo">%s</h3>%s' % (g['gruppo'], c_persone([{'nome': n, 'ruolo': r} for n, r in g['persone']])))
+    out.append('<h3 class="titolo-piccolo">Si ringraziano</h3>%s' % c_persone(
+        [{'nome': n, 'ruolo': r} for n, r in PERSONE['ringraziamenti']], piccole=True))
+    return ''.join(out)
+
+
+def b_giuria(pag):
+    it = pag['lingua'] == 'it'
+    out = []
+    for g in PERSONE['giuria_2026']:
+        out.append('<h3 class="titolo-piccolo">%s</h3>%s' % (g['gruppo'] if it else g['gruppo_en'], c_persone(
+            [{'nome': p[0], 'ruolo': p[1] if it else p[2]} for p in g['persone']])))
+    return ''.join(out)
+
+
+DOCUMENTI_ISTITUZIONALI = [
+    {'titolo': 'Statuto dell’Associazione B.A. Film Festival', 'titolo_en': 'Articles of association (Italian)', 'file': 'BAFF_Statuto.pdf', 'pagina': 'statuto.html'},
+]
+
+
+def b_documenti_istituzionali(pag):
+    it = pag['lingua'] == 'it'
+    lista = [dict(d, titolo=d['titolo'] if it else d['titolo_en']) for d in DOCUMENTI_ISTITUZIONALI]
+    return c_documenti(lista, pag['rel'], pag['lingua'])
+
+
+def b_ospiti_storici(pag):
+    """Tutti gli ospiti dalle pagine delle edizioni, per anno."""
+    it = pag['lingua'] == 'it'
+    righe = []
+    tot = set()
+    for a in sorted(NUMERI_ED, reverse=True):
+        nomi = []
+        for o in NUMERI_ED[a]['ospiti']:
+            if o not in nomi:
+                nomi.append(o)
+        if not nomi:
+            continue
+        tot.update(n.lower() for n in nomi)
+        e = ED_PER_ANNO[a]
+        righe.append('<li class="ospiti-anno"><a class="ospiti-anno__anno" href="%s">%d</a><ul class="nomi">%s</ul></li>' % (
+            collega(pag['rel'], e['pagina']), a, ''.join('<li>%s</li>' % esc(n) for n in nomi)))
+    return '%s<ul class="ospiti-anni">%s</ul>' % (
+        c_cifre([(str(len(tot)), 'ospiti nelle pagine delle edizioni' if it else 'guests on the edition pages'),
+                 (str(len(righe)), 'edizioni con l’elenco degli ospiti' if it else 'editions with a guest list')], piccole=True), ''.join(righe))
+
+
+def b_sponsor_pagina(pag):
+    """Pagina dei partner: livelli, cosa offrono, loghi."""
+    rel, lingua = pag['rel'], pag['lingua']
+    it = lingua == 'it'
+    out = []
+    for l, voci in sponsor_di():
+        out.append('<section class="livello" id="livello-%s"><div class="livello__testa"><h3 class="titolo-piccolo">%s <span class="conta">%d</span></h3>'
+                   '<p>%s</p></div><ul class="loghi loghi--%s">%s</ul></section>' % (
+                       l['chiave'], l[lingua], len(voci), l['offre_' + lingua], l['chiave'], ''.join(logo_html(rel, s, lingua) for s in voci)))
+    return ''.join(out)
+
+
+def b_sponsor_livelli(pag):
+    """Riepilogo dei livelli (per Sostieni): nome, cosa offre, quanti partner."""
+    it = pag['lingua'] == 'it'
+    voci = ''.join('<li><h3>%s</h3><p>%s</p><p class="livelli__n">%d %s</p></li>' % (
+        l['it' if it else 'en'], l['offre_' + pag['lingua']], len(v), 'partner' if it else 'partners') for l, v in sponsor_di())
+    return '<ul class="scheda-info livelli">%s</ul>' % voci
+
+
+def b_sponsor_fascia(pag):
+    """Home: fascia dei partner sopra il piè, per livello, i principali più grandi."""
+    rel, lingua = pag['rel'], pag['lingua']
+    it = lingua == 'it'
+    corrente = SITO['edizione_corrente']['anno']
+    primi = c_loghi(rel, lingua, ['main', 'istituzionali'], corrente, misura='grandi')
+    altri = c_loghi(rel, lingua, ['partner', 'media', 'tecnici', 'culturali'], corrente)
+    return ('<section class="blocco fascia-partner" aria-labelledby="partner-titolo"><div class="contenitore">'
+            '<p class="occhiello">%s</p><h2 class="titolo-sezione" id="partner-titolo">%s</h2>%s%s'
+            '<p class="azioni"><a class="pulsante pulsante--chiaro" href="%s">%s</a><a class="link-freccia" href="%s">%s</a></p></div></section>') % (
+        ('%s edizione' % SITO['edizione_corrente']['numero']) if it else ('%s edition' % SITO['edizione_corrente']['numero']),
+        'Con il sostegno di' if it else 'With the support of', primi, altri,
+        collega(rel, 'sponsor.html' if it else 'en/sponsor.html'), 'Tutti i partner' if it else 'All partners',
+        collega(rel, 'sostieni.html' if it else 'en/sostieni.html'), 'Diventa partner' if it else 'Become a partner')
+
+
+def b_sponsor_anno(pag, livelli=None, titolo=None):
+    rel, lingua = pag['rel'], pag['lingua']
+    anno = anno_pagina(pag)
+    corpo = c_loghi(rel, lingua, livelli, anno, misura='compatti')
+    if not corpo:
+        return ''
+    it = lingua == 'it'
+    return ('<section class="blocco blocco--chiaro sostegno" aria-labelledby="sostegno-%d"><div class="contenitore">'
+            '<h2 class="titolo-piccolo" id="sostegno-%d">%s</h2>%s<p><a class="link-freccia" href="%s">%s</a></p></div></section>') % (
+        anno, anno, titolo or ('Con il sostegno di' if it else 'With the support of'), corpo,
+        collega(rel, 'sponsor.html' if it else 'en/sponsor.html'), 'I partner del festival' if it else 'Festival partners')
+
+
+def b_sponsor_media(pag):
+    it = pag['lingua'] == 'it'
+    corpo = c_loghi(pag['rel'], pag['lingua'], ['media'], None, titoli=False, misura='compatti')
+    return ('<section class="blocco blocco--chiaro sostegno"><div class="contenitore"><h2 class="titolo-piccolo">%s</h2>%s</div></section>' % (
+        'Media partner' if it else 'Media partners', corpo)) if corpo else ''
+
+
+def piede_partner(pag):
+    """Piè di pagina: istituzioni e main sponsor dell'edizione corrente, su ogni pagina (in home c'è la fascia completa)."""
+    if pag['rel'] in ('index.html', 'en/index.html'):
+        return ''
+    rel, lingua = pag['rel'], pag['lingua']
+    voci = [s for _, vv in sponsor_di(['main', 'istituzionali'], SITO['edizione_corrente']['anno']) for s in vv]
+    corpo = '<ul class="loghi loghi--piede">%s</ul>' % ''.join(logo_html(rel, s, lingua) for s in voci)
+    return ('<div class="piede-partner"><div class="contenitore"><p class="piede-partner__titolo">%s</p>%s'
+            '<a class="link-freccia" href="%s">%s</a></div></div>\n') % (
+        'Con il sostegno di' if lingua == 'it' else 'With the support of', corpo,
+        collega(rel, 'sponsor.html' if lingua == 'it' else 'en/sponsor.html'), 'Tutti i partner' if lingua == 'it' else 'All partners')
+
+
+def b_cifre_sponsor(pag):
+    """Perché sostenere il BAFF: numeri veri (edizioni, pubblico registrato, stampa)."""
+    it = pag['lingua'] == 'it'
+    sp = []
+    for a in sorted(NUMERI_ED):
+        for v in NUMERI_ED[a]['voci']:
+            if v['t'].startswith('spettatori'):
+                sp.append((int(v['n'].replace('.', '')), v['n'], a))
+    massimo = max(sp)
+    art = articoli()
+    return c_cifre([
+        (str(len(EDIZIONI)), 'edizioni dal 2003' if it else 'editions since 2003'),
+        (massimo[1], ('spettatori nel %d, il dato più alto pubblicato' if it else 'audience in %d, the highest published figure') % massimo[2]),
+        (str(len(art)), 'articoli nella rassegna stampa' if it else 'articles in the press review'),
+        (str(len({v['testata'] for v in art})), 'testate che ne hanno scritto' if it else 'publications that covered it'),
+    ])
+
+
 INSERTI = {
     'apertura': b_apertura, 'numeri': b_numeri, 'citazioni': b_citazioni, 'locandine': b_locandine,
     'archivio-edizioni': b_archivio_edizioni, 'albo': b_albo, 'rassegna': b_rassegna,
@@ -849,6 +1396,17 @@ INSERTI = {
     'conteggio-articoli': lambda p: str(len(articoli())),
     'conteggio-testate': lambda p: str(len({v['testata'] for v in articoli()})),
     'conteggio-foto': lambda p: migliaia(conta_foto()),
+    # componenti comuni (design-completo)
+    'numeri-edizione': b_numeri_edizione, 'ospiti-edizione': b_ospiti_edizione, 'premi-edizione': b_premi_edizione,
+    'albo-schede': b_albo_schede, 'premi-tutti': b_premi_tutti, 'spettatori': b_spettatori,
+    'contributi-cifre': b_contributi_cifre, 'contributi-grafico': b_contributi_grafico, 'contributi-tabelle': b_contributi_tabelle,
+    'cronologia': b_cronologia, 'consiglio': b_consiglio, 'staff': b_staff, 'giuria': b_giuria,
+    'documenti-istituzionali': b_documenti_istituzionali, 'ospiti-storici': b_ospiti_storici,
+    'sponsor-pagina': b_sponsor_pagina, 'sponsor-livelli': b_sponsor_livelli, 'sponsor-fascia': b_sponsor_fascia,
+    'sponsor-anno': b_sponsor_anno, 'sponsor-programma': lambda p: b_sponsor_anno(p, ['main', 'partner', 'culturali']),
+    'sponsor-biglietteria': lambda p: b_sponsor_anno(p, ['main', 'partner']),
+    'sponsor-media': b_sponsor_media,
+    'conteggio-premi': lambda p: str(len(PREMI)), 'cifre-sponsor': b_cifre_sponsor,
 }
 
 
@@ -882,6 +1440,17 @@ def inserisci(pag, corpo):
 # --------------------------------------------------------------------------
 # Pagine edizione
 # --------------------------------------------------------------------------
+
+def elenchi_film(corpo):
+    """Elenchi di film scritti come testo («<strong>Titolo</strong> (di Regista)<br>») -> griglia di schede."""
+    def lista(m):
+        voci = re.findall(r'<strong>(.*?)</strong>\s*\((?:di\s+)?(.*?)\)', m.group(1), re.S)
+        if len(voci) < 3:
+            return m.group(0)
+        return '<ul class="film-elenco">%s</ul>' % ''.join(
+            '<li><span class="film-elenco__titolo">%s</span><span class="film-elenco__regia">%s</span></li>' % (t.strip(), r.strip()) for t, r in voci)
+    return re.sub(r'<p>((?:\s*<strong>[^<]*</strong>\s*\([^)]*\)\s*(?:<br>)?)+)\s*</p>', lista, corpo)
+
 
 def pagina_edizione(pag):
     anno = int(pag['fm']['anno'])
@@ -945,7 +1514,10 @@ def pagina_edizione(pag):
         link.append(('Le %d foto del %d' % (e['foto_galleria'], anno), 'immagini.html#anno-%d' % anno))
     if any(v['edizione'] == anno for v in RASSEGNA):
         link.append(('Rassegna stampa %d' % anno, 'rassegna-stampa.html#anno-%d' % anno))
-    link.append(('Albo d’oro', 'archivio.html#albo-doro'))
+    if any(p['anno'] == anno for p in PREMI):
+        link.append(('I premiati del %d' % anno, 'premi.html#anno-%d' % anno))
+    else:
+        link.append(('Albo d’oro', 'premi.html'))
     azioni = ''.join('<a class="pulsante%s" href="%s">%s</a>' % ('' if i == 0 else ' pulsante--chiaro', collega(rel, h), esc(t))
                      for i, (t, h) in enumerate(link))
     albo = ''
@@ -968,7 +1540,8 @@ def pagina_edizione(pag):
         esc(((e.get('date') + ' · ') if e.get('date') else '') + 'Busto Arsizio'),
         '' if sintesi else '<p class="ed-testa__riga">%s</p>' % esc(e.get('riga', '')),
         sintesi, albo, azioni, salti)
-    corpo = testa + corpo + '\n' + blocco_stampa + '\n<div class="contenitore">%s</div>\n' % naviga
+    corpo = elenchi_film(corpo)
+    corpo = testa + corpo + '\n' + blocco_stampa + '\n' + b_sponsor_anno(pag) + '\n<div class="contenitore">%s</div>\n' % naviga
     return corpo
 
 

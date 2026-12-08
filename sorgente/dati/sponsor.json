@@ -1,0 +1,431 @@
+{
+ "nota": "Livelli e nomi come nella pagina Sponsor del sito (it) e nella home del vecchio sito (marzo 2025, strisce dei loghi). anni: 2025 = vecchio sito; 2026 = pagina Sponsor attuale. url: da completare con i siti degli sponsor (vedi DA-VERIFICARE-ORGANIZZAZIONE.md).",
+ "livelli": [
+  {
+   "chiave": "istituzionali",
+   "it": "Istituzioni",
+   "en": "Institutions",
+   "offre_it": "Marchio nel piè di pagina di tutte le pagine del sito e in testa alla fascia dei partner della home.",
+   "offre_en": "Logo in the footer of every page of the website and first in the partner band on the home page."
+  },
+  {
+   "chiave": "main",
+   "it": "Main sponsor",
+   "en": "Main sponsor",
+   "offre_it": "Marchio grande nella fascia dei partner della home e nel piè di pagina di tutte le pagine del sito, sulle pagine del programma, della biglietteria e dell’edizione.",
+   "offre_en": "Large logo in the partner band on the home page and in the footer of every page, on the programme, ticket and edition pages."
+  },
+  {
+   "chiave": "partner",
+   "it": "Partner e sponsor",
+   "en": "Partners and sponsors",
+   "offre_it": "Marchio nella fascia dei partner della home, sulle pagine del programma e della biglietteria e sulla pagina dell’edizione.",
+   "offre_en": "Logo in the partner band on the home page, on the programme and ticket pages and on the edition page."
+  },
+  {
+   "chiave": "media",
+   "it": "Media partner",
+   "en": "Media partners",
+   "offre_it": "Marchio nella rassegna stampa e nell’area stampa del sito.",
+   "offre_en": "Logo in the press review and press area of the website."
+  },
+  {
+   "chiave": "tecnici",
+   "it": "Partner tecnici",
+   "en": "Technical partners",
+   "offre_it": "Marchio sulla pagina dei partner, sulla pagina dell’edizione e nella fascia dei partner della home.",
+   "offre_en": "Logo on the partners page, on the edition page and in the partner band on the home page."
+  },
+  {
+   "chiave": "culturali",
+   "it": "Partner culturali",
+   "en": "Cultural partners",
+   "offre_it": "Marchio sulla pagina dei partner, sulla pagina dell’edizione e nella fascia dei partner della home.",
+   "offre_en": "Logo on the partners page, on the edition page and in the partner band on the home page."
+  }
+ ],
+ "sponsor": [
+  {
+   "nome": "Città di Busto Arsizio",
+   "logo": "images/a63a0f03-ec7c-4542-814f-40d296e8d331.png",
+   "livello": "istituzionali",
+   "ruolo": {
+    "it": "Patrocinio e contributo",
+    "en": "Patronage and funding"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": "",
+   "nome_en": "City of Busto Arsizio"
+  },
+  {
+   "nome": "ALIS Italia in Movimento",
+   "logo": "images/RIC25_ALIS___logo_68d5597ac33f7.png",
+   "livello": "istituzionali",
+   "ruolo": {
+    "it": "Partner istituzionale",
+    "en": "Institutional partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Lions International",
+   "logo": "images/LCI_emblem_2color_web-1-1024x1024.png",
+   "livello": "istituzionali",
+   "ruolo": {
+    "it": "Patrocinio",
+    "en": "Patronage"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Comune di Varese",
+   "logo": "images/sponsor-comune-varese.PNG",
+   "livello": "istituzionali",
+   "ruolo": {
+    "it": "Patrocinio",
+    "en": "Patronage"
+   },
+   "anni": [
+    2026
+   ],
+   "url": "",
+   "nome_en": "Municipality of Varese"
+  },
+  {
+   "nome": "Chimitex",
+   "logo": "images/chimitex_spa.png",
+   "livello": "main",
+   "ruolo": {
+    "it": "Main sponsor",
+    "en": "Main sponsor"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Impresa Sidoti",
+   "logo": "images/sponsor-sidoti.PNG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Gruppo Autotorino",
+   "logo": "images/gruppo_autotorino_spa.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Marchini Piante",
+   "logo": "images/sponsor-marchini.JPG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Grassi",
+   "logo": "images/sponsor-grassi.PNG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Revinord",
+   "logo": "images/revinord.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Albè Associati",
+   "logo": "images/sponsor-albe.JPG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Agenzia Minesi",
+   "logo": "images/sponsor-minesi.JPG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Team Pasquini",
+   "logo": "images/sponsor-team-pasquini.PNG",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Imballaggi Francesca",
+   "logo": "images/sponsor-imballaggi-francesca.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Locman Italy",
+   "logo": "images/locman_italy.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "LTA Studio Tax & Law Firm",
+   "logo": "images/lta_studio_tax_law_firm.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Sponsor",
+    "en": "Sponsor"
+   },
+   "anni": [
+    2025
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Montesino",
+   "logo": "images/IMG_5864.jpg",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Strategic partner",
+    "en": "Strategic partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Studio Tosi e Associati",
+   "logo": "images/studio_tosi_e_associati.png",
+   "livello": "partner",
+   "ruolo": {
+    "it": "Strategic partner",
+    "en": "Strategic partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "La Prealpina",
+   "logo": "images/prealpina-new.jpg",
+   "livello": "media",
+   "ruolo": {
+    "it": "Media partner",
+    "en": "Media partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Film TV",
+   "logo": "images/sponsor-filmtv.jpg",
+   "livello": "media",
+   "ruolo": {
+    "it": "Media partner",
+    "en": "Media partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Tower Hotel",
+   "logo": "images/tower_hotel.png",
+   "livello": "tecnici",
+   "ruolo": {
+    "it": "Technical partner",
+    "en": "Technical partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Evolution Rentv",
+   "logo": "images/sponsor-evolution-rentv.png",
+   "livello": "tecnici",
+   "ruolo": {
+    "it": "Technical partner",
+    "en": "Technical partner"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Armonia Film",
+   "logo": "images/Progetto-senza-titolo-2022-03-08T182705.688.png",
+   "livello": "tecnici",
+   "ruolo": {
+    "it": "Technical partner",
+    "en": "Technical partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Milano Film Network",
+   "logo": "images/milano_film_network.png",
+   "livello": "culturali",
+   "ruolo": {
+    "it": "Partner culturale",
+    "en": "Cultural partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Premio Chiara",
+   "logo": "images/premio_chiara_festival_racconto.png",
+   "livello": "culturali",
+   "ruolo": {
+    "it": "Partner culturale",
+    "en": "Cultural partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Didattica Artech",
+   "logo": "images/sponsor-didattica-artech.png",
+   "livello": "culturali",
+   "ruolo": {
+    "it": "Partner culturale",
+    "en": "Cultural partner"
+   },
+   "anni": [
+    2025,
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "De Piante",
+   "logo": "images/sponsor-de-piante.WEBP",
+   "livello": "culturali",
+   "ruolo": {
+    "it": "Partner culturale",
+    "en": "Cultural partner"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  },
+  {
+   "nome": "Galleria Boragno",
+   "logo": "images/sponsor-galleria-boragno.png",
+   "livello": "culturali",
+   "ruolo": {
+    "it": "Partner culturale",
+    "en": "Cultural partner"
+   },
+   "anni": [
+    2026
+   ],
+   "url": ""
+  }
+ ]
+}

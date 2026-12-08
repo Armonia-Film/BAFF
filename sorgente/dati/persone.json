@@ -1,0 +1,270 @@
+{
+ "consiglio": [
+  [
+   "Emilio Bottini",
+   "Presidente"
+  ],
+  [
+   "Emilia Carnaghi",
+   "Consigliere"
+  ],
+  [
+   "Gabriele Tosi",
+   "Consigliere"
+  ],
+  [
+   "Celeste Colombo",
+   "Consigliere"
+  ],
+  [
+   "Paolo Castelli",
+   "Consigliere"
+  ],
+  [
+   "Ercole Albini",
+   "Consigliere"
+  ],
+  [
+   "Ciro Tomaiuoli",
+   "Consigliere"
+  ],
+  [
+   "Riccardo Puddu Cortesi",
+   "Consigliere"
+  ],
+  [
+   "Federica Zanella",
+   "Consigliere"
+  ]
+ ],
+ "staff": [
+  {
+   "gruppo": "Direzione",
+   "persone": [
+    [
+     "Gabriele Tosi",
+     "Presidente"
+    ],
+    [
+     "Giulio Sangiorgio",
+     "Direttore artistico"
+    ]
+   ]
+  },
+  {
+   "gruppo": "Organizzazione",
+   "persone": [
+    [
+     "Paolo Castelli",
+     "Direttore esecutivo; Made in Italy – Scuole"
+    ],
+    [
+     "Emilia Carnaghi",
+     "Vice Presidente BA Film Factory"
+    ],
+    [
+     "Leonardo Chierichetti",
+     "Responsabile tecnico"
+    ],
+    [
+     "Vanessa Magni",
+     "Ospitalità e Segreteria Organizzativa"
+    ],
+    [
+     "Caterina Torretta",
+     "Ospitalità e Segreteria Organizzativa"
+    ],
+    [
+     "Elisabetta Bonfanti",
+     "Made in Italy – Scuole / Sponsor"
+    ],
+    [
+     "Sofia Cattaneo",
+     "Riprese e gestione pubblico"
+    ],
+    [
+     "Ciro Tomaiuoli",
+     "Riprese e gestione pubblico"
+    ],
+    [
+     "SpazioKreativo s.n.c.",
+     "Allestimenti"
+    ],
+    [
+     "Matteo Scazzosi",
+     "Fotografo"
+    ],
+    [
+     "Grafiche Casbot",
+     "Tipografia"
+    ]
+   ]
+  },
+  {
+   "gruppo": "Comunicazione",
+   "persone": [
+    [
+     "Emilia Carnaghi",
+     "Ufficio stampa BAFF"
+    ],
+    [
+     "Storyfinders - Lionella Bianca Fiorillo",
+     "Ufficio stampa nazionale"
+    ],
+    [
+     "Sofia Cattaneo",
+     "Comunicazione Digital"
+    ],
+    [
+     "ArmaSocial",
+     "Social media"
+    ]
+   ]
+  }
+ ],
+ "ringraziamenti": [
+  [
+   "Avv. Alessandro Munari",
+   "Presidente Istituto Cinematografico Michelangelo Antonioni"
+  ],
+  [
+   "Marco Crepaldi",
+   "direttore organizzativo dal 2004 al 2024"
+  ],
+  [
+   "Carlotta Garavaglia",
+   ""
+  ],
+  [
+   "Steve della Casa con Paola Poli",
+   "co-direttori artistici dal 2014 al 2023"
+  ],
+  [
+   "Valeria Brazzelli",
+   ""
+  ],
+  [
+   "Daniela Bianchi",
+   ""
+  ],
+  [
+   "Luca Borsa",
+   ""
+  ],
+  [
+   "Celeste Colombo",
+   ""
+  ],
+  [
+   "Dina Della Bella",
+   ""
+  ],
+  [
+   "Monica Bai",
+   ""
+  ],
+  [
+   "Francesco Gatti",
+   ""
+  ],
+  [
+   "Franco Mariotti",
+   ""
+  ],
+  [
+   "Vittorio Giacci",
+   "direttore artistico dal 2003 al 2013"
+  ],
+  [
+   "Franco Martignoni",
+   ""
+  ],
+  [
+   "Elisabetta Russo",
+   ""
+  ],
+  [
+   "Silvia Salvetti",
+   ""
+  ],
+  [
+   "Marco Bianchi",
+   ""
+  ]
+ ],
+ "giuria_2026": [
+  {
+   "gruppo": "Concorso internazionale opere prime",
+   "gruppo_en": "International first feature competition",
+   "persone": [
+    [
+     "Spietati.it",
+     "redazione",
+     "editorial team"
+    ],
+    [
+     "Luca Pacilio",
+     "direttore di Spietati.it",
+     "editor of Spietati.it"
+    ]
+   ]
+  },
+  {
+   "gruppo": "Concorso italiano opere prime: Il Salotto Monogatari Podcast",
+   "gruppo_en": "Italian first feature competition: Il Salotto Monogatari Podcast",
+   "persone": [
+    [
+     "Matteo Arcamone",
+     "",
+     ""
+    ],
+    [
+     "Marco Grifò",
+     "",
+     ""
+    ],
+    [
+     "Simone Malaspina",
+     "",
+     ""
+    ],
+    [
+     "Paolo Torino",
+     "",
+     ""
+    ],
+    [
+     "Alessandro Valenti",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "gruppo": "Concorso italiano opere prime: Casaba Podcast",
+   "gruppo_en": "Italian first feature competition: Casaba Podcast",
+   "persone": [
+    [
+     "Edoardo Saccone",
+     "",
+     ""
+    ],
+    [
+     "Leo Canali",
+     "",
+     ""
+    ],
+    [
+     "Ossydiana Speri",
+     "",
+     ""
+    ],
+    [
+     "Emma Marinoni",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

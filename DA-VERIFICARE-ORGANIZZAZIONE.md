@@ -87,3 +87,16 @@ e ricerca web): **1 notizia su 8 è confermata**. L'8/12/2026 il titolare ha dec
 | 35 | Serata finale 2026 | Il sito indica il Gran Concerto Finale del 28 marzo; Il Giorno e ilBustese (20/2/2026) annunciavano la chiusura con Sergio Rubini | Conferma di com'è andata la serata finale (vedi anche punto 11) |
 | 36 | Date 2003-2014 | Le pagine edizione di quegli anni mostrano solo «Busto Arsizio» senza date | Vedi punto 9 |
 | 37 | Albo d'oro | Costruito solo con i dati delle pagine edizione (confermati dalla stampa per 2016, 2018, 2020, 2022-2025); Platinum 2004 non indicato | Conferma dell'elenco e del Platinum 2004 |
+
+## Design completo (dicembre 2026): dati messi nei componenti
+
+| # | Pagina | Cosa | Cosa serve |
+|---|---|---|---|
+| 38 | Trasparenza, Istituzionale | Le due serie di contributi pubblici non coincidono per il 2023: la vecchia pagina Trasparenza (B.A. Film Factory) riporta Regione Lombardia € 5.040 (1/1/2023) e € 10.000 (3/2/2023, «DG Cinema saldo 2022»); la pagina Istituzionale riporta Regione € 15.000 (tre incassi) e Ministero € 10.500 il 3/2/2023. Il grafico usa la serie di Istituzionale (2023-2025); le righe vecchie restano in tabella come «pubblicati in precedenza» | Quale serie è giusta, e i dati 2022 e precedenti (`sorgente/dati/contributi.json`) |
+| 39 | E-2017 | Numeri del festival e ospiti della pagina 2017 sono identici a quelli del 2016 (stessi 12.000 spettatori, stessa lista di ospiti): probabile copia nel vecchio sito | Numeri e ospiti veri del 2017 (`sorgente/dati/numeri-edizioni.json`) |
+| 40 | Storia, Festival | Il numero di spettatori è pubblicato dal 2003 al 2020; dal 2021 manca | Spettatori 2021-2026, se rilevati |
+| 41 | Sponsor | Livelli e nomi dalla pagina Sponsor del sito e dalla home del vecchio sito (marzo 2025). Gli anni 2026 sono quelli della pagina attuale; LTA Studio compare solo nel 2025. La vecchia pagina inglese usava una foto (non un logo) per Dino Ceccuzzi: tolta | Conferma dell'elenco 2026 e dei livelli; indirizzi dei siti degli sponsor (campo `url` in `sorgente/dati/sponsor.json`) |
+| 42 | Sponsor | 2025 dal vecchio sito: main sponsor Progetto e Posa, official partner Tavolo Unico, e poi Dino Ceccuzzi, Panatronics, Sentieri Selvaggi, Cineforum, EOS, Forever Unique, Circolo Gagarin, ArmaSocial, Spazio Kreativo, Grafiche Casbot: non hanno un logo nel sito | Loghi (anche solo per la pagina dell'edizione 2025) |
+| 43 | en/festival | Tolti i numeri senza fonte («500+ films», «200+ guests», «50,000+ spectators») e le frasi «BAFF surpasses 5,000 spectators» (2016, i dati dicono 12.000) e «A record-breaking edition» (2025): al loro posto i numeri dei dati | Nessuna, salvo nuovi dati |
+| 44 | Comunicati | Il comunicato «Annuncio edizione 2025» aveva un pulsante «Scarica PDF» senza file: resta il titolo, il file è «in arrivo» | Il PDF del comunicato, e i comunicati 2026 |
+| 45 | Albo d'oro (premi.html) | 361 premi tolti dai paragrafi delle pagine edizione e messi in `sorgente/dati/premi.json` (categoria data dal nome del premio). Nomi in maiuscolo del 2017 riportati in lettere normali; motivazioni solo per il 2019 (le uniche sul sito) | Conferma o correzione dei premi; motivazioni degli altri anni, se esistono |
