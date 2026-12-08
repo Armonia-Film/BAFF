@@ -70,16 +70,6 @@ salti: Le sezioni > #sezioni | Eventi Speciali > #eventi-speciali | Masterclass 
         <button class="filter-tag" data-filter="BAFF in Libreria" onclick="filterEvents('BAFF in Libreria',this)">BAFF in Libreria</button>
       </div>
     </div>
-    <style>
-    .filtri-programma { margin: 0 0 var(--s-5); }
-    .filtri-programma__titolo { margin: 0 0 var(--s-2) !important; font: 700 var(--fs-etichetta)/1.3 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--notte); }
-    .filtri-programma__elenco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); max-width: 640px; }
-    @media (min-width: 768px) { .filtri-programma__elenco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .filter-tag { width: 100%; justify-content: flex-start !important; padding: 0 var(--s-3); font: 600 0.9375rem/1.2 var(--font-body);
-      border: var(--bordo) solid var(--notte); background: #fff; color: var(--notte); cursor: pointer; text-align: left; }
-    .filter-tag:hover { border-color: var(--rosso); color: var(--rosso); }
-    .filter-tag--active, .filter-tag--active:hover { background: var(--notte); color: #fff; border-color: var(--notte); }
-    </style>
     <script>
     function filterEvents(tag, btn) {
       document.querySelectorAll('.filter-tag').forEach(function(b) { b.classList.remove('filter-tag--active'); });

@@ -6,7 +6,7 @@ immagine_alt: Poster of the 24th B.A. Film Festival, 2026
 testa_titolo: Programme
 testa_sotto: XXIV Edition &mdash; 21-28 March 2026
 briciole: Home > index.html | Programme
-salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass > #masterclass | Special Events > #eventi-speciali | Before Growing Up > #prima-di-diventare-grandi | Visioni Future Lab > #visioni-future-lab | Exhibitions > #mostre | BAFF in the Bookshop > #baff-in-libreria | Calendar > #calendario
+salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass > #masterclass | Before Growing Up > #prima-di-diventare-grandi | Visioni Future Lab > #visioni-future-lab | Exhibitions > #mostre | BAFF in the Bookshop > #baff-in-libreria | Calendar > #calendario
 ---
     <!-- Program Categories -->
     <section class="page-section" id="sezioni">
@@ -20,7 +20,7 @@ salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z"/><rect x="2" y="2" width="20" height="20" rx="4"/></svg>
                     </div>
                     <h3 class="program-category__title">Italian Competition</h3>
-                    <p class="program-category__desc">The competition dedicated to the best of contemporary Italian cinema. A rigorous selection of works representing the vitality and diversity of the national film landscape, from emerging directors to the most established talents.</p>
+                    <p class="program-category__desc">The best of contemporary Italian cinema, from emerging directors to established talents.</p>
                 </a>
 
                 <a href="#concorso-internazionale" class="program-category" style="text-decoration:none;color:inherit;">
@@ -28,7 +28,7 @@ salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                     </div>
                     <h3 class="program-category__title">International Competition</h3>
-                    <p class="program-category__desc">The international competition brings together works from around the world, offering a window onto the most innovative and stimulating cinematographies on the global scene. Stories, languages and visions that cross borders and cultures.</p>
+                    <p class="program-category__desc">Films from all over the world: the most innovative cinematographies, across borders and cultures.</p>
                 </a>
 
                 <a href="#prima-di-diventare-grandi" class="program-category" style="text-decoration:none;color:inherit;">
@@ -36,7 +36,7 @@ salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                     </div>
                     <h3 class="program-category__title">Before Growing Up</h3>
-                    <p class="program-category__desc">A unique retrospective dedicated to the debut films of great directors. A fascinating journey to the origins of talent, rediscovering how the masters of cinema took their first steps in the world of the seventh art.</p>
+                    <p class="program-category__desc">A retrospective of great directors&rsquo; debut films: the first steps of the masters of cinema.</p>
                 </a>
 
                 <a href="#eventi-speciali" class="program-category" style="text-decoration:none;color:inherit;">
@@ -44,7 +44,7 @@ salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass
                         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                     </div>
                     <h3 class="program-category__title">Special Events</h3>
-                    <p class="program-category__desc">Masterclasses with internationally renowned directors and actors, meetings with authors, round tables on the future of cinema and special screenings. Unique moments of insight and dialogue between the audience and the protagonists of the big screen.</p>
+                    <p class="program-category__desc">Masterclasses, meetings with authors, round tables and special screenings with the protagonists of cinema.</p>
                 </a>
 
             </div>
@@ -59,26 +59,17 @@ salti: The Sections > #sezioni | Special Events > #eventi-speciali | Masterclass
 
 
     <!-- Filter Bar -->
-    <div style="max-width:var(--max-width,1200px);margin:0 auto;padding:1.5rem 2rem 0;">
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
-        <span style="font-family:'DM Sans',sans-serif;font-size:0.82rem;font-weight:600;color:#4a5563;margin-right:0.5rem;">Filter:</span>
+    <div class="filtri-programma">
+      <p class="filtri-programma__titolo" id="filtra-titolo">Filter</p>
+      <div class="filtri-programma__elenco" role="group" aria-labelledby="filtra-titolo">
         <button class="filter-tag filter-tag--active" data-filter="all" onclick="filterEvents('all',this)">All</button>
         <button class="filter-tag" data-filter="Evento speciale" onclick="filterEvents('Evento speciale',this)">Special Event</button>
         <button class="filter-tag" data-filter="Concorso" onclick="filterEvents('Concorso',this)">Competition</button>
         <button class="filter-tag" data-filter="Masterclass" onclick="filterEvents('Masterclass',this)">Masterclass</button>
         <button class="filter-tag" data-filter="Made in Italy Scuole" onclick="filterEvents('Made in Italy Scuole',this)">Made in Italy Schools</button>
         <button class="filter-tag" data-filter="BAFF in Libreria" onclick="filterEvents('BAFF in Libreria',this)">BAFF in the Bookshop</button>
-        <button class="filter-tag" data-filter="Evento speciale" onclick="filterEvents('Evento speciale',this)">Special Event</button>
       </div>
     </div>
-    <style>
-    .filter-tag {
-      display:inline-block;padding:0.4rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.78rem;font-weight:600;
-      border:1px solid #ddd;border-radius:20px;background:#fff;color:#4a5563;cursor:pointer;transition:all 0.2s;
-    }
-    .filter-tag:hover { border-color:#c8102e;color:#c8102e; }
-    .filter-tag--active { background:#c8102e;color:#fff;border-color:#c8102e; }
-    </style>
     <script>
     function filterEvents(tag, btn) {
       document.querySelectorAll('.filter-tag').forEach(function(b) { b.classList.remove('filter-tag--active'); });
