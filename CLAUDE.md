@@ -68,6 +68,19 @@ a mano (è fuori da git e Vercel lo ricostruisce a ogni pubblicazione).
   rassegna stanno su 3 righe. In home 3 citazioni in vista, le altre dietro «Altre citazioni».
   I testi introduttivi si scrivono brevi alla sorgente.
 
+- **Allineamento delle pagine (dicembre 2026, ramo `allineamento-pagine`)**: una sola testata per tutte le pagine
+  interne, scritta da `genera.py` (`testa_pagina`) a partire dai campi in testa alla pagina:
+  `testa_titolo`, `testa_sotto`, `testa_occhiello`, `testa_breve` (voce corta nel percorso),
+  `briciole: Home > index.html | Ospiti > ospiti.html | Abel Ferrara` (se manca la voce di menu la aggiunge da sé),
+  `salti: Le sezioni > #sezioni | Masterclass > #masterclass` (griglia di rettangoli nella testata; niente più sottomenu
+  a strisce). Nelle edizioni i salti sono al massimo 6. **Non scrivere più testate a mano nelle pagine.**
+  I componenti vecchi di `style.css` (schede, etichette, pulsanti, note, filtri, tabelle, loghi) sono riportati sui
+  mattoni comuni nel blocco «ALLINEAMENTO DELLE PAGINE» in fondo a `css/sito.css`; nelle pagine nuove usare
+  direttamente `.contenitore`, `.blocco`, `.titolo-sezione`, `.occhiello`, `.scheda-info`, `.pulsante`, `.link-freccia`.
+  Tabelle di dati con `class="trasparenza-table"`: `genera.py` scrive il nome della colonna su ogni cella e sul
+  telefono ogni riga diventa una scheda. Niente colori in linea: solo blu notte, giallo, rosso, carta e grigi del testo.
+  Inventario e motivi pagina per pagina: `baff-revisione/INVENTARIO-PAGINE.md` (cartella del coordinatore).
+
 ## Prove prima di pubblicare
 `python3 genera.py` (0 collegamenti rotti) e la sweep con Playwright a 390/768/1440 px
 (errori JS, sforamenti, bersagli ≥ 44 px, contrasti AA). Gli script di prova usati nella
