@@ -1387,6 +1387,14 @@ def b_cifre_sponsor(pag):
     ])
 
 
+def b_premi_scuole(pag):
+    """Scuole: i premi Made in Italy Scuole di tutte le edizioni, in schede con l'anno."""
+    lista = sorted([p for p in PREMI if 'scuol' in p['premio'].lower()], key=lambda p: -p['anno'])
+    return '<ul class="premi__elenco premi__elenco--anni">%s</ul><p><a class="link-freccia" href="%s">%s</a></p>' % (
+        ''.join(scheda_premio(p, pag['lingua'], con_anno=True) for p in lista), collega(pag['rel'], 'premi.html'),
+        'Albo d’oro di tutte le edizioni' if pag['lingua'] == 'it' else 'Roll of honour')
+
+
 INSERTI = {
     'apertura': b_apertura, 'numeri': b_numeri, 'citazioni': b_citazioni, 'locandine': b_locandine,
     'archivio-edizioni': b_archivio_edizioni, 'albo': b_albo, 'rassegna': b_rassegna,
@@ -1406,7 +1414,7 @@ INSERTI = {
     'sponsor-anno': b_sponsor_anno, 'sponsor-programma': lambda p: b_sponsor_anno(p, ['main', 'partner', 'culturali']),
     'sponsor-biglietteria': lambda p: b_sponsor_anno(p, ['main', 'partner']),
     'sponsor-media': b_sponsor_media,
-    'conteggio-premi': lambda p: str(len(PREMI)), 'cifre-sponsor': b_cifre_sponsor,
+    'conteggio-premi': lambda p: str(len(PREMI)), 'cifre-sponsor': b_cifre_sponsor, 'premi-scuole': b_premi_scuole,
 }
 
 
