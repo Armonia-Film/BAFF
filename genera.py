@@ -393,6 +393,66 @@ INDICE_VERSIONE = ['0']
 
 
 # --------------------------------------------------------------------------
+# Testata comune delle pagine interne (campi in testa alla pagina)
+#   testa_titolo, testa_sotto: titolo e riga sotto
+#   briciole: «Home > index.html | Ospiti > ospiti.html | Abel Ferrara» (l'ultima voce è la pagina)
+#   salti:    «Le sezioni > #sezioni | Masterclass > #masterclass» (collegamenti interni, in griglia)
+# Le pagine scrivono solo i campi: la forma è una sola, qui.
+# --------------------------------------------------------------------------
+
+def voci_campo(valore):
+    out = []
+    for v in (valore or '').split(' | '):
+        v = v.strip()
+        if not v:
+            continue
+        if ' > ' in v:
+            e, h = v.rsplit(' > ', 1)
+            out.append((e.strip(), h.strip()))
+        else:
+            out.append((v, None))
+    return out
+
+
+def salti_html(voci, lingua):
+    if not voci:
+        return ''
+    return '<ul class="salti" aria-label="%s">%s</ul>' % (
+        'Vai a' if lingua == 'it' else 'Jump to',
+        ''.join('<li><a href="%s">%s</a></li>' % (esc(h), e) for e, h in voci))
+
+
+def briciole_html(voci, lingua):
+    parti = []
+    for i, (e, h) in enumerate(voci):
+        if h and i < len(voci) - 1:
+            parti.append('<a href="%s">%s</a>' % (esc(h), e))
+        else:
+            parti.append('<span aria-current="page">%s</span>' % e)
+    return '<nav class="briciole" aria-label="%s">%s</nav>' % ('Percorso' if lingua == 'it' else 'Breadcrumb', ' / '.join(parti))
+
+
+def testa_pagina(pag):
+    fm, rel, lingua = pag['fm'], pag['rel'], pag['lingua']
+    titolo = fm['testa_titolo']
+    voci = voci_campo(fm.get('briciole'))
+    if not voci:
+        voci = [('Home', 'index.html'), (fm.get('testa_breve') or titolo, None)]
+    if voci[-1][1]:
+        voci.append((fm.get('testa_breve') or titolo, None))
+    # voce del menu fra Home e la pagina, se manca
+    nome = os.path.basename(rel)[:-5]
+    chiave = fm.get('menu') or MENU_PAGINA.get(nome, '')
+    voce = [v for v in MENU[lingua] if v['chiave'] == chiave]
+    if len(voci) == 2 and voce and not voce[0].get('pulsante') and voce[0]['href'] != os.path.basename(rel):
+        voci.insert(1, (esc(voce[0]['etichetta']), voce[0]['href']))
+    sotto = '<p class="testa-pagina__sotto">%s</p>' % fm['testa_sotto'] if fm.get('testa_sotto') else ''
+    return ('<section class="testa-pagina">\n  <div class="contenitore">\n    %s\n    <h1 class="testa-pagina__titolo">%s</h1>\n'
+            '    %s\n    %s\n  </div>\n</section>\n') % (
+        briciole_html(voci, lingua), titolo, sotto, salti_html(voci_campo(fm.get('salti')), lingua))
+
+
+# --------------------------------------------------------------------------
 # Blocchi generati dai dati (si inseriscono con <!-- @inserisci nome -->)
 # --------------------------------------------------------------------------
 
@@ -766,6 +826,15 @@ def pagina_edizione(pag):
     if blocco_stampa:
         corpo = corpo.replace('<a href="rassegna-stampa.html#anno-%d" class="festival-subnav__link">Rassegna stampa</a>' % anno,
                               '<a href="#stampa-%d" class="festival-subnav__link">Cosa si è scritto</a>' % anno)
+    # 2b. il sottomenu diventa la griglia di salti della testata (al massimo 6: le prime 4 e le ultime 2)
+    salti = ''
+    m = re.search(r'\s*<nav class="festival-subnav".*?</nav>\n', corpo, re.S)
+    if m:
+        voci = re.findall(r'<a href="([^"]+)" class="festival-subnav__link">(.*?)</a>', m.group(0))
+        if len(voci) > 6:
+            voci = voci[:4] + voci[-2:]
+        salti = salti_html([(e, h) for h, e in voci], 'it')
+        corpo = corpo[:m.start()] + '\n' + corpo[m.end():]
     # 3. sezioni lunghe a fisarmonica: ogni <section> con titolo h2 diventa <details>
     def fisarmonica(m):
         sezione = m.group(0)
@@ -817,12 +886,12 @@ def pagina_edizione(pag):
         '<nav class="briciole" aria-label="Percorso"><a href="%s">Home</a> / <a href="%s">Archivio</a> / <span aria-current="page">%d</span></nav>\n'
         '<div class="ed-testa__griglia">%s<div class="ed-testa__testo"><p class="occhiello">%s edizione</p>'
         '<h1 class="ed-testa__titolo">BAFF %d</h1><p class="ed-testa__date">%s</p>'
-        '%s%s%s<div class="azioni">%s</div></div></div>\n'
+        '%s%s%s<div class="azioni">%s</div></div></div>\n%s'
         '</div>\n</section>\n') % (
         collega(rel, 'index.html'), collega(rel, 'archivio.html'), anno, figura, e['numero'], anno,
         esc(((e.get('date') + ' · ') if e.get('date') else '') + 'Busto Arsizio'),
         '' if sintesi else '<p class="ed-testa__riga">%s</p>' % esc(e.get('riga', '')),
-        sintesi, albo, azioni)
+        sintesi, albo, azioni, salti)
     corpo = testa + corpo + '\n' + blocco_stampa + '\n<div class="contenitore">%s</div>\n' % naviga
     return corpo
 
@@ -946,6 +1015,8 @@ def costruisci():
         corpo = p['corpo']
         if p['fm'].get('modello') == 'edizione':
             corpo = pagina_edizione(p)
+        elif p['fm'].get('testa_titolo'):
+            corpo = testa_pagina(p) + corpo
         corpi[p['rel']] = inserisci(p, corpo)
     bozza = {p['rel']: '<title>%s</title><main>%s</main>' % (esc(p['fm'].get('titolo', '')), corpi[p['rel']]) for p in pagine}
     INDICE_VERSIONE[0] = scrivi_indice_ricerca(bozza)
