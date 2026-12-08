@@ -394,7 +394,7 @@ INDICE_VERSIONE = ['0']
 
 # --------------------------------------------------------------------------
 # Testata comune delle pagine interne (campi in testa alla pagina)
-#   testa_titolo, testa_sotto: titolo e riga sotto
+#   testa_titolo, testa_sotto: titolo e riga sotto; testa_occhiello: etichetta sopra il titolo
 #   briciole: «Home > index.html | Ospiti > ospiti.html | Abel Ferrara» (l'ultima voce è la pagina)
 #   salti:    «Le sezioni > #sezioni | Masterclass > #masterclass» (collegamenti interni, in griglia)
 # Le pagine scrivono solo i campi: la forma è una sola, qui.
@@ -447,7 +447,8 @@ def testa_pagina(pag):
     if len(voci) == 2 and voce and not voce[0].get('pulsante') and voce[0]['href'] != os.path.basename(rel):
         voci.insert(1, (esc(voce[0]['etichetta']), voce[0]['href']))
     sotto = '<p class="testa-pagina__sotto">%s</p>' % fm['testa_sotto'] if fm.get('testa_sotto') else ''
-    return ('<section class="testa-pagina">\n  <div class="contenitore">\n    %s\n    <h1 class="testa-pagina__titolo">%s</h1>\n'
+    occhiello = '<p class="occhiello">%s</p>\n    ' % fm['testa_occhiello'] if fm.get('testa_occhiello') else ''
+    return ('<section class="testa-pagina">\n  <div class="contenitore">\n    %s\n    ' + occhiello + '<h1 class="testa-pagina__titolo">%s</h1>\n'
             '    %s\n    %s\n  </div>\n</section>\n') % (
         briciole_html(voci, lingua), titolo, sotto, salti_html(voci_campo(fm.get('salti')), lingua))
 

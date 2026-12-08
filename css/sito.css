@@ -1021,3 +1021,12 @@ main .sponsor-section__header > * { margin-left: 0 !important; margin-right: 0 !
   border: var(--bordo) solid var(--notte); background: #fff; color: var(--notte); cursor: pointer; text-align: left; }
 .filter-tag:hover { border-color: var(--rosso); color: var(--rosso); }
 .filter-tag--active, .filter-tag--active:hover { background: var(--notte); color: #fff; border-color: var(--notte); }
+
+/* contenitori vecchi: stessa larghezza e stesso allineamento della testata (come .contenitore) */
+.page-section__container, .film-section__container, .film-player-section__container, .film-detail__container, .film-back__container,
+.section-intro__container, .sponsor-section__container, .film-hero__content {
+    max-width: calc(var(--larghezza) + 2 * var(--margine)) !important; margin-left: auto !important; margin-right: auto !important; width: 100% !important; box-sizing: border-box;
+}
+.page-section__container .page-section__container { max-width: none !important; }
+main .comunicato-card--placeholder { border: 0 !important; border-left: var(--bordo) solid var(--giallo) !important; padding: 0 0 0 var(--s-3) !important; background: none !important; }
+main .comunicato-card--placeholder p, main .nota-arrivo { font-style: normal !important; }
