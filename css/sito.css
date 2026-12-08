@@ -1030,3 +1030,4 @@ main .sponsor-section__header > * { margin-left: 0 !important; margin-right: 0 !
 .page-section__container .page-section__container { max-width: none !important; }
 main .comunicato-card--placeholder { border: 0 !important; border-left: var(--bordo) solid var(--giallo) !important; padding: 0 0 0 var(--s-3) !important; background: none !important; }
 main .comunicato-card--placeholder p, main .nota-arrivo { font-style: normal !important; }
+.testa-pagina .occhiello { color: var(--giallo) !important; }
