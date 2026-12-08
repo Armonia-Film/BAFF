@@ -37,12 +37,12 @@
  ],
  "piede_it": [
   ["Il festival", [["Chi siamo", "festival.html"], ["Storia", "storia.html"], ["Istituzionale", "istituzionale.html"], ["Trasparenza", "trasparenza.html"], ["Statuto", "statuto.html"]]],
-  ["Partecipa", [["Biglietti", "biglietteria.html"], ["Iscrivi il tuo film", "iscrivi-il-tuo-film.html"], ["Scuole", "scuole.html"], ["Sostieni il BAFF", "sostieni.html"], ["Negozio", "shop.html"]]],
+  ["Partecipa", [["Biglietti", "biglietteria.html"], ["Iscrivi il tuo film", "iscrivi-il-tuo-film.html"], ["Scuole", "scuole.html"], ["Sostieni il BAFF", "sostieni.html"]]],
   ["Stampa", [["Area stampa", "stampa.html"], ["Rassegna stampa", "rassegna-stampa.html"], ["Comunicati", "comunicati.html"], ["Notizie", "news.html"], ["Contatti", "contatti.html"]]]
  ],
  "piede_en": [
   ["The festival", [["About", "festival.html"], ["Legal notes", "legal.html"]]],
-  ["Take part", [["Tickets", "biglietteria.html"], ["Submit your film", "iscrivi-il-tuo-film.html"], ["Schools", "scuole.html"], ["Support BAFF", "sostieni.html"], ["Shop", "shop.html"]]],
+  ["Take part", [["Tickets", "biglietteria.html"], ["Submit your film", "iscrivi-il-tuo-film.html"], ["Schools", "scuole.html"], ["Support BAFF", "sostieni.html"]]],
   ["Press", [["Press area", "press.html"], ["Press review", "rassegna-stampa.html"], ["News", "news.html"], ["Contacts", "contatti.html"]]]
  ]
 }

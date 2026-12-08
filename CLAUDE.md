@@ -54,8 +54,11 @@ a mano (è fuori da git e Vercel lo ricostruisce a ogni pubblicazione).
   (`edizioni.json` → `copertina.tipo`). Albo d'oro solo con dati delle pagine edizione.
 - **Rassegna stampa**: dati in `rassegna.json`; i PDF restano in `docs/rassegna-stampa/`
   con `X-Robots-Tag: noindex` (vercel.json). `REGISTRO.csv` non viene pubblicato.
-- **news.html** non è stata toccata nei contenuti (decisione in sospeso, vedi
-  `DA-VERIFICARE-ORGANIZZAZIONE.md`); è esclusa dall'indice della ricerca.
+- **Notizie** (`news.html`, `en/news.html`): ricostruita l'8/12/2026. Solo notizie con fonte (vecchio sito, rassegna stampa,
+  articoli di testata), dati in `sorgente/dati/notizie.json`, inserto `<!-- @inserisci notizie -->`, filtro per anno
+  (`js/notizie.js`). Le notizie non confermate sono state tolte (testo originale in `DA-VERIFICARE-ORGANIZZAZIONE.md`).
+  Per aggiungere una notizia: una voce nel JSON con fonte (e `url` se è un articolo online); mai fatti non verificati.
+- **Negozio**: non esiste più. `shop.html` conteneva solo biglietti e ora reindirizza a `biglietteria.html` (vercel.json).
 - Dove manca un dato si scrive «in arrivo» e si annota in `DA-VERIFICARE-ORGANIZZAZIONE.md`.
 
 - **Rifinitura geometrica (dicembre 2026, ramo `rifinitura-mobile`)**, in fondo a `css/sito.css`:

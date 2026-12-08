@@ -53,16 +53,14 @@ OSP = ospiti; SEL = selezione; IMM = immagini.
 |---|---|---|---|
 | 24 | Biglietti | Tutti i pulsanti «Biglietti» portano alla ricerca generica «Busto Arsizio» su oooh.events: nel sito non esiste un collegamento alla pagina dell'evento BAFF | Indirizzo della pagina evento su oooh.events per la XXV edizione |
 | 25 | Moduli | Contatti, stampa e accreditamenti mostrano l'indirizzo info@bafilmfestival.it: la chiave Web3Forms non è ancora impostata | Chiave Web3Forms collegata alla casella giusta (va in `js/config.js`) |
-| 26 | Negozio | Prezzi 2026 in vetrina, «Disponibile al festival / scrivici per acquistare» | Decidere se il negozio online serve; Stripe non è attivo |
+| 26 | Negozio | RISOLTO l'8/12/2026 (decisione del titolare: «news e shop costruiscili come meglio ritieni»): la pagina conteneva solo biglietti e abbonamenti, nessun oggetto di merchandising. Prezzi e informazioni sono in biglietteria.html; shop.html e en/shop.html reindirizzano lì (vercel.json) e la voce «Negozio» è tolta dal menu. Nelle schede della biglietteria «Under 26 / Over 65» è diventato «Under 18 / Over 65 / studenti», come nella sezione Riduzioni, nelle domande frequenti e nell'ex negozio | Se un giorno ci saranno magliette, cataloghi o borse in vendita: foto, nome e prezzo; e conferma delle fasce di riduzione (Under 18 o Under 26?) |
 | 27 | Banner cookie | Testo semplificato («solo cookie tecnici»; YouTube al clic) | Conferma del consulente privacy; aggiornare di conseguenza privacy.html e cookie.html |
 
-## Notizie della pagina news.html (verifica del 4/12/2026)
+## Notizie della pagina news.html (verifica del 4/12/2026; pagina ricostruita l'8/12/2026)
 
 Regola indicata dal titolare: una notizia resta solo se confermata dal vecchio sito, dalla
 rassegna stampa o da articoli di giornale. La verifica è stata fatta (vecchio sito, REGISTRO.csv
-e ricerca web): **1 notizia su 8 è confermata**. Nella fase 2 la pagina **non è stata modificata**:
-la rimozione delle notizie è stata bloccata dal controllo automatico dei permessi, perché le
-istruzioni iniziali dicevano di non toccare news.html. Decide Riccardo. Testo originale ed esito:
+e ricerca web): **1 notizia su 8 è confermata**. L'8/12/2026 il titolare ha deciso («news e shop costruiscili come meglio ritieni») e la pagina è stata ricostruita: **le 7 notizie non confermate sono state tolte**; la pagina mostra solo notizie con fonte (dati in `sorgente/dati/notizie.json`). Qui sotto restano il testo originale delle 8 notizie e l'esito. Nota: la notizia confermata «Hundreds of Beavers» ora porta la data della stampa (13 marzo, non 14) e la citazione di Sangiorgio nella forma delle fonti. Il vecchio sito aveva anche un post «Biglietti BAFF 2026 online» (ultima modifica 11/3/2026) non riportato perché LegnanoNews (13/3/2026) dà i biglietti in vendita dal 16 marzo. Testo originale ed esito:
 
 | Data | Titolo | Testo originale | Esito della verifica |
 |---|---|---|---|

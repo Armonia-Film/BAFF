@@ -30,8 +30,8 @@ USCITA = os.path.join(RADICE, '_site')
 STATICI = ['css', 'js', 'fonts', 'images', 'docs', 'documenti',
            'favicon.ico', 'apple-touch-icon.png', 'BAFF_Statuto.pdf']
 ESCLUSI = {'REGISTRO.csv'}
-# Pagine fuori dall'indice della ricerca: le notizie non verificate (vedi DA-VERIFICARE-ORGANIZZAZIONE.md).
-FUORI_RICERCA = {'news.html', 'en/news.html'}
+# Pagine fuori dall'indice della ricerca (nessuna al momento: le notizie ora hanno tutte una fonte).
+FUORI_RICERCA = set()
 
 # Coppie di pagine con nome diverso fra italiano e inglese.
 COPPIE_SPECIALI = {'note-legali.html': 'en/legal.html', 'stampa.html': 'en/press.html'}
@@ -40,7 +40,7 @@ COPPIE_SPECIALI = {'note-legali.html': 'en/legal.html', 'stampa.html': 'en/press
 MENU_PAGINA = {
     'programma': 'programma', 'news': 'programma',
     'selezione': 'film', 'giuria': 'film', 'ospiti': 'film', 'iscrivi-il-tuo-film': 'film',
-    'biglietteria': 'biglietti', 'shop': 'biglietti',
+    'biglietteria': 'biglietti',
     'archivio': 'archivio', 'immagini': 'archivio', 'rassegna-stampa': 'archivio', 'storia': 'archivio',
     'luoghi': 'vieni', 'contatti': 'vieni', 'scuole': 'vieni',
     'stampa': 'stampa', 'press': 'stampa', 'accreditamenti': 'stampa', 'comunicati': 'stampa',
@@ -63,6 +63,7 @@ SITO = carica('sito.json')
 MENU = carica('menu.json')
 EDIZIONI = carica('edizioni.json')
 RASSEGNA = carica('rassegna.json')
+NOTIZIE = carica('notizie.json')
 CITAZIONI = carica('citazioni.json')
 ED_PER_ANNO = {e['anno']: e for e in EDIZIONI}
 ERRORI = []
@@ -722,6 +723,63 @@ def b_rassegna(pag):
         ''.join(blocchi), vuoto)
 
 
+def b_notizie(pag):
+    """Pagina Notizie: elenco dal più recente, raggruppato per anno, con filtro per anno.
+    Ogni voce ha una fonte (vecchio sito, rassegna stampa o articolo di testata); dati in notizie.json."""
+    rel, lingua = pag['rel'], pag['lingua']
+    it = lingua == 'it'
+    etichette = {'edizione': 'Edizione' if it else 'Edition', 'annuncio': 'Annuncio' if it else 'Announcement',
+                 'stampa': 'Stampa' if it else 'Press'}
+    anni = sorted({n['anno'] for n in NOTIZIE}, reverse=True)
+    opz = ''.join('<option value="%d">%d</option>' % (a, a) for a in anni)
+    filtri = (
+        '<form class="filtri filtri--notizie" id="filtriNotizie" role="search" onsubmit="return false">'
+        '<label>%s<select id="nzAnno"><option value="">%s</option>%s</select></label>'
+        '<button type="button" class="pulsante pulsante--chiaro" id="nzAzzera">%s</button>'
+        '<p class="filtri__esito" id="nzEsito" role="status" aria-live="polite"></p></form>') % (
+        'Anno' if it else 'Year', 'Tutti' if it else 'All', opz, 'Azzera' if it else 'Reset')
+    blocchi = []
+    for a in anni:
+        voci = sorted([n for n in NOTIZIE if n['anno'] == a], key=lambda n: n['data'], reverse=True)
+        e = ED_PER_ANNO.get(a)
+        sotto = (' <span>%s %s</span>' % (e['numero'], 'edizione' if it else 'edition')) if e else ''
+        li = []
+        for n in voci:
+            data = ''
+            if len(n['data']) == 10:
+                data = '<time datetime="%s">%s</time>' % (n['data'], data_lunga(n['data'], lingua))
+            titolo = esc(n['titolo'][lingua])
+            if n.get('url'):
+                titolo = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(n['url']), titolo)
+            testo = '<p class="rs__estratto nz__testo">%s</p>' % n['testo'][lingua] if n['testo'][lingua] else ''
+            az = []
+            if n.get('url'):
+                az.append('<a class="rs__pdf" href="%s" target="_blank" rel="noopener">%s</a>' % (
+                    esc(n['url']), 'Leggi l’articolo' if it else 'Read the article'))
+            if n.get('pdf'):
+                az.append('<a class="rs__pdf" href="%s" target="_blank" rel="noopener">%s <span>PDF</span></a>' % (
+                    collega(rel, n['pdf']), 'Leggi l’articolo' if it else 'Read the article'))
+            if n.get('interno'):
+                if n['interno'].startswith('rassegna-stampa'):
+                    et = 'Tutta la rassegna del %d' % a if it else 'Full press review %d' % a
+                else:
+                    et = 'Pagina dell’edizione' if it else 'Edition page (Italian)'
+                az.append('<a class="rs__pdf" href="%s">%s</a>' % (collega(rel, n['interno']), et))
+            li.append('<li class="rs nz" data-categoria="%s"><p class="rs__meta"><span class="rs__testata">%s</span>%s</p>'
+                      '<h3 class="rs__titolo">%s</h3>%s<p class="rs__autore-p">%s: %s</p>%s</li>' % (
+                n['categoria'], etichette[n['categoria']], data, titolo, testo,
+                'Fonte' if it else 'Source', esc(n['fonte'][lingua]),
+                '<p class="rs__azioni">%s</p>' % ' &nbsp; '.join(az) if az else ''))
+        blocchi.append('<section class="rs-anno" id="anno-%d" data-anno="%d"><div class="rs-anno__testa"><h2>%d%s</h2></div>'
+                       '<ul class="rs-elenco">%s</ul></section>' % (a, a, a, sotto, ''.join(li)))
+    nota = ('<p class="nota-diritti"><strong>Fonti.</strong> Ogni notizia riporta la sua fonte: il vecchio sito baff.it, la rassegna stampa del festival o l’articolo di una testata. '
+            'Per i comunicati ufficiali vedi la pagina <a href="comunicati.html">Comunicati</a>; per tutti gli articoli la <a href="rassegna-stampa.html">Rassegna stampa</a>.</p>' if it else
+            '<p class="nota-diritti"><strong>Sources.</strong> Every item states its source: the former baff.it website, the festival press review or an article from a publication. '
+            'All articles are in the <a href="rassegna-stampa.html">Press review</a>. Headlines are given in the original Italian.</p>')
+    vuoto = '<p class="rs-vuoto" id="nzVuoto" hidden>%s</p>' % ('Nessuna notizia per questo anno.' if it else 'No news for this year.')
+    return filtri + '<div class="rassegna-elenco">%s%s</div>%s' % (''.join(blocchi), vuoto, nota)
+
+
 def b_ospiti_2026(pag):
     rel, lingua = pag['rel'], pag['lingua']
     ospiti = [
@@ -785,7 +843,7 @@ def b_rassegna_anno(pag, anno):
 INSERTI = {
     'apertura': b_apertura, 'numeri': b_numeri, 'citazioni': b_citazioni, 'locandine': b_locandine,
     'archivio-edizioni': b_archivio_edizioni, 'albo': b_albo, 'rassegna': b_rassegna,
-    'ospiti-2026': b_ospiti_2026,
+    'ospiti-2026': b_ospiti_2026, 'notizie': b_notizie,
     'foto-sala': lambda p: b_foto(p, 'sala'), 'foto-musica': lambda p: b_foto(p, 'musica'),
     'foto-ventennale': lambda p: b_foto(p, 'ventennale'),
     'conteggio-articoli': lambda p: str(len(articoli())),
