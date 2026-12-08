@@ -793,6 +793,23 @@ INSERTI = {
 }
 
 
+def etichette_tabelle(corpo):
+    """Tabelle di dati (class="trasparenza-table"): ogni cella porta il nome della colonna,
+    così sul telefono la riga si legge come una scheda (vedi sito.css)."""
+    def tabella(m):
+        t = m.group(0)
+        nomi = [testo_semplice(x) for x in re.findall(r'<th[^>]*>(.*?)</th>', t, re.S)]
+        def riga(r):
+            i = [0]
+            def cella(c):
+                n = nomi[i[0]] if i[0] < len(nomi) else ''
+                i[0] += 1
+                return '<td data-etichetta="%s"' % esc(n)
+            return re.sub(r'<td(?=[\s>])', cella, r.group(0))
+        return re.sub(r'<tr[^>]*>.*?</tr>', riga, t, flags=re.S)
+    return re.sub(r'<table[^>]*class="[^"]*trasparenza-table[^"]*"[^>]*>.*?</table>', tabella, corpo, flags=re.S)
+
+
 def inserisci(pag, corpo):
     def sost(m):
         nome = m.group(1)
@@ -1017,7 +1034,7 @@ def costruisci():
             corpo = pagina_edizione(p)
         elif p['fm'].get('testa_titolo'):
             corpo = testa_pagina(p) + corpo
-        corpi[p['rel']] = inserisci(p, corpo)
+        corpi[p['rel']] = etichette_tabelle(inserisci(p, corpo))
     bozza = {p['rel']: '<title>%s</title><main>%s</main>' % (esc(p['fm'].get('titolo', '')), corpi[p['rel']]) for p in pagine}
     INDICE_VERSIONE[0] = scrivi_indice_ricerca(bozza)
     generate = {}
