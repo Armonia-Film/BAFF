@@ -51,7 +51,7 @@ a mano (è fuori da git e Vercel lo ricostruisce a ogni pubblicazione).
   DM Sans (testo); Bebas Neue tolto.
 - **Niente emoji come icone**: le vecchie icone delle schede storia/edizione sono
   diventate segni grafici in CSS (`storia-entry__icon--premio` ecc.).
-- **Archivio**: locandina quando c'è (2017, 2025, 2026), altrimenti una foto dell'anno
+- **Archivio**: locandina quando c'è (2006, 2016-2019, 2023-2026: elenco e fonti in LOCANDINE.md del coordinatore), altrimenti una foto dell'anno
   (`edizioni.json` → `copertina.tipo`). Albo d'oro solo con dati delle pagine edizione.
 - **Rassegna stampa**: dati in `rassegna.json`; i PDF restano in `docs/rassegna-stampa/`
   con `X-Robots-Tag: noindex` (vercel.json). `REGISTRO.csv` non viene pubblicato.
