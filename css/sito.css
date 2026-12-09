@@ -1282,3 +1282,14 @@ html[lang="en"] .film-elenco__regia::before { content: 'by '; }
 .persone--piccole { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .persone--piccole { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .persone--piccole { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* copertina senza immagine (film senza locandina disponibile): blu notte, titolo in giallo, fascia rossa */
+.copertina-vuota { container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; width: 100%; height: 100%; aspect-ratio: 2 / 3; padding: var(--s-3); background: var(--notte); border-top: 8px solid var(--rosso); color: #fff; overflow: hidden; }
+.copertina-vuota__titolo { font: 800 clamp(0.8125rem, 11cqi, 1.75rem)/1.1 var(--font-display); color: var(--giallo); overflow-wrap: break-word; hyphens: auto; }
+@container (max-width: 160px) { .copertina-vuota__regia { display: none; } }
+.copertina-vuota__regia { font-size: var(--fs-piccolo); line-height: 1.3; }
+.copertina-vuota__anno { font: 700 var(--fs-etichetta)/1 var(--font-display); letter-spacing: .06em; color: rgba(255,255,255,.75); }
+/* didascalia di un'immagine (fonte e licenza) */
+.credito-foto, .film-card__credito { margin: var(--s-2) 0 0; font-size: var(--fs-etichetta); line-height: 1.4; color: var(--grigio); }
+.credito-foto a { color: inherit; }
+/* scheda ospite senza ritratto: testo a tutta larghezza */
+.guest-card:not(:has(> .guest-card__image)) { grid-template-columns: minmax(0, 1fr) !important; }
