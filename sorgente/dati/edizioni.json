@@ -423,6 +423,20 @@
   "pagina": "edizione-2021.html",
   "foto_galleria": 108,
   "copertina": {
+   "file": "images/locandine/2021.webp",
+   "file480": "images/locandine/2021-480.webp",
+   "larghezza": 771,
+   "altezza": 1091,
+   "tipo": "locandina",
+   "alt": "Locandina della XIX edizione, 16-18 settembre e 8-12 novembre 2021, illustrazione di Nazario Graziano: un collage di cineprese, pellicola, una poltrona da cinema e la facciata di una chiesa barocca",
+   "fonte": "Portfolio di Nazario Graziano, «BAFF» (nazariograziano.com/portfolio/baff-film-festival)"
+  },
+  "albo": {
+   "miglior_film": "<em>Come un gatto in tangenziale - Ritorno a Coccia di Morto</em> di Riccardo Milani",
+   "platinum": "Massimo Ghini",
+   "fonte": "sito"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2021/11/made-in-italy-scuole-non-odiare-13.webp",
    "file480": "images/archivio/2021/11/made-in-italy-scuole-non-odiare-13-480.webp",
    "larghezza": 1000,
@@ -430,11 +444,7 @@
    "tipo": "foto",
    "alt": "Sala gremita di studenti durante una proiezione del festival 2021"
   },
-  "albo": {
-   "miglior_film": "<em>Come un gatto in tangenziale - Ritorno a Coccia di Morto</em> di Riccardo Milani",
-   "platinum": "Massimo Ghini",
-   "fonte": "sito"
-  }
+  "locandina_credito": "Nazario Graziano"
  },
  {
   "anno": 2022,
