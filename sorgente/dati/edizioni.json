@@ -70,17 +70,26 @@
   "pagina": "edizione-2006.html",
   "foto_galleria": null,
   "copertina": {
+   "file": "images/locandine/2006.webp",
+   "file480": "images/locandine/2006-480.webp",
+   "larghezza": 585,
+   "altezza": 827,
+   "tipo": "locandina",
+   "alt": "Locandina della IV edizione, 25 marzo - 1 aprile 2006: il marchio BA Film Festival e il programma completo delle proiezioni",
+   "fonte": "Vecchio sito baff.it/2006 (Baff_img/locandina2006.jpg) tramite Wayback Machine"
+  },
+  "albo": {
+   "miglior_film": "<em>Il pane nudo</em> di Rachid Benhadj",
+   "platinum": "Michelangelo Antonioni",
+   "fonte": "sito"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2015/03/2006-3.webp",
    "file480": "images/archivio/2015/03/2006-3-480.webp",
    "larghezza": 980,
    "altezza": 300,
    "tipo": "foto",
    "alt": "Collage di foto del 2006: due ospiti al tavolo dell'accoglienza e un uomo che parla su un palco illuminato di rosso"
-  },
-  "albo": {
-   "miglior_film": "<em>Il pane nudo</em> di Rachid Benhadj",
-   "platinum": "Michelangelo Antonioni",
-   "fonte": "sito"
   }
  },
  {
@@ -280,17 +289,26 @@
   "pagina": "edizione-2016.html",
   "foto_galleria": 279,
   "copertina": {
+   "file": "images/locandine/2016.webp",
+   "file480": "images/locandine/2016-480.webp",
+   "larghezza": 1600,
+   "altezza": 2263,
+   "tipo": "locandina",
+   "alt": "Locandina della XIV edizione, 12-19 marzo 2016: illustrazione di un'auto d'epoca bianca su un set, davanti a uno schermo con il panorama di Busto Arsizio",
+   "fonte": "Vecchio sito baff.it, PDF «Poster BAFF2016 A4 Alta risoluzione» (uploads/2016/02)"
+  },
+  "albo": {
+   "miglior_film": "<em>Perfetti sconosciuti</em> di Paolo Genovese",
+   "platinum": "Laura Morante",
+   "fonte": "stampa"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2015/03/giovannigaravaglia-0131baff-2016spettatori.webp",
    "file480": "images/archivio/2015/03/giovannigaravaglia-0131baff-2016spettatori-480.webp",
    "larghezza": 1350,
    "altezza": 898,
    "tipo": "foto",
    "alt": "Sala piena di spettatori durante un incontro del festival 2016"
-  },
-  "albo": {
-   "miglior_film": "<em>Perfetti sconosciuti</em> di Paolo Genovese",
-   "platinum": "Laura Morante",
-   "fonte": "stampa"
   }
  },
  {
@@ -322,6 +340,20 @@
   "pagina": "edizione-2018.html",
   "foto_galleria": 227,
   "copertina": {
+   "file": "images/locandine/2018.webp",
+   "file480": "images/locandine/2018-480.webp",
+   "larghezza": 1600,
+   "altezza": 2263,
+   "tipo": "locandina",
+   "alt": "Locandina della XVI edizione, 5-12 maggio 2018, illustrazione di Ivan Calcaterra: un operatore con la macchina da presa in cima a una torre di pellicole sopra i tetti di Busto Arsizio",
+   "fonte": "Vecchio sito baff.it, PDF «DEF_Locandina_baff2018» (uploads/2015/02)"
+  },
+  "albo": {
+   "miglior_film": "<em>Come un gatto in tangenziale</em> di Riccardo Milani",
+   "platinum": "Luciano Ligabue",
+   "fonte": "stampa"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2018/05/giogara298147-baffmade-in-italy-film-hotel-gagarin.webp",
    "file480": "images/archivio/2018/05/giogara298147-baffmade-in-italy-film-hotel-gagarin-480.webp",
    "larghezza": 1350,
@@ -329,11 +361,7 @@
    "tipo": "foto",
    "alt": "Ospiti sul palco durante la presentazione di un film del festival 2018, con lo schermo BAFF alle spalle"
   },
-  "albo": {
-   "miglior_film": "<em>Come un gatto in tangenziale</em> di Riccardo Milani",
-   "platinum": "Luciano Ligabue",
-   "fonte": "stampa"
-  }
+  "locandina_credito": "Ivan Calcaterra (colori di Giuseppe Di Dio)"
  },
  {
   "anno": 2019,
@@ -343,6 +371,20 @@
   "pagina": "edizione-2019.html",
   "foto_galleria": 156,
   "copertina": {
+   "file": "images/locandine/2019.webp",
+   "file480": "images/locandine/2019-480.webp",
+   "larghezza": 1600,
+   "altezza": 2263,
+   "tipo": "locandina",
+   "alt": "Locandina della XVII edizione, 30 marzo - 6 aprile 2019, illustrazione di Gianluca Folì: una donna con una macchina fotografica e la basilica di San Giovanni",
+   "fonte": "Vecchio sito baff.it, «A4 Baff2019 ALTA.jpg» in locandina_baff2019.zip (uploads/2019/03)"
+  },
+  "albo": {
+   "miglior_film": "<em>Il primo re</em> di Matteo Rovere",
+   "platinum": "Enrico Vanzina",
+   "fonte": "sito"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2019/03/fnz-6976.webp",
    "file480": "images/archivio/2019/03/fnz-6976-480.webp",
    "larghezza": 1000,
@@ -350,11 +392,7 @@
    "tipo": "foto",
    "alt": "Pubblico in sala davanti allo schermo durante una proiezione del festival 2019"
   },
-  "albo": {
-   "miglior_film": "<em>Il primo re</em> di Matteo Rovere",
-   "platinum": "Enrico Vanzina",
-   "fonte": "sito"
-  }
+  "locandina_credito": "Gianluca Folì"
  },
  {
   "anno": 2020,
@@ -427,6 +465,20 @@
   "pagina": "edizione-2023.html",
   "foto_galleria": 300,
   "copertina": {
+   "file": "images/locandine/2023.webp",
+   "file480": "images/locandine/2023-480.webp",
+   "larghezza": 1076,
+   "altezza": 1521,
+   "tipo": "locandina",
+   "alt": "Locandina della XXI edizione, 15-21 aprile 2023, illustrazione di Micol Buti: una grande cinepresa di carta abitata dalla troupe e il Museo del Tessile sullo sfondo",
+   "fonte": "Portfolio Behance di Micol Buti, «Affiche // B.A. Film Festival» (behance.net/gallery/168347025)"
+  },
+  "albo": {
+   "miglior_film": "<em>Mixed by Erri</em> di Sydney Sibilia",
+   "platinum": "Marco Bellocchio",
+   "fonte": "stampa"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2023/04/sm-02859.webp",
    "file480": "images/archivio/2023/04/sm-02859-480.webp",
    "larghezza": 1106,
@@ -434,11 +486,7 @@
    "tipo": "foto",
    "alt": "Consegna di un premio sul palco durante il festival 2023"
   },
-  "albo": {
-   "miglior_film": "<em>Mixed by Erri</em> di Sydney Sibilia",
-   "platinum": "Marco Bellocchio",
-   "fonte": "stampa"
-  }
+  "locandina_credito": "Micol Buti"
  },
  {
   "anno": 2024,
@@ -448,6 +496,20 @@
   "pagina": "edizione-2024.html",
   "foto_galleria": 201,
   "copertina": {
+   "file": "images/locandine/2024.webp",
+   "file480": "images/locandine/2024-480.webp",
+   "larghezza": 1600,
+   "altezza": 2308,
+   "tipo": "locandina",
+   "alt": "Locandina della XXII edizione, 28 settembre - 5 ottobre 2024, illustrazione di Elisa Puglielli: una donna con occhiali a bobina e un secchiello di popcorn tra le foglie d'autunno",
+   "fonte": "Vecchio sito baff.it, copertina del programma «Programma-BAFF2024-web-ok.pdf» (uploads/2024/09)"
+  },
+  "albo": {
+   "miglior_film": "dal 2024 il concorso è dedicato alle opere prime: miglior opera prima <em>Gli oceani sono i veri continenti</em> di Tommaso Santambrogio; regista dell'anno Bertrand Bonello",
+   "platinum": "Dante Spinotti",
+   "fonte": "stampa"
+  },
+  "foto_apertura": {
    "file": "images/archivio/2024/10/matteo-scazzosi-33-2.webp",
    "file480": "images/archivio/2024/10/matteo-scazzosi-33-2-480.webp",
    "larghezza": 1300,
@@ -455,11 +517,7 @@
    "tipo": "foto",
    "alt": "Ospiti e premiati sul palco davanti allo schermo, con il pubblico in sala, durante il festival 2024"
   },
-  "albo": {
-   "miglior_film": "dal 2024 il concorso è dedicato alle opere prime: miglior opera prima <em>Gli oceani sono i veri continenti</em> di Tommaso Santambrogio; regista dell'anno Bertrand Bonello",
-   "platinum": "Dante Spinotti",
-   "fonte": "stampa"
-  }
+  "locandina_credito": "Elisa Puglielli"
  },
  {
   "anno": 2025,

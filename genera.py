@@ -1506,8 +1506,9 @@ def pagina_edizione(pag):
     # 4. testata generata
     c = e['copertina']
     if c and c['tipo'] == 'locandina':
-        figura = '<figure class="ed-testa__locandina">%s<figcaption>Locandina %d</figcaption></figure>' % (
-            immagine(rel, c['file480'], None, c['alt'], 480, int(round(480 * c['altezza'] / c['larghezza'])) if c['file480'].endswith('-480.webp') else 1120, caricamento='eager', priorita=True), anno)
+        credito = (' di %s' % esc(e['locandina_credito'])) if e.get('locandina_credito') else ''
+        figura = '<figure class="ed-testa__locandina">%s<figcaption>Locandina %d%s</figcaption></figure>' % (
+            immagine(rel, c['file480'], None, c['alt'], 480, int(round(480 * c['altezza'] / c['larghezza'])) if c['file480'].endswith('-480.webp') else 1120, caricamento='eager', priorita=True), anno, credito)
     elif c:
         striscia = ' ed-testa__foto--striscia' if c['altezza'] / c['larghezza'] < 0.5 else ''
         figura = '<figure class="ed-testa__foto%s">%s<figcaption>BAFF %d</figcaption></figure>' % (striscia,
